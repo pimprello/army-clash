@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28: The clock (no more missed posts)
+
+- From 27 Nov GitHub's own timer fired the posting workflows only twice in 28 hours (one of them five hours late), so the 17:00 slot on 27 Nov and today's 13:00 and 17:00 were missed on all three channels. New: a clock (`.github/workflows/clock.yml`, `clock.js`) that stays awake in a GitHub job and starts the posting workflow on the minute at 13:00, 17:00 and 21:00 London, then hands over to the next clock every ~5.5 hours. The posting run still checks its slot, so nothing can post twice; the old timer stays as a backup.
+
 ## 2026-11-26 (Rellz: "some characters are invisible fix this everyone should be visible"): the cut-off troops in the opening
 
 - Found it: the cold open (the first 3 seconds) draws the battle 1.5x sharper than the video, but the troops' shine layer and the on-screen check were still sized for the video's scale. Only the top-left two-thirds of the troops made it onto the picture; the rest were cut off along a straight line, leaving just their rings and effects (this was also the "invisible square" of 24 Nov). Both now take their size from the canvas they draw onto, so every troop shows. The world event's big title no longer shows in the cold open either (it is battle only). Looks only.
