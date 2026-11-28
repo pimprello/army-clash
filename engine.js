@@ -406,9 +406,14 @@ const RVB = (() => {
       }
       // Replace a banner that is still on screen rather than stacking them: (smooth UI) the old one lifts away and fades
       // in 0.3 s instead of vanishing from one frame to the next
-      for (const b of this.banners) if (!b.gone) { b.gone = b.age; b.life = Math.min(b.life, b.age + 0.3); }
-      this.banners = this.banners.filter(b => b.age < b.life);
-      this.banners.push({ text, color, life, age: 0 });
+      let leaving = false;
+      for (const b of this.banners) if (!b.gone && b.age >= 0) { b.gone = b.age; b.life = Math.min(b.life, b.age + 0.3); leaving = true; }
+      const waitAge = Math.min(0, ...this.banners.filter(b => b.age < 0).map(b => b.age));
+      this.banners = this.banners.filter(b => b.age < b.life && b.age >= 0);   // (one still waiting its turn is replaced, unseen)
+      if (waitAge < 0) leaving = true;
+      // (2026-11-28) the new banner waits until the old one has finished lifting away (it starts 0.3 s "early", unseen), so for
+      // that moment the two never sit on top of each other
+      const wait = leaving ? Math.min(-0.3, waitAge) : 0; this.banners.push({ text, color, life: life - wait, age: wait });
     }
     shake(a) { this.shakeAmt = Math.max(this.shakeAmt, a); }
     // (smooth UI, Rellz 2026-11-15: "all ui should be smooth, it should never glitch or teleport") a value on screen
@@ -667,6 +672,7 @@ const RVB = (() => {
     }
     drawBanners(ctx) {
       for (const b of this.banners) {
+        if (b.age < 0) continue;   // (waiting for the one before it to leave)
         const inK = easeOutBack(Math.min(1, b.age / 0.25));
         const outK = clamp((b.life - b.age) / 0.3, 0, 1);
         ctx.save();
@@ -4419,6 +4425,7 @@ const RVB = (() => {
       if (U2) this.noteBegin();
       this.uiLayer(ctx, c => {
         c.save(); if (U2) c.setTransform(ctx.getTransform());
+        if (this._wTitleFn) { this._wTitleFn(c); this._wTitleFn = null; }
         this.drawBanners(c);
         if (U2) {
           if (this.tribes) this.drawStory2(c);
@@ -11039,7 +11046,9 @@ const RVB = (() => {
         } else if (e.kind === 'glitch') this.worldGlitch(ctx, k);
         // the event's title: big for its first 1.4 seconds, with a colour split
         const tt = T - e.t0;
-        if (tt < 1.5 && !this.noUi) { // (not in the cold open, which shows the battle and nothing else)
+        // (2026-11-28) drawn later, in the UI layer just before the banners, so sparks, numbers and flying things never cut
+        // through it (it was drawn under them: 'SUPER⚡IZE')
+        if (tt < 1.5 && !this.noUi) this._wTitleFn = ctx => { // (not in the cold open, which shows the battle and nothing else)
           const a = Math.min(1, tt / 0.12, (1.5 - tt) / 0.3), s = 1 + 0.25 * (1 - easeOutCubic(Math.min(1, tt / 0.3))), cx = AR.x + AR.w / 2, cy = AR.y + AR.h * 0.42;
           ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy); ctx.scale(s, s); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.font = font(96, 800); spaced(ctx, 4);
@@ -11048,7 +11057,7 @@ const RVB = (() => {
           ctx.globalCompositeOperation = 'source-over'; strokeText(ctx, W.title, 0, 0, '#FFFFFF', COL.ink, 12);
           spaced(ctx, 2); ctx.font = font(34, 800); strokeText(ctx, W.sub, 0, 78, W.col, COL.ink, 8); spaced(ctx, 0);
           ctx.restore(); ctx.textBaseline = 'alphabetic';
-        }
+        };
       }
     },
     // the glitch: torn rows slid sideways, a red/cyan split, scanlines and SIGNAL LOST flickering (looks only)

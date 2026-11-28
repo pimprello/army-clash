@@ -3,6 +3,8 @@
 // Output: out/army-clash.mp4 and out/meta.json (title, description and tags for the upload).
 'use strict';
 const { createCanvas, registerFont } = require('canvas');
+const GRADE_VF = (() => { try { const g = (require('./rules.json').video || {}).grade || {}; const sat = g.saturation ?? 1.4, con = g.contrast ?? 1.06, gam = g.gamma ?? 0.97;
+  return sat === 1 && con === 1 && gam === 1 ? '' : `,eq=saturation=${sat}:contrast=${con}:gamma=${gam}`; } catch (e) { return ''; } })();
 const { spawn } = require('child_process');
 const { once } = require('events');
 const crypto = require('crypto');
@@ -378,7 +380,9 @@ async function main() {
   const silent = path.join(OUT, 'video-only.mp4');
   const enc = ffmpeg([
     '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', `${W * RS}x${H * RS}`, '-r', String(FPS), '-i', '-',
-    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+    // (2026-11-28, Rellz: "make it more saturated") a colour grade on the way out, the same in all three games: richer colour and
+    // a touch more contrast (rules.video.grade; saturation 1 and contrast 1 = the old look). Looks only.
+    '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p' + GRADE_VF,
     // (constant 60 fps, every frame kept; a keyframe every 2 s; the bitrate cap scales with the picture)
     '-c:v', 'libx264', '-preset', (rules.quality || {}).preset || 'veryfast', '-crf', String((rules.quality || {}).crf || (RS > 1 ? 19 : 18)), '-maxrate', RS > 1 ? '45M' : '12M', '-bufsize', RS > 1 ? '90M' : '24M',
     '-profile:v', 'high', '-level', RS > 1 ? '5.2' : '4.2', '-g', String(FPS * 2), '-fps_mode', 'cfr',
