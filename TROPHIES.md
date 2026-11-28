@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 601 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 602 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -117,6 +117,7 @@ Records from 601 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - extinct: BRAZIL: 1
 - possess: ironhorn: 1
 - possess: spiderqueen: 1
+- extinct: GERMANY: 1
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
@@ -137,7 +138,7 @@ Records from 601 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: cannon: 5
 - possess: treant: 5
 - portal: cyclops: 9
-- portal: golem: 10
+- portal: golem: 11
 - fusion: 12
 - portal: wolfrider: 13
 - sudden: boss: 17
@@ -162,7 +163,7 @@ Records from 601 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
 | Oakshield Clan | 21 | 13 | 8 | 804 | 1 won | 6 |
 | Wildbrook Clan | 30 | 12 | 18 | 1015 | 1 won | 2 |
-| Copper Crown Company | 21 | 12 | 9 | 928 | 1 lost | 4 |
+| Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Raven Hill Clan | 20 | 12 | 8 | 766 | 4 won | 5 |
 | Brightwater Tribe | 23 | 12 | 11 | 763 | 5 won | 5 |
 | Glimmerdeep Kin | 22 | 12 | 10 | 732 | 1 lost | 6 |
@@ -187,6 +188,7 @@ Records from 601 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-11-28 19:11: The Coven of Ash Take the Battlefield (5th win · 16 kills)
 - 2026-11-27 22:31: The Viper Company Take the Canyon Pass (3 wins in a row · 18 kills)
 - 2026-11-27 13:41: The Gloomcap Circle Take the Battlefield (revenge denied · 6th win · 44 kills)
 - 2026-11-26 22:13: The Tidebreaker Crew Take the Battlefield (2nd win · 28 kills)
@@ -196,4 +198,3 @@ Records from 601 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-25 17:38: The Stormhorn Tribe Take the Trench Line (streak ended · 4 wins in a row · 21 kills)
 - 2026-11-25 13:55: The Mossback Tribe Take the Battlefield (revenge! · 19th win · 24 kills)
 - 2026-11-24 22:34: The House of the Black Kite Take the Canyon Pass (4th win · 30 kills)
-- 2026-11-24 17:30: The Cinderclaw Kin Take the Battlefield (revenge denied · 6th win · 35 kills)
