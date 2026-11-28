@@ -95,7 +95,14 @@ const creative = rules.creative || {};
 const every = creative.every || 0;
 const forced = process.env.MATCHUP !== undefined && process.env.MATCHUP !== '';
 const slot = forced ? Number(process.env.MATCHUP) : posted;
-const wild = process.env.WILD === '1' || (!forced && every > 1 && slot % every === every - 1);
+// Clickbait specials (rules.specials, specials.js, Rellz 2026-11-28: "make more clickbait videos"): every Nth video is a hand-made
+// dream match-up with its own title (zombies vs pirates, robots vs knights...), balanced on the spot like a creative one.
+// SPECIAL=<id> forces one. Never on a three-way slot. Off (rules.specials.on false) = old seeds unchanged.
+const SPECIALS = require('./specials.js'), spc = rules.specials || {};
+const special = process.env.SPECIAL ? SPECIALS.find(x => x.id === process.env.SPECIAL) || null
+  : !forced && !three && spc.on && spc.every > 1 && slot % spc.every === (spc.offset ?? 0) ? SPECIALS[Math.floor(slot / spc.every) % SPECIALS.length] : null;
+if (special) console.log(`Special: ${special.id}`);
+const wild = !!special || process.env.WILD === '1' || (!forced && every > 1 && slot % every === every - 1);
 const listSlot = forced || every < 2 ? slot : slot - Math.floor((slot + 1) / every);
 // three-way: alternate between the hand-made three-way line-ups and invented ones
 const lineups3 = (tw.lineups || []).filter(m => !m.pending && !(m.three || m.sides || []).some(retiredSide));
@@ -123,7 +130,7 @@ const PK = rules.picks && rules.picks.on && process.env.PICKS !== '0' ? rules.pi
 const melee = Object.assign({}, combat && combat.creativeMelee ? { melee: combat.creativeMelee } : {}, fresh ? { fresh } : {}, roster ? { roster: true } : {}, PK && PK.troops !== false ? { picks: true } : {});
 const mu0 = three
   ? (invent3 ? C.invent3(seed, melee) : lineups3[Math.floor(posted / Math.max(1, tw.every || 4) / 2) % lineups3.length])
-  : wild ? C.invent(seed, melee) : matchups.length ? matchups[listSlot % matchups.length] : null;
+  : special ? { top: special.top, bottom: special.bottom, wild: true } : wild ? C.invent(seed, melee) : matchups.length ? matchups[listSlot % matchups.length] : null;
 // Battle modes (rules.modes, 1v1 only) and army skins (rules.skins, looks only) roll their own dice, so nothing else in the rotation moves.
 // MODE=king|duel|heroes|mirror|hill|none and SKINS=neon,shadow force them.
 const MR = RVB.rng((seed ^ 0x6D0DE5) >>> 0);
@@ -695,13 +702,13 @@ async function main() {
   const red = `${n0} ${armyName(0)}`, blue = `${n1} ${armyName(1)}`;
   // Clickbait slots (rules.clickbait.every): a short teaser about something that really happened, with no team names, hashtags or tags.
   const cbEvery = (rules.clickbait && rules.clickbait.every) || 0;
-  const clickbait = process.env.CLICKBAIT === '1' || (!forced && cbEvery > 1 && slot % cbEvery === Math.floor(cbEvery / 2));
+  const clickbait = !special && (process.env.CLICKBAIT === '1' || (!forced && cbEvery > 1 && slot % cbEvery === Math.floor(cbEvery / 2)));
   const ids = three ? [0, 1, 2] : [0, 1];
   const Fx = game.facts || {};
   const tf = game.tribeFacts ? game.tribeFacts() : null;
   const skinNames = skins ? ids.map(i => (skins[i] && RVB.SKINS[skins[i]] ? RVB.SKINS[skins[i]].name : null)) : undefined;
   const nationBattle = pair.every(k => NATION[k]);
-  const { title, kind: titleKind } = makeTitle({
+  const { title: title0, kind: titleKind0 } = makeTitle({
     cliff: cliffed,
     teams: pair, nations: nationBattle ? NATION : null, flags: FLAG, docs: game.doc, start: game.start.slice(0, ids.length),
     left: ids.map(t => game.alive[t] + game.reserve[t]), gained: ids.map(t => (game.gained && game.gained[t]) || 0), winner: game.winner,
@@ -710,6 +717,8 @@ async function main() {
     mode: game.mode || undefined, heroes: mode === 'heroes' ? heroTeam : undefined, skins: skinNames, tribes: tf,
     recent: pastVideos.slice(-12).map(v => v.title), eras: three ? null : eras,
   });
+  // a special's own clickbait title (one of its lines, by seed); everything else keeps the usual title
+  const title = special ? special.titles[seed % special.titles.length] : title0, titleKind = special ? 'special' : titleKind0;
   const hook = title;
   const MAP_NAME = { open: 'open field', rocks: 'rocky field', ruins: 'ruins', trenches: 'trenches', city: 'city rooftops', forest: 'forest', bombed: 'bombed city', enchanted: 'fantasy land', canyon: 'canyon',
     godboard: 'Godboard (a giant chessboard)', furnace: 'World Furnace (lava)', frozen: 'Frozen End (ice)', grave: "Titan's Grave", overgrown: 'Overgrown Kingdom', clockwork: 'Clockwork Colosseum', shattered: 'Shattered Sky (floating islands)', mirror: 'Mirror Dimension', castle: 'Castle Siege',
@@ -786,7 +795,7 @@ async function main() {
       'army battle', 'battle simulation', 'army simulation', 'who wins', 'army clash', 'epic battle', 'strategy game',
       'battle royale', 'military simulation', 'army vs army', 'troop simulation', 'unit battle', 'troop battle',
       ids.map(i => (showNames ? armyName(i) : `${ns[i]} ${armyName(i)}`).toLowerCase()).join(' vs '),
-      'shorts', 'short video', 'viral shorts', 'clash game', 'clash universe',
+      'shorts', 'short video', 'viral shorts', 'clash game', 'clash universe', ...(special ? special.tags : []),
     ]
       .concat(HOL ? HOL.tags : [])
       .concat(three ? ['1v1v1', 'three way battle', '3 armies'] : [])
@@ -807,6 +816,7 @@ async function main() {
     armies: game.doc.map(d => d.name),
     sides: doctrines,
     wild: wild || (three && invent3) || undefined,
+    special: special ? special.id : undefined,
     three: three || undefined,
     titleKind,
     balance: wild || (three && invent3) || (combat && three) ? wildMul : tuned !== null && mu ? Math.round((balOf(mu) ?? 1) * tuned * 1000) / 1000 : mu ? balOf(mu) : undefined,

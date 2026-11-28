@@ -2461,5 +2461,10 @@
     "limpK": 0.8,
     "hole": true,
     "titanHole": 0.35
+  },
+  "specials": {
+    "on": true,
+    "every": 3,
+    "offset": 0
   }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28: Clickbait videos
+
+- **Clickbait specials** (`specials.js`, `rules.specials` every 3rd video, offset 0; `SPECIAL=<id>` forces one): 16 hand-made dream match-ups with their own titles that are always true to the video: zombies vs pirates, ninjas vs samurai, robots vs knights (with a mech), wizards vs snipers, orcs vs elves, vampires vs a castle guard, vikings vs skeletons, a dragon vs archers, cowboys vs space troopers, demons vs dwarves, werewolves vs vampires, knights vs a tank, trolls vs musketeers, witches vs plague doctors, giants vs tiny soldiers, fire vs ice (a phoenix). Balanced on the spot like any creative match-up; never on a three-way slot; the special is recorded in videos.jsonl. Rules for new ones are at the top of specials.js (original groups only: no real brands/games/characters, no real countries at war, nothing that reads as news).
+
 ## 2026-11-28: Human narrator voices, richer colour, no overlapping banners
 
 - **New voice** (Rellz: "use a better voice not the robot voice ... like the one in circuit academy ... then add your own effects"): the war general is now made with Kokoro, the open neural voice family Circuit Academy uses (Piper before), from a blend of two Kokoro voices with this channel's own effects (`sfx/make_kokoro.py`, the same script in all three games: army = deep blended general with chest, grit and a field slap; tower = airy witch with a ghostly double and echo; territory = warm herald with stone-hall echoes). Same files, same mix rules (rare, blended, hall reverb).
