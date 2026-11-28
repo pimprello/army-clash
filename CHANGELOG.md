@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28: floating calls kept on screen
+
+- Floating calls and damage numbers are kept inside the arena, so a "TRIPLE KILL" near the edge is never cut off (`drawFloats` in `engine.js`; found in Tower Clash, the same fix in all three games).
+
 ## 2026-11-28: "WHO WINS? COMMENT!" poll (from Tower Clash)
 
 - Tower Clash's "WHAT'S YOUR GUESS?" card gets people commenting, so Army Clash now has its own: 12 s into the fight a card asks WHO WINS? COMMENT! (WHO SURVIVES? in a three-way) with each army as a coloured choice, for 3.8 s, in the notice lane so it never sits on a banner or card (`drawGuess` in engine.js; `opts.guess` false = off, `opts.guessAt` moves it). Looks only.
