@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-11-28: Long-form videos every 3 days
+
+- Rellz: "make longs that are posted once every 3 days with cool thumbnail". `long.js` (same file in all three games) + `.github/workflows/long-army-clash.yml` + `long-slot.js`: every 3 days from 29 Nov at 14:00 London (the clock wakes it), a 16:9 video of 7 brand-new battles played to their REAL endings (the Shorts stop on the cliffhanger, so the long is where the answers are): the battle sharp in the middle (cropped to the game, a third bigger than the full vertical frame), a blurred copy behind, a left panel (BATTLE n/7, who fights, PAUSE & PICK A WINNER) and a right panel (the results of the battles already shown, subscribe), a 12 s outro laid out for YouTube's end screen, chapters in the description (0:00 Battle 1 ...), ~8-9 minutes (long enough for mid-roll ads later). Thumbnail 1280x720 in the channel's own look with three of the battles' own thumbnails as cards, "7 BATTLES", the question and a FULL ENDINGS tag. Recorded in longs.jsonl.
+- render.js: `LONG=1` (no cliffhanger: the battle plays to its end, with a minute more room in Army Clash), `SLOT=<n>` (Tower and Territory: which slot's map and line-ups), and `matchup`/`result` in meta.json.
+
 ## 2026-11-28: Clickbait videos
 
 - **Clickbait specials** (`specials.js`, `rules.specials` every 3rd video, offset 0; `SPECIAL=<id>` forces one): 16 hand-made dream match-ups with their own titles that are always true to the video: zombies vs pirates, ninjas vs samurai, robots vs knights (with a mech), wizards vs snipers, orcs vs elves, vampires vs a castle guard, vikings vs skeletons, a dragon vs archers, cowboys vs space troopers, demons vs dwarves, werewolves vs vampires, knights vs a tank, trolls vs musketeers, witches vs plague doctors, giants vs tiny soldiers, fire vs ice (a phoenix). Balanced on the spot like any creative match-up; never on a three-way slot; the special is recorded in videos.jsonl. Rules for new ones are at the top of specials.js (original groups only: no real brands/games/characters, no real countries at war, nothing that reads as news).

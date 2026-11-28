@@ -39,7 +39,8 @@ const VID = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8
 const OUTRO = process.env.SECS ? 0 : VID.outroSeconds || 0;
 const SECS = process.env.SECS ? Number(process.env.SECS) : OUTRO ? (VID.fightSeconds || 60) + OUTRO : 60;
 // (the finale's slow motion adds up to about 8 s after the battle: rules.video.finale)
-const MAXFRAMES = FPS * (OUTRO ? SECS + 16 : SECS);
+// (LONG=1: a long-form battle runs to its real ending, so it gets a minute more room)
+const MAXFRAMES = FPS * (OUTRO ? SECS + 16 + (process.env.LONG === '1' ? 60 : 0) : SECS);
 // the intro (rules.intro, Rellz 2026-11-15: "instead of the video starting right in the battle it should be a bit like the
 // thumbnail and should be a few seconds giving context about who vs who"): a short title card before the battle
 const INTRO = (() => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).intro || {}; return r.on && (!process.env.SECS || process.env.INTRO === '1') ? Math.max(1, Math.min(4, r.seconds || 2.4)) : 0; })();
@@ -624,7 +625,8 @@ async function main() {
     const CLR = rules.cliffhanger || {};
     // (rules.video.calmCam: no fast-forward, so the Short may run out before the battle does; then it ends on the cliffhanger right there)
     const outOfTime = CALM && director && game.phase === 'fight' && director.t >= FIGHT_S;
-    if (CLR.on !== false && game.phase === 'fight' && (outOfTime || (finale && game.fightT >= finale.t - (finale.how === 'kill' ? (CLR.lead ?? 0.5) : (CLR.leadTime ?? 1.5))))) {
+    // (LONG=1: a battle for a long-form video, which plays to its real ending: no cliffhanger)
+    if (CLR.on !== false && process.env.LONG !== '1' && game.phase === 'fight' && (outOfTime || (finale && game.fightT >= finale.t - (finale.how === 'kill' ? (CLR.lead ?? 0.5) : (CLR.leadTime ?? 1.5))))) {
       const still = createCanvas(W * RS, H * RS); still.getContext('2d').drawImage(canvas, 0, 0);
       const C = new Cliff({ W, H, RS, fps: FPS, seed: bseed, seconds: CLR.seconds || 3.4, question: game.N === 3 ? 'WHO SURVIVES?!' : 'WHO WINS?!', cta: ['SUBSCRIBE', 'TO SEE THE ENDING'] });
       C.sounds(synth, (i + 1) / FPS + OFF);
@@ -776,6 +778,9 @@ async function main() {
   const relatedLine = related ? `▶ ${related.kin ? 'Their last battle' : 'Watch next'}: ${related.title} https://youtube.com/shorts/${related.id}` : null;
   const meta = {
     seed,
+    // (long-form videos, long.js) who fought and who won, in a few words
+    matchup: ids.map(i => `${ns[i]} ${armyName(i)}`).join(' vs '),
+    result: game.winner != null && game.winner >= 0 && ns[game.winner] ? `${ns[game.winner]} ${armyName(game.winner)} wins` : 'a draw',
     seconds: +DUR.toFixed(2),
     title: Holiday.title(HOL, title),
     description: [
