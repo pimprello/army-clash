@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28: the royal announcer
+
+- The narrator is now a royal announcer (Rellz: "make army clash voice sound like royal announcer"): two deep British Kokoro voices blended (bm_george, bm_daniel), slow and grand, a touch lower, with lines turned into proclamations ("Let the battle begin!", "Behold! Their titan has fallen!", "Hear ye! Victory is declared!"); the same event keys, so `commentary.js` picks them as before. Every narrator now goes through Tower Clash's effects (air, ghostly double, soft squeeze, two soft echoes; `sfx/make_kokoro.py`, the same file in all three games).
+
 ## 2026-11-28: floating calls kept on screen
 
 - Floating calls and damage numbers are kept inside the arena, so a "TRIPLE KILL" near the edge is never cut off (`drawFloats` in `engine.js`; found in Tower Clash, the same fix in all three games).
