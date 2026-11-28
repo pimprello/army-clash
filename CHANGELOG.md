@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-28: "WHO WINS? COMMENT!" poll (from Tower Clash)
+
+- Tower Clash's "WHAT'S YOUR GUESS?" card gets people commenting, so Army Clash now has its own: 12 s into the fight a card asks WHO WINS? COMMENT! (WHO SURVIVES? in a three-way) with each army as a coloured choice, for 3.8 s, in the notice lane so it never sits on a banner or card (`drawGuess` in engine.js; `opts.guess` false = off, `opts.guessAt` moves it). Looks only.
+
 ## 2026-11-28: Long-form videos every 3 days
 
 - Rellz: "make longs that are posted once every 3 days with cool thumbnail". `long.js` (same file in all three games) + `.github/workflows/long-army-clash.yml` + `long-slot.js`: every 3 days from 29 Nov at 14:00 London (the clock wakes it), a 16:9 video of 7 brand-new battles played to their REAL endings (the Shorts stop on the cliffhanger, so the long is where the answers are): the battle sharp in the middle (cropped to the game, a third bigger than the full vertical frame), a blurred copy behind, a left panel (BATTLE n/7, who fights, PAUSE & PICK A WINNER) and a right panel (the results of the battles already shown, subscribe), a 12 s outro laid out for YouTube's end screen, chapters in the description (0:00 Battle 1 ...), ~8-9 minutes (long enough for mid-roll ads later). Thumbnail 1280x720 in the channel's own look with three of the battles' own thumbnails as cards, "7 BATTLES", the question and a FULL ENDINGS tag. Recorded in longs.jsonl.

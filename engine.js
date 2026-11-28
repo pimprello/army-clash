@@ -4433,6 +4433,7 @@ const RVB = (() => {
           this.drawChapters(c);
           if (this.evo) this.drawEvolveCards(c);
           if (this.market2) this.drawShopCard(c);
+          this.drawGuess(c);
         }
         c.restore();
       });
@@ -10535,6 +10536,31 @@ const RVB = (() => {
     // top of each other (Rellz, 2026-11-15: "when a notification comes it should not stack on top of each other"). Every frame
     // each notice claims its box in drawing order; one that would overlap a box already claimed by another kind slides clear
     // of it (down, or up for the chapter pill at the bottom), easing there so nothing jumps. Looks only: drawn after the battle.
+    // (2026-11-28, from Tower Clash: its "WHAT'S YOUR GUESS?" card gets people commenting) a few seconds into the fight a card
+    // asks WHO WINS? with each army as a coloured choice to comment. Looks only (it reads the battle clock, never changes it);
+    // it takes its place in the notice lane (noteFit), so it never sits on a banner or a card; rules.ui.guess false = off.
+    drawGuess(ctx) {
+      if (this.opts.guess === false || this.noUi || this.phase !== 'fight' || !this.cmb) return;
+      const N = this.N, t0 = this.opts.guessAt ?? 12, dur = 3.8, k = this.fightT - t0;
+      if (k < 0 || k > dur || this.finWin()) return;
+      const a0 = clamp(Math.min(k / 0.3, (dur - k) / 0.4), 0, 1), a = a0 * a0 * (3 - 2 * a0), pop = easeOutBack(clamp(k / 0.35, 0, 1));
+      const w = N === 3 ? 760 : 660, h = 136, x = VW / 2 - w / 2;
+      let y = AR.y + AR.h - h - 40;
+      if (this.noteR) y += this.noteFit('guess', 'guess', x, y, w, h, -1);
+      ctx.save(); ctx.globalAlpha = a; ctx.translate(VW / 2, y + h / 2); ctx.scale(pop, pop); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      roundRect(ctx, -w / 2, -h / 2, w, h, 20); ctx.fillStyle = 'rgba(8,11,20,0.92)'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = COL.gold; ctx.stroke();
+      ctx.font = font(34, 800); spaced(ctx, 2); strokeText(ctx, N === 3 ? 'WHO SURVIVES? COMMENT!' : 'WHO WINS? COMMENT!', 0, -32, COL.white, COL.ink, 6); spaced(ctx, 0);
+      const bw = N === 3 ? 220 : 260, gap = N === 3 ? 240 : 300;
+      for (let i = 0; i < N; i++) {
+        const tm = TEAMS[i], wob = 1 + 0.04 * Math.sin(this.t * 6 + i * 2), bx = (i - (N - 1) / 2) * gap;
+        ctx.save(); ctx.translate(bx, 28); ctx.scale(wob, wob);
+        roundRect(ctx, -bw / 2, -26, bw, 52, 26); ctx.fillStyle = tm.c; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = COL.ink; ctx.stroke();
+        ctx.font = font(30, 800); const nm = tm.name, z = Math.min(1, (bw - 30) / ctx.measureText(nm).width); ctx.scale(z, z);
+        if (lumOf(tm.c) > 0.42) { ctx.fillStyle = COL.ink; ctx.fillText(nm, 0, 2); } else strokeText(ctx, nm, 0, 2, COL.white, 'rgba(8,11,20,0.9)', 6);
+        ctx.restore();
+      }
+      ctx.restore(); ctx.textBaseline = 'alphabetic';
+    },
     noteBegin() {
       this.noteR = this.opts.noStack ? [] : null;
       const t = this.t, dt = this.noteT === undefined ? 0 : clamp(t - this.noteT, 0, 0.1);
