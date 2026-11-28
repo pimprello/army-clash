@@ -405,3 +405,6 @@ No film bars: the director's cinematic moments get a vignette, a warm/cool grade
 ## ui.tidy
 
 - `true`: looks only. Wooden power-up crates with badges, no fog sheet or fog blobs, gentle screen shake (30%), thin faint shockwave rings.
+
+## `fun` (2026-11-28): the fun layer
+`fun.js`, the same in all three games, looks and sound only: comic captions with cartoon stings (`sfx/fun/`, made by `sfx/make_fun.py`) on big moments, reaction faces up the left edge, a hidden golden duck (one in ten a rainbow duck) with a soft quack, and context prompts (find the duck, like if you're stressed, still sure about your pick, last chance to lock in your pick). `on` (false = none of it), `maxCaps` (captions a video, 4), `capGap` (seconds between captions, 7).

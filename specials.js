@@ -40,4 +40,17 @@ module.exports = [
     titles: ['An Army Of GIANTS vs Tiny Soldiers 😱', 'Giants Stomp Into Battle... 👣', 'Can Tiny Soldiers Beat Giants? 👣'], tags: ['giants vs soldiers', 'giant battle', 'size battle'] },
   { id: 'phoenix-frost', top: side('FIRE CULT', { firearcher: 0.6, imp: 0.4 }, ['phoenix']), bottom: side('ICE LEGION', { frostwitch: 0.5, shieldbearer: 0.5 }),
     titles: ['Fire vs Ice: The Ultimate Battle 🔥❄️', 'The Phoenix Tried To Melt An Ice Army 🔥', 'Fire Army vs Ice Army: Who Wins? ❄️'], tags: ['fire vs ice', 'phoenix battle', 'elemental battle'] },
+  // (2026-11-28, Rellz: "make the videos funnier") the silly ones, still real fights with true titles
+  { id: 'band-ogres', top: side('MARCHING BAND', { drummer: 0.4, bannerman: 0.3, pikeman: 0.3 }), bottom: side('OGRE GANG', { ogre: 0.7, troll: 0.3 }),
+    titles: ['They Sent The MARCHING BAND To War 🥁😂', 'A Marching Band vs OGRES 🥁', 'The Band Played On... vs Ogres 🎺😂'], tags: ['marching band vs ogres', 'funny battle', 'ogre army'] },
+  { id: 'archers-choppers', top: side('ARCHER CAMP', { archer: 0.6, longbow: 0.4 }), bottom: side('CHOPPER SQUAD', { drone: 0.5, rifleman: 0.5 }, ['helicopter']),
+    titles: ['Bows And Arrows vs A HELICOPTER 🏹🚁', 'Arrows vs Rotor Blades: Who Wins? 🚁😂', 'Can Arrows Stop A Helicopter? 🏹'], tags: ['archers vs helicopter', 'medieval vs modern', 'funny battle'] },
+  { id: 'pirates-ninjas', top: side('PIRATE CREW', { pirate: 0.7, musketeer: 0.3 }), bottom: side('NINJA CLAN', { ninja: 0.75, assassin: 0.25 }),
+    titles: ['Pirates vs Ninjas: The Oldest Debate Ever 🏴‍☠️🥷', 'Finally Settling Pirates vs Ninjas 😤', 'Pirates vs Ninjas... Who REALLY Wins? 🥷'], tags: ['pirates vs ninjas', 'pirate battle', 'ninja battle'] },
+  { id: 'robots-zombies', top: side('ROBOT ARMY', { robot: 0.7, drone: 0.3 }), bottom: side('ZOMBIE HORDE', { zombie: 0.8, skeleton: 0.2 }),
+    titles: ['Robots vs Zombies: Who Survives The Apocalypse? 🤖🧟', 'The Robots Met A Zombie Horde 🧟😳', 'Zombies Want To Eat ROBOTS?! 🤖😂'], tags: ['robots vs zombies', 'zombie apocalypse', 'robot army'] },
+  { id: 'sirens-pirates', top: side('SIREN REEF', { siren: 0.65, gargoyle: 0.35 }), bottom: side('PIRATE CREW', { pirate: 0.7, musketeer: 0.3 }),
+    titles: ['Sirens Sang To A Pirate Crew... 🧜😂', 'Pirates vs Sirens: Don\'t Listen! 🏴‍☠️', 'Sirens Lured A Pirate Crew... 🧜'], tags: ['pirates vs sirens', 'siren battle', 'pirate battle'] },
+  { id: 'mammoth-knights', top: side('ICE AGE HERD', { rhino: 0.6, ogre: 0.4 }, ['mammoth']), bottom: side('ROYAL KNIGHTS', { knight: 0.6, pikeman: 0.4 }),
+    titles: ['Knights vs A MAMMOTH Stampede 🦣', 'They Brought A Mammoth To A Knight Fight 🦣😂', 'Can Knights Stop A Mammoth? 🛡️'], tags: ['knights vs mammoth', 'stampede', 'funny battle'] },
 ];

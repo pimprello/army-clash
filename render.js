@@ -25,6 +25,7 @@ const NOTCH = !!(require('./rules.json').ui || {}).notch;
 const chronicle = require('./chronicle.js');
 const Music = require('./music.js');
 const Commentary = require('./commentary.js');
+const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, the hidden duck, prompts (looks and sound only)
 RVB.makeCanvas = (w, h) => createCanvas(w, h);
 
 // rules.video.scale 2 = 4K: everything is laid out in 1080x1920 units and drawn at twice the size (not stretched up).
@@ -568,11 +569,22 @@ async function main() {
   }
   const OFF = PRE + CH_S;
   const pkCalls = [], pkCrowd = [];
+  // (2026-11-28, Rellz: "make the videos funnier ... prompts with context ... viewer retention") the fun layer (fun.js, the same in
+  // all three games): comic captions with cartoon stings on big moments, reaction faces, a hidden golden duck to spot, and two
+  // context prompts (find the duck; still sure about your pick?). Looks and sound only.
+  const FU = rules.fun || {}, fEnd = Math.min(FIGHT_S, finale ? finale.t : FIGHT_S);
+  const FUN = FU.on === false ? null : Fun.create({ seed, cues: pkCalls, font: (s, w = 800) => `${w} ${s}px ${RVB.FONT || 'sans-serif'}`, maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
+    box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: OFF + 8, to: OFF + Math.max(12, fEnd * 0.8) }, laneY: 1180,
+    prompts: [{ at: OFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
+      { at: OFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
+      { at: OFF + fEnd * 0.6, dur: 2.8, text: game.N === 3 ? 'STILL SURE WHO SURVIVES?' : 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }] });
   let pkEndAt = null;
   // the slow-motion replay of the final kill (rules.picks.replay): the last moments of the fight are kept at half size, and as the
   // battle ends they play again at half speed over the start of the outro, then fade back; the video is no longer for it
   const RP = PK && PK.replay !== false ? { n: Math.round((PK.replaySecs ?? 0.8) * FPS), ring: [], at: -1, k: 0 } : null;
   let cliffed = false;
+  const aHist = [], aEmo = [null, null], aLow = [false, false];
+  let lastCall = false;   // (the fun layer's last-chance prompt)
   for (let i = 0; i < MAXFRAMES; i++) {
     ctx.setTransform(RS, 0, 0, RS, 0, 0);
     const z0 = game.cam && game.cam.z, punch = muOn && MU.pulse !== false && game.cam && game.phase === 'fight' && game.fightT > FIGHT_S - 6 ? Music.pulse(mp, i / FPS + OFF) : 0;
@@ -614,6 +626,25 @@ async function main() {
           if (k === 0) synth.play({ type: 'whoosh' }, (i + 0.5) / FPS + OFF);
         } else if (RP.ring.length) RP.ring.length = 0;
       }
+    }
+    if (FUN && game.phase === 'fight') {
+      ctx.setTransform(RS, 0, 0, RS, 0, 0);
+      // (2026-11-28, "make the videos funnier") the two armies react on the scoreboard: an army that loses a big chunk in a moment
+      // pulls a shocked face by its count and the other one laughs; one down to its last three sweats it out (looks only)
+      if (game.N === 2) {
+        const tv = i / FPS + OFF, now = [0, 1].map(t => game.alive[t] || 0);
+        aHist.push(now); if (aHist.length > 90) aHist.shift();
+        const was = aHist[0];
+        for (let t = 0; t < 2; t++) {
+          if (was[t] - now[t] >= Math.max(6, was[t] * 0.18) && tv - (aEmo[t] ? aEmo[t].t : -9) > 4) { aEmo[t] = { t: tv, f: 'shock' }; if (!aEmo[1 - t] || tv - aEmo[1 - t].t > 1) aEmo[1 - t] = { t: tv, f: 'laugh' }; }
+          if (now[t] > 0 && now[t] <= 3 && !aLow[t]) { aLow[t] = true; aEmo[t] = { t: tv, f: 'shock' }; }
+          const e = aEmo[t];
+          if (e && tv - e.t < 1.6) { const k = (tv - e.t) / 1.6, pz = k < 0.12 ? 0.5 + 0.5 * k / 0.12 * 1.1 : 1; ctx.save(); ctx.globalAlpha = Math.min(1, (1 - k) * 4); Fun.drawFace(ctx, e.f, t ? 700 : 380, 292 - 8 * Math.sin(k * Math.PI), 26 * pz); ctx.restore(); }
+        }
+      }
+      // (with the calm camera the Short can run out of time before the finale: then the freeze comes when the director's clock hits FIGHT_S)
+      if (!lastCall && ((finale && game.fightT >= finale.t - 7.5) || (CALM && director && director.t >= FIGHT_S - 7))) { lastCall = true; FUN.trigger({ text: process.env.LONG === '1' ? 'LOCK IN YOUR PICK NOW!' : 'LAST CHANCE TO LOCK IN YOUR PICK', dur: 2.6, col: '#FCA5A5' }, i / FPS + OFF); }
+      FUN.draw(ctx, i / FPS + OFF, { quiet: (!!finale && game.fightT > finale.t - 3) || (CALM && director && director.t >= FIGHT_S - 2.5) });
     }
     const frame = canvas.toBuffer('raw');
     if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain');
@@ -665,7 +696,7 @@ async function main() {
   const GEN = PK && PK.general && PK.general.on ? PK.general : null, vBus = GEN ? { L: new Float32Array(synth.L.length), R: new Float32Array(synth.R.length) } : null, vDips = GEN ? [] : null;
   if (PK && (PK.commentator !== false || PK.crowd !== false)) {
     const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: OFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5),
-      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, gap: PK.callGap ?? 6,
+      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], gap: PK.callGap ?? 6,
       ...(GEN ? { lines: 'general', bus: vBus, fade: GEN.fade || [0.04, 0.25], wet: GEN.wet ?? 0.22, soft: !!GEN.soft, beat: mp && GEN.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
     console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
   }
@@ -852,6 +883,8 @@ async function main() {
     })(),
   };
   if (HOL) meta.description = `${HOL.emoji} ${HOL.line}\n\n${meta.description}`.slice(0, 4900);
+  // (2026-11-28) the hidden duck: the description asks viewers to comment the time they spotted it (rewatch bait)
+  if (FUN) { meta.description = `${meta.description}\n\n${FUN.duckLine()}`.slice(0, 4900); meta.fun = FUN.meta(); }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   // the thumbnail: out/thumb.jpg (upload.js sets it on the video when YouTube allows it)
   if (TH.on && thumbLists) {
