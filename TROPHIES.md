@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 602 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 603 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -68,7 +68,7 @@ Records from 602 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - EXECUTIONER SLAYER: 8
 - UNMAKER SLAYER: 9
 - MAGMA COLOSSUS SLAYER: 10
-- FORTRESS SLAYER: 11
+- FORTRESS SLAYER: 12
 - MECH SLAYER: 12
 - GLACIER BEHEMOTH SLAYER: 13
 - PLAYER SLAYER: 14
@@ -80,7 +80,7 @@ Records from 602 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - COLOSSUS SLAYER: 23
 - ACID LEVIATHAN SLAYER: 24
 - IRONHORN SLAYER: 24
-- STORM COLOSSUS SLAYER: 24
+- STORM COLOSSUS SLAYER: 25
 - DRAGON SLAYER: 26
 - CYCLOPS SLAYER: 26
 - SPIDER QUEEN SLAYER: 33
@@ -157,7 +157,7 @@ Records from 602 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Mossback Tribe | 30 | 19 | 11 | 1149 | 1 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Thornheart Circle | 19 | 15 | 4 | 949 | 1 lost | 6 |
-| Frostwhisper Tribe | 30 | 14 | 16 | 1328 | 5 lost | 4 |
+| Frostwhisper Tribe | 31 | 14 | 17 | 1328 | 6 lost | 4 |
 | Hollowbark Kin | 32 | 14 | 18 | 1154 | 1 won | 3 |
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
@@ -188,6 +188,7 @@ Records from 602 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-11-28 21:35: The Crew of the Golden Parrot Take the Battlefield (5th win · 18 kills)
 - 2026-11-28 19:11: The Coven of Ash Take the Battlefield (5th win · 16 kills)
 - 2026-11-27 22:31: The Viper Company Take the Canyon Pass (3 wins in a row · 18 kills)
 - 2026-11-27 13:41: The Gloomcap Circle Take the Battlefield (revenge denied · 6th win · 44 kills)
@@ -197,4 +198,3 @@ Records from 602 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-25 22:31: The Black Bear Clan Take the Battlefield (3 wins in a row · 40 kills)
 - 2026-11-25 17:38: The Stormhorn Tribe Take the Trench Line (streak ended · 4 wins in a row · 21 kills)
 - 2026-11-25 13:55: The Mossback Tribe Take the Battlefield (revenge! · 19th win · 24 kills)
-- 2026-11-24 22:34: The House of the Black Kite Take the Canyon Pass (4th win · 30 kills)
