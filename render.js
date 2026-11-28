@@ -575,6 +575,7 @@ async function main() {
   const FU = rules.fun || {}, fEnd = Math.min(FIGHT_S, finale ? finale.t : FIGHT_S);
   const FUN = FU.on === false ? null : Fun.create({ seed, cues: pkCalls, font: (s, w = 800) => `${w} ${s}px ${RVB.FONT || 'sans-serif'}`, maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
     box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: OFF + 8, to: OFF + Math.max(12, fEnd * 0.8) }, laneY: 1180,
+    guest: { self: 'army', from: OFF + 12, to: OFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
     prompts: [{ at: OFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
       { at: OFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
       { at: OFF + fEnd * 0.6, dur: 2.8, text: game.N === 3 ? 'STILL SURE WHO SURVIVES?' : 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }] });
@@ -583,7 +584,8 @@ async function main() {
   // battle ends they play again at half speed over the start of the outro, then fade back; the video is no longer for it
   const RP = PK && PK.replay !== false ? { n: Math.round((PK.replaySecs ?? 0.8) * FPS), ring: [], at: -1, k: 0 } : null;
   let cliffed = false;
-  const aHist = [], aEmo = [null, null], aLow = [false, false];
+  const aHist = [], aEmo = [null, null], aLow = [false, false], aBehind = [null, null];
+  let aComeback = false;
   let lastCall = false;   // (the fun layer's last-chance prompt)
   for (let i = 0; i < MAXFRAMES; i++) {
     ctx.setTransform(RS, 0, 0, RS, 0, 0);
@@ -635,6 +637,10 @@ async function main() {
         const tv = i / FPS + OFF, now = [0, 1].map(t => game.alive[t] || 0);
         aHist.push(now); if (aHist.length > 90) aHist.shift();
         const was = aHist[0];
+        // (2026-11-28) a comeback: an army that was well behind (three quarters of the other's count or less) takes the lead by 3+
+        // once in a video; the narrator and the captions get a 'comeback' cue (looks and sound only)
+        for (let t = 0; t < 2; t++) { if (now[t] > 0 && now[t] <= now[1 - t] * 0.75) aBehind[t] = tv; }
+        if (!aComeback) for (let t = 0; t < 2; t++) if (aBehind[t] != null && tv - aBehind[t] < 20 && now[t] >= now[1 - t] + 3) { aComeback = true; pkCalls.push({ t: tv, kind: 'comeback' }); }
         for (let t = 0; t < 2; t++) {
           if (was[t] - now[t] >= Math.max(6, was[t] * 0.18) && tv - (aEmo[t] ? aEmo[t].t : -9) > 4) { aEmo[t] = { t: tv, f: 'shock' }; if (!aEmo[1 - t] || tv - aEmo[1 - t].t > 1) aEmo[1 - t] = { t: tv, f: 'laugh' }; }
           if (now[t] > 0 && now[t] <= 3 && !aLow[t]) { aLow[t] = true; aEmo[t] = { t: tv, f: 'shock' }; }
@@ -696,7 +702,7 @@ async function main() {
   const GEN = PK && PK.general && PK.general.on ? PK.general : null, vBus = GEN ? { L: new Float32Array(synth.L.length), R: new Float32Array(synth.R.length) } : null, vDips = GEN ? [] : null;
   if (PK && (PK.commentator !== false || PK.crowd !== false)) {
     const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: OFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5),
-      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], gap: PK.callGap ?? 6,
+      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6,
       ...(GEN ? { lines: 'general', bus: vBus, fade: GEN.fade || [0.04, 0.25], wet: GEN.wet ?? 0.22, soft: !!GEN.soft, beat: mp && GEN.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
     console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
   }
@@ -741,7 +747,7 @@ async function main() {
   const tf = game.tribeFacts ? game.tribeFacts() : null;
   const skinNames = skins ? ids.map(i => (skins[i] && RVB.SKINS[skins[i]] ? RVB.SKINS[skins[i]].name : null)) : undefined;
   const nationBattle = pair.every(k => NATION[k]);
-  const { title: title0, kind: titleKind0 } = makeTitle({
+  const { title: title0, kind: titleKind0 } = makeTitle({ guest: !!(FUN && FUN.guest),
     cliff: cliffed,
     teams: pair, nations: nationBattle ? NATION : null, flags: FLAG, docs: game.doc, start: game.start.slice(0, ids.length),
     left: ids.map(t => game.alive[t] + game.reserve[t]), gained: ids.map(t => (game.gained && game.gained[t]) || 0), winner: game.winner,
@@ -884,7 +890,7 @@ async function main() {
   };
   if (HOL) meta.description = `${HOL.emoji} ${HOL.line}\n\n${meta.description}`.slice(0, 4900);
   // (2026-11-28) the hidden duck: the description asks viewers to comment the time they spotted it (rewatch bait)
-  if (FUN) { meta.description = `${meta.description}\n\n${FUN.duckLine()}`.slice(0, 4900); meta.fun = FUN.meta(); }
+  if (FUN) { meta.description = `${meta.description}\n\n${FUN.duckLine()}${FUN.guest ? `\n${FUN.guestLine()}` : ''}`.slice(0, 4900); meta.fun = FUN.meta(); }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   // the thumbnail: out/thumb.jpg (upload.js sets it on the video when YouTube allows it)
   if (TH.on && thumbLists) {

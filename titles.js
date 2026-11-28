@@ -107,6 +107,7 @@ function makeTitle(f) {
   if (x.universe) facts.push('A UNIVERSE Opened Inside Him 🌌');
   if (x.transform) facts.push('The Last One TRANSFORMED 😱');
   if (x.living) facts.push('The Weapons Came ALIVE 🗡️');
+  if (f.guest) facts.push('A Surprise GUEST Crashed The Battle 😳');   // (2026-11-28: a narrator from another Clash channel dropped in)
   if (f.mvp && f.mvp.kills >= 12) facts.push(`One ${tc2(L(f.mvp.type))} Got ${f.mvp.kills} KILLS 😳`);
   if (f.mvp && f.mvp.kills >= 20) facts.push('One Troop CARRIED the Whole Army 😳');
   if (f.drops.some(d => d.kind === 'heavy' && d.team === w)) facts.push('The Airdrop Had a SURPRISE Inside 📦');
