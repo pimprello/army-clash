@@ -2267,7 +2267,8 @@
       "on": true,
       "slow": 0.5,
       "focus": false
-    }
+    },
+    "steadyCam": {"on": true}
   },
   "thumbnail": {
     "on": true

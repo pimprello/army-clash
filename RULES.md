@@ -412,3 +412,7 @@ No film bars: the director's cinematic moments get a vignette, a warm/cool grade
 ## brand (2026-11-29)
 
 The frame round the battlefield in the channel's own colour, like its profile picture and banner: `top`, `mid`, `bottom` (the gradient, top to bottom), `rays` (how strong the faint white rays are). `on: false` (or `BRAND=0`) = the old near-black navy. Looks only.
+
+## video.steadyCam (2026-11-29)
+
+`on`: the camera holds still between the big moments (a dead zone for re-framing, no filler drift or crate punch-ins), kill-cams at least 8 s apart, spot shots only for priority 70+. Camera and pace only. `on: false` = the busier camera from before.

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-29: a steadier camera, cinematic moments only
+
+Rellz: "dont move the camera that much, cinematic zoom in on important events, update all 3 ... make it better for viewer retention". With `rules.video.steadyCam` on (`engine.js` `Director`, camera and pace only, the battle is the same):
+
+1. No filler moves: the "battle" drift (a random push-in on the busiest fighting every 6 s) and the punch-in on a supply crate being grabbed are gone.
+2. Between the big moments the framing holds still: it only re-frames when the armies have clearly moved (more than 110 px, or the zoom by more than 0.1), and then slowly.
+3. The cinematic moments stay and get room: first blood, the giants' kill-cams (now at least 8 s apart, so a battle full of titans isn't one close-up after another), the last troop of an army, FINAL PUSH / LAST STAND, the finale. Spot shots from the new troops and systems only for the bigger ones (priority 70+, at least 6 s apart, 14 s for the rest), a hero's killing spree at most twice (20 s apart), a blast punch-in at most every 12 s.
+4. On a test battle the camera went from 24 shots in 87 s to 16, spaced out (Camera: line in the log).
+
 ## 2026-11-29: the battlefield's rim closes at the bottom (long-form)
 
 Rellz, on the first Territory Clash long: "fix longs border should be here". The battlefield in the landscape layout ran to the bottom edge of the picture, so its white rim had no bottom. It now ends 22 px above the bottom (a little smaller: Army/Tower 940x934, Territory 860x932) and the rim goes all the way round (`long.js` `landPlan`, `landFrames`).

@@ -5024,7 +5024,7 @@ const RVB = (() => {
           if (e.big) {
             // a giant, tank or dragon goes down: kill-cam (if we were already following it, stay on it)
             if (sh && sh.kind === 'killcam' && sh.follow === e.unit) { sh.died = this.t; sh.x = e.x; sh.y = e.y; sh.follow = null; g.snd('thud'); }
-            else if (this.canSlow(1.2)) want(80, () => { this.start('killcam', { prio: 80, dur: 1.9, died: this.t, x: e.x, y: e.y, z: 2.3, ts: 0.22, slowFor: 0.9, bars: 1, vig: 0.5, spd: 9, zspd: 9, sfx: 'whoosh' }); g.snd('thud'); });
+            else if (this.canSlow(1.2) && !(g.opts.steadyCam && this.t < (this.kcNext || 0))) want(80, () => { if (g.opts.steadyCam) this.kcNext = this.t + 8; this.start('killcam', { prio: 80, dur: 1.9, died: this.t, x: e.x, y: e.y, z: 2.3, ts: 0.22, slowFor: 0.9, bars: 1, vig: 0.5, spd: 9, zspd: 9, sfx: 'whoosh' }); g.snd('thud'); });
           }
         }
       }
@@ -5032,13 +5032,13 @@ const RVB = (() => {
       if (this.t > this.cool) for (const e of ev) {
         if (e.type !== 'blast') continue;
         let n = 0; for (const d of ev) if (d.type === 'death' && Math.hypot(d.x - e.x, d.y - e.y) < 80) n++;
-        if (n >= 3 && this.canSlow(0.4)) { want(50, () => { this.start('blast', { prio: 50, dur: 1.3, x: e.x, y: e.y, z: 1.75, ts: 0.4, slowFor: 0.5, vig: 0.25, spd: 8, zspd: 8, sfx: 'whoosh' }); this.cool = this.t + 6; }); break; }
+        if (n >= 3 && this.canSlow(0.4)) { want(50, () => { this.start('blast', { prio: 50, dur: 1.3, x: e.x, y: e.y, z: 1.75, ts: 0.4, slowFor: 0.5, vig: 0.25, spd: 8, zspd: 8, sfx: 'whoosh' }); this.cool = this.t + (g.opts.steadyCam ? 12 : 6); }); break; }
       }
       // a giant, tank or dragon about to fall: get there first, in slow motion, so the fall itself is the close-up
       for (const u of g.units) {
         if (UNIT[u.type].rank !== 0 || u.dead || this.doomed.has(u) || u.hp > u.max * 0.1) continue;
         this.doomed.add(u);
-        if (this.canSlow(1.8)) want(80, () => this.start('killcam', { prio: 80, dur: 3.4, follow: u, z: 2.2, ts: 0.3, slowFor: 2.4, bars: 1, vig: 0.45, spd: 6, zspd: 6, sfx: 'whoosh' }));
+        if (this.canSlow(1.8) && !(g.opts.steadyCam && this.t < (this.kcNext || 0))) want(80, () => { if (g.opts.steadyCam) this.kcNext = this.t + 8; this.start('killcam', { prio: 80, dur: 3.4, follow: u, z: 2.2, ts: 0.3, slowFor: 2.4, bars: 1, vig: 0.45, spd: 6, zspd: 6, sfx: 'whoosh' }); });
         break;
       }
       // the last troop of an army: follow it to the end
@@ -5052,14 +5052,14 @@ const RVB = (() => {
       // battle events: follow the supply crate down, punch in when it's grabbed, slow motion as the airstrike lands, pull back for meteors
       for (const e of ev) {
         if (e.type === 'airdrop') want(55, () => this.start('airdrop', { prio: 55, dur: e.ev.release + e.ev.T + 0.9, drop: e.ev, z: 1.55, spd: 2.5, zspd: 2 }));
-        if (e.type === 'grab') want(56, () => this.start('grab', { prio: 56, dur: 1.6, x: e.x, y: e.y, z: 1.9, spd: 6, zspd: 6 }));
+        if (e.type === 'grab' && !g.opts.steadyCam) want(56, () => this.start('grab', { prio: 56, dur: 1.6, x: e.x, y: e.y, z: 1.9, spd: 6, zspd: 6 }));
         if (e.type === 'airstrike') want(75, () => this.start('airstrike', { prio: 75, dur: 3.2, x: e.ev.cx, y: e.ev.cy, z: 1.45, spd: 3, zspd: 2.5, ts: this.canSlow(0.6) ? 0.4 : 1, slowFrom: 1.5, slowFor: 2.4, bars: 1, vig: 0.3, sfx: 'whoosh' }));
         if (e.type === 'hazard') want(46, () => this.start('hazard', e.ev.type === 'tornado' ? { prio: 46, dur: 3.8, chase: e.ev, z: 1.45, spd: 2.5, zspd: 2 } : { prio: 46, dur: 3.4, x: this.cx, y: this.cy, z: 1.05, spd: 2, zspd: 2, vig: 0.22 }));
         if (e.type === 'meteors') want(45, () => this.start('meteors', { prio: 45, dur: 4.6, x: this.cx, y: this.cy, z: 1.06, spd: 2, zspd: 2, vig: 0.25 }));
       }
       // big moments from the new troops and systems (fusions, possessions, boss phases, portals...), and a split-second hit-stop on a crushing crit
       for (const e of ev) {
-        if (e.type === 'spot' && ((e.prio || 58) >= 80 || this.t > (this.spotNext || 0))) want(e.prio || 58, () => { this.spotNext = this.t + 8; this.start('spot', { prio: e.prio || 58, dur: e.dur || 2.2, x: e.x, y: e.y, follow: e.follow, z: e.z || 1.8, ts: e.slow && this.canSlow(0.6) ? 0.35 : 1, slowFor: e.slow ? 0.9 : 0, bars: e.slow ? 1 : 0, vig: e.slow ? 0.35 : 0.15, spd: 5, zspd: 4.5, sfx: e.slow ? 'whoosh' : undefined }); });
+        if (e.type === 'spot' && (!g.opts.steadyCam || ((e.prio || 58) >= 70 && this.t > (this.spotMin || 0))) && ((e.prio || 58) >= 80 || this.t > (this.spotNext || 0))) want(e.prio || 58, () => { this.spotNext = this.t + (g.opts.steadyCam ? 14 : 8); this.spotMin = this.t + 6; this.start('spot', { prio: e.prio || 58, dur: e.dur || 2.2, x: e.x, y: e.y, follow: e.follow, z: e.z || 1.8, ts: e.slow && this.canSlow(0.6) ? 0.35 : 1, slowFor: e.slow ? 0.9 : 0, bars: e.slow ? 1 : 0, vig: e.slow ? 0.35 : 0.15, spd: 5, zspd: 4.5, sfx: e.slow ? 'whoosh' : undefined }); });
         if (e.type === 'hitstop' && !e.short && this.t > (this.stopNext || 0) && this.canSlow(0.25)) { this.stopNext = this.t + 5; this.stopT = this.t + 0.09; }
         // (rules.ui.shine) a heavy blow: three frames frozen, then straight back to speed
         // (rules.ui.shine) a heavy blow: a quick dip into slow motion and straight back (eased: a hard freeze reads as a dropped frame)
@@ -5068,13 +5068,13 @@ const RVB = (() => {
       // FINAL PUSH and LAST STAND: a slow push-in on the heaviest fighting
       for (const e of ev) if (e.type === 'push' && e.stage !== 2) want(35, () => { const h = this.hotspot(); this.start('push', { prio: 35, dur: 2.6, x: h.x, y: h.y, z: e.stage === 3 ? 1.5 : 1.35, spd: 1.4, zspd: 1.1 }); });
       // a troop on a killing spree: follow it for a moment, with a kill counter
-      if (this.t > this.cool && this.t > (this.heroNext || 0) && this.heroes.size < 3 && (!this.shot || this.shot.prio < 40)) {
+      if (this.t > this.cool && this.t > (this.heroNext || 0) && this.heroes.size < (g.opts.steadyCam ? 2 : 3) && (!this.shot || this.shot.prio < 40)) {
         let hero = null;
         for (const u of g.units) if ((u.kills || 0) >= 6 && !this.heroes.has(u) && (!hero || u.kills > hero.kills)) hero = u;
-        if (hero) { this.heroes.add(hero); this.start('hero', { prio: 40, dur: 2.6, follow: hero, z: 1.75, vig: 0.12, spd: 4, zspd: 3.5, tag: true }); this.heroNext = this.t + 14; }
+        if (hero) { this.heroes.add(hero); this.start('hero', { prio: 40, dur: 2.6, follow: hero, z: 1.75, vig: 0.12, spd: 4, zspd: 3.5, tag: true }); this.heroNext = this.t + (g.opts.steadyCam ? 20 : 14); }
       }
       // nothing special for a while: drift in on the busiest fighting
-      if (!this.shot && this.t - this.wideSince > 6 && this.t > this.cool && this.debt < 1.2) {
+      if (!this.shot && !g.opts.steadyCam && this.t - this.wideSince > 6 && this.t > this.cool && this.debt < 1.2) {
         const h = this.hotspot();
         this.start('battle', { prio: 10, dur: this.R.range(2.6, 3.4), x: h.x, y: h.y, z: this.R.range(1.25, 1.42), spd: 1.3, zspd: 1.1, track: true });
       }
@@ -5108,7 +5108,10 @@ const RVB = (() => {
       if (!sh && g.opts.clean && g.phase === 'fight') { const f = this.fitAll(); tx = f.x; ty = f.y; tz = f.z; spd = 1.6; zspd = 1.2;
         // (rules.video.calmCam, Rellz 2026-11-23: "make the match focus on the most interesting parts") leaning towards where the
         // fighting is thickest, a little closer, once the armies have met (camera only)
-        if (g.opts.calmCam && g.opts.calmCam.focus && g.fightT > 4) { const h = this.hotspot(); tx = f.x * 0.35 + h.x * 0.65; ty = f.y * 0.35 + h.y * 0.65; tz = Math.max(f.z, 1.3); spd = 1.2; zspd = 0.9; } }
+        if (g.opts.calmCam && g.opts.calmCam.focus && g.fightT > 4) { const h = this.hotspot(); tx = f.x * 0.35 + h.x * 0.65; ty = f.y * 0.35 + h.y * 0.65; tz = Math.max(f.z, 1.3); spd = 1.2; zspd = 0.9; }
+        // (rules.video.steadyCam, Rellz 2026-11-29: "dont move the camera that much, cinematic zoom in on important events") between
+        // the big moments the framing holds still and only moves when the armies have clearly moved (a dead zone), slowly
+        if (g.opts.steadyCam) { const H0 = this.hold; if (!H0 || Math.hypot(tx - H0.x, ty - H0.y) > 110 || Math.abs(tz - H0.z) > 0.1) this.hold = { x: tx, y: ty, z: tz }; tx = this.hold.x; ty = this.hold.y; tz = this.hold.z; spd = 0.9; zspd = 0.7; } }
       if (sh) {
         const age = this.t - sh.t0;
         if (sh.kind === 'outro') {
