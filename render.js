@@ -475,13 +475,17 @@ async function main() {
   // ----- the intro (rules.intro): the thumbnail's layout (logo, both armies' troops and counts, VS, WHO WINS?) over the
   // blurred opening battlefield, easing in with a slam, then a flash into the battle's first frame. Looks only: the battle
   // starts exactly as before, everything after it (sound, music, beat punches) is just shifted by the intro's length.
+  // (2026-11-28) the face-off and the thumbnail say the same number as the scoreboard at the start (they used game.start, which
+  // also counts units the scoreboard doesn't, e.g. a king: 32 vs 31 on screen); taken here, before a single tick
+  const START_SHOWN = [0, 1, 2].map(i => { const n = ((game.alive || [])[i] || 0) + ((game.reserve || [])[i] || 0); return n > 0 ? n : (game.start || [])[i]; });
+  const shownCount = i => START_SHOWN[i];
   if (INTRO_F && thumbLists) {
     const ids0 = three ? [0, 1, 2] : [0, 1];
     ctx.setTransform(RS, 0, 0, RS, 0, 0); game.draw(ctx);
     const battle0 = createCanvas(W * RS, H * RS); battle0.getContext('2d').drawImage(canvas, 0, 0);
     const bg1 = createCanvas(W, H); bg1.getContext('2d').drawImage(canvas, 0, 0, W, H);
     const nm = k => (k === 'NEWZEALAND' ? 'NEW ZEALAND' : k);
-    const sides0 = ids0.map(i => ({ team: i, list: thumbLists[i] || [], label: RVB.docLabel(game.doc[i]), name: nm(pair[i]), count: game.start[i] }));
+    const sides0 = ids0.map(i => ({ team: i, list: thumbLists[i] || [], label: RVB.docLabel(game.doc[i]), name: nm(pair[i]), count: shownCount(i) }));
     const tag0 = three ? '1 v 1 v 1' : game.mode && RVB.MODE_HOOK[game.mode] ? RVB.MODE_HOOK[game.mode].replace(/!$/, '') : '';
     const card = createCanvas(W * RS, H * RS), cc = card.getContext('2d'); cc.scale(RS, RS);
     game.drawThumb(cc, bg1, sides0, { tag: tag0 });
@@ -574,7 +578,7 @@ async function main() {
   // context prompts (find the duck; still sure about your pick?). Looks and sound only.
   const FU = rules.fun || {}, fEnd = Math.min(FIGHT_S, finale ? finale.t : FIGHT_S);
   const FUN = FU.on === false ? null : Fun.create({ seed, cues: pkCalls, font: (s, w = 800) => `${w} ${s}px ${RVB.FONT || 'sans-serif'}`, maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
-    box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: OFF + 8, to: OFF + Math.max(12, fEnd * 0.8) }, laneY: 1180,
+    box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: OFF + 8, to: OFF + Math.max(12, fEnd * 0.8) }, laneY: 1090 /* (2026-11-29: above the WHO WINS? poll, which sits at 1140-1300; at 1180 a prompt covered its top) */,
     guest: { self: 'army', from: OFF + 12, to: OFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
     prompts: [{ at: OFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
       { at: OFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
@@ -817,6 +821,7 @@ async function main() {
     seed,
     // (long-form videos, long.js) who fought and who won, in a few words
     matchup: ids.map(i => `${ns[i]} ${armyName(i)}`).join(' vs '),
+    colors: ids.map(i => RVB.TEAMS[i].l || RVB.TEAMS[i].c),   // (2026-11-29: the long-form panel writes each side in its own colour)
     result: game.winner != null && game.winner >= 0 && ns[game.winner] ? `${ns[game.winner]} ${armyName(game.winner)} wins` : 'a draw',
     seconds: +DUR.toFixed(2),
     title: Holiday.title(HOL, title),
@@ -895,7 +900,7 @@ async function main() {
   // the thumbnail: out/thumb.jpg (upload.js sets it on the video when YouTube allows it)
   if (TH.on && thumbLists) {
     const tc = createCanvas(W, H), tctx = tc.getContext('2d');
-    const sides = ids.map(i => ({ team: i, list: thumbLists[i] || [], label: RVB.docLabel(game.doc[i]), name: ns[i].toUpperCase(), count: game.start[i] }));
+    const sides = ids.map(i => ({ team: i, list: thumbLists[i] || [], label: RVB.docLabel(game.doc[i]), name: ns[i].toUpperCase(), count: shownCount(i) }));
     const tag = three ? '1 v 1 v 1' : game.mode && RVB.MODE_HOOK[game.mode] ? RVB.MODE_HOOK[game.mode].replace(/!$/, '') : '';
     if (!thumbBg) { thumbBg = createCanvas(W, H); thumbBg.getContext('2d').drawImage(canvas, 0, 0, W, H); }
     game.drawThumb(tctx, thumbBg, sides, { tag });

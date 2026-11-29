@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-11-29: the bug sweep (all three channels)
+
+Rellz: "make an update for all three shorts and longs make them all to the highest standard ... fix every bug major or minor". Fresh test renders of every game, stills every 1.5 s, read frame by frame.
+1. The face-off and the thumbnail now show the same army sizes as the scoreboard at the start (they counted units the scoreboard doesn't, e.g. 32 vs 31 on screen); checked in a test render: ×32 vs ×36 on both.
+2. The merchant's wares card waits until the roster strips have gone: with a supply drop it made five things on screen at once in a test render.
+3. Notices keep a clear 18 px gap (`noteFit`): a slanted banner's corner still touched the upgrade card under it at 12 px (also in Tower Clash's and Territory Clash's copies of the engine).
+4. The fun layer's prompts sit higher (lane at y 1090): at 1180 the like prompt covered the top of the WHO WINS? COMMENT! poll.
+5. Long-form: each side's name on the battle panel is written in its own colour (`meta.colors`), so the names match the battle beside them (they used a fixed palette, so a blue army could be written in red).
+6. Shared: the titan caption "GG BIG GUY" is now "BYE BIG GUY" ("GG" reads like the end of the battle).
+7. Shared: `long.js` can be required to check its outro card and thumbnail as stills (it still runs as a script as before).
+
 ## 2026-11-28: ENTERTAINMENT MODE (updates 66-76, all three channels)
 
 Rellz: "add a variety of crazy ideas turn this to a crazy sophisticated long prompt then execute make everything much more entertaining ... ENTERTAINMENT!!!". The brief (sent in chat): a cast not a narrator, foresight hooks, sound comedy, big readable reactions, running jokes, truthful clickbait, rhythm, never cluttered, prove it.

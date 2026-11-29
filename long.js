@@ -125,7 +125,8 @@ function panel(metas, i) {
   let y = 350;
   parts.forEach((p, k) => {
     g.font = font(50); const lines = wrap(g, p, PW - 70);
-    for (const ln of lines.slice(0, 2)) { fit(g, ln, PW - 60, 50); out(g, ln, LC, y, ['#FCA5A5', '#93C5FD', '#86EFAC', '#FDE68A'][k % 4], 9); y += 54; }
+    // (2026-11-29) each side in its own colour (the render's meta.colors), so the names match the battle beside them
+    for (const ln of lines.slice(0, 2)) { fit(g, ln, PW - 60, 50); out(g, ln, LC, y, (m.colors || [])[k] || ['#FCA5A5', '#93C5FD', '#86EFAC', '#FDE68A'][k % 4], 9); y += 54; }
     if (k < parts.length - 1) { g.font = font(42); out(g, 'VS', LC, y, G.accent, 9); y += 54; }
   });
   y = Math.max(y + 30, 720);
@@ -260,4 +261,6 @@ async function main() {
   fs.writeFileSync(path.join(OUT, 'long.json'), JSON.stringify({ n: NLONG + 1, title, battles: metas.length, seconds: +probe(final).toFixed(1) }));
   console.log(`Long-form video done in ${((Date.now() - t0) / 60000).toFixed(1)} min: ${final} (${fmt(probe(final))}), "${title}"`);
 }
-main().catch(e => { console.error(e); process.exit(1); });
+// (2026-11-29) run as a script; required, it hands out its card makers so they can be checked as stills
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
+else module.exports = { outroCard, thumbnail, panel, GAMES };

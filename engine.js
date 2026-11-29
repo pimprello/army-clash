@@ -10572,9 +10572,10 @@ const RVB = (() => {
       if (!this.noteR) return 0;
       let dy = 0;
       for (let pass = 0; pass < 4; pass++) {
-        const o = this.noteR.find(r => r.group !== group && x < r.x + r.w && r.x < x + w && y + dy < r.y + r.h + 10 && r.y < y + dy + h + 10);
+        // (2026-11-29: a clear gap of 18 px; at 12 a slanted banner's corner still touched the card under it)
+        const o = this.noteR.find(r => r.group !== group && x < r.x + r.w && r.x < x + w && y + dy < r.y + r.h + 16 && r.y < y + dy + h + 16);
         if (!o) break;
-        dy = dir > 0 ? o.y + o.h + 12 - y : o.y - 12 - h - y;
+        dy = dir > 0 ? o.y + o.h + 18 - y : o.y - 18 - h - y;
       }
       const m = this.noteDY, prev = m[key];
       let cur = dy;
@@ -13600,7 +13601,7 @@ const RVB = (() => {
       if (this.opts.noStack) {
         // (rules.ui.noStack: wait for an upgrade card that's still on screen, then show the shop for its full time)
         if (age < 0 || m.cardDone) return;
-        if (m.cardF === undefined) { if (this.finWin()) { m.cardDone = true; return; } if (this.evo && this.evo.show && age < 4) return; m.cardF = this.fightT - Math.max(0, Math.min(age, 0.05)); m.cardV = this.t; }
+        if (m.cardF === undefined) { if (this.finWin()) { m.cardDone = true; return; } if (this.evo && this.evo.show && age < 4) return; if (this.ui2 && this.rosterK() > 0.02 && age < 4) return;   /* (2026-11-29) and for the roster strips to go: with a banner it made five things on screen at once */ m.cardF = this.fightT - Math.max(0, Math.min(age, 0.05)); m.cardV = this.t; }
         // (smooth UI) once up, the card animates on the video clock, so a hit-stop never freezes it and then makes it jump
         age = m.cardV !== undefined ? this.t - m.cardV : this.fightT - m.cardF;
         if (age > dur) { m.cardDone = true; m.cardFree = this.t + 0.5; return; }
