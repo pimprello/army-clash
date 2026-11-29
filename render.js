@@ -414,7 +414,8 @@ async function main() {
   // ----- music (rules.music, music.js): an original soundtrack written from the seed in this era's style, following the battle.
   // The camera punches in on the beat in the last seconds of the fight, and the outro fades into the opening frame so the
   // Short's replay loops seamlessly. (Looks and sound only: the battle is the same with or without it.)
-  const MU = rules.music || {}, muOn = MU.on !== false;
+  // (2026-11-29) a long-form battle never fades back into its first frame at the end: that's the Shorts' seamless loop
+  const MU = Object.assign({}, rules.music || {}, process.env.LONG === '1' ? { loop: false } : {}), muOn = MU.on !== false;
   const muStyle = { ancient: 'ancient', medieval: 'ancient', fantasy: 'ancient', pirate: 'ancient', modern: 'modern', ww2: 'modern', scifi: 'scifi', future: 'scifi' }[era] || 'epic';
   // (rules.picks.mapMusic: the map's own sound on top of the era's style; festive at Christmas)
   const mp = muOn ? Music.plan(seed, muStyle, Object.assign(PK && PK.mapMusic !== false ? { map, festive: !!(HOL && HOL.key === 'christmas') } : {}, MU.human ? { human: true } : {})) : null, mtr = muOn ? Music.tracker() : null;
@@ -585,7 +586,7 @@ async function main() {
     prompts: [{ at: OFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
       { at: OFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
       { at: OFF + fEnd * 0.6, dur: 2.8, text: game.N === 3 ? 'STILL SURE WHO SURVIVES?' : 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }] });
-  let pkEndAt = null;
+  let pkEndAt = null, landOutro = null;
   // the slow-motion replay of the final kill (rules.picks.replay): the last moments of the fight are kept at half size, and as the
   // battle ends they play again at half speed over the start of the outro, then fade back; the video is no longer for it
   const RP = PK && PK.replay !== false ? { n: Math.round((PK.replaySecs ?? 0.8) * FPS), ring: [], at: -1, k: 0 } : null;
@@ -690,6 +691,7 @@ async function main() {
       if (ev.type === 'pk_crowd') { pkCrowd.push({ t: (i + 1) / FPS + off, k: ev.k || 1 }); continue; }
       synth.play(ev, (i + 1) / FPS + off);
     }
+    if (landOutro == null && game.phase !== 'fight') landOutro = (i + 1) / FPS + off;   // (the long's landscape layout hands back here)
     if (PK && game.phase !== 'fight' && pkEndAt == null && game.fightT > 1) { pkEndAt = (i + 1) / FPS + off; pkCalls.push({ t: pkEndAt, kind: 'end' }); }
     if (mtr) mtr.frame((i + 1) / FPS + off, game);
     game.sfx.length = 0;
@@ -822,6 +824,9 @@ async function main() {
   })();
   const relatedLine = related ? `▶ ${related.kin ? 'Their last battle' : 'Watch next'}: ${related.title} https://youtube.com/shorts/${related.id}` : null;
   const meta = {
+    // (2026-11-29) for the long-form video's landscape layout (long.js): when the battle itself starts (after the cold open and
+    // the face-off; the charge is already on the battlefield) and when the outro (winner, replay) begins
+    land: { intro: +PRE.toFixed(3), outro: landOutro == null ? null : +landOutro.toFixed(3), three: !!three },
     seed,
     // (long-form videos, long.js) who fought and who won, in a few words
     matchup: ids.map(i => `${ns[i]} ${armyName(i)}`).join(' vs '),
