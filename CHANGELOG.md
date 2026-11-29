@@ -10,6 +10,9 @@ Rellz: "make an update for all three shorts and longs make them all to the highe
 5. Long-form: each side's name on the battle panel is written in its own colour (`meta.colors`), so the names match the battle beside them (they used a fixed palette, so a blue army could be written in red).
 6. Shared: the titan caption "GG BIG GUY" is now "BYE BIG GUY" ("GG" reads like the end of the battle).
 7. Shared: `long.js` can be required to check its outro card and thumbnail as stills (it still runs as a script as before).
+8. The hidden duck always shows: it was held back while captions were quiet (e.g. during the roster strips), and then the description would have promised a duck that never appeared.
+9. A guest star only when the line fits before the video freezes: otherwise there's no voice, and now no title or description line claiming one either (`dropGuest`).
+10. No comic captions while the roster strips are up: in a three-way battle they fill the top of the battlefield, and "CALCULATED" landed on them in a test render.
 
 ## 2026-11-28: ENTERTAINMENT MODE (updates 66-76, all three channels)
 

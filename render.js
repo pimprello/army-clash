@@ -654,7 +654,8 @@ async function main() {
       }
       // (with the calm camera the Short can run out of time before the finale: then the freeze comes when the director's clock hits FIGHT_S)
       if (!lastCall && ((finale && game.fightT >= finale.t - 7.5) || (CALM && director && director.t >= FIGHT_S - 7))) { lastCall = true; FUN.trigger({ text: process.env.LONG === '1' ? 'LOCK IN YOUR PICK NOW!' : 'LAST CHANCE TO LOCK IN YOUR PICK', dur: 2.6, col: '#FCA5A5' }, i / FPS + OFF); }
-      FUN.draw(ctx, i / FPS + OFF, { quiet: (!!finale && game.fightT > finale.t - 3) || (CALM && director && director.t >= FIGHT_S - 2.5) });
+      // (quiet too while the roster strips are up: in a three-way they fill the top of the battlefield, where captions pop)
+      FUN.draw(ctx, i / FPS + OFF, { quiet: (!!finale && game.fightT > finale.t - 3) || (CALM && director && director.t >= FIGHT_S - 2.5) || (game.ui2 && game.rosterK && game.rosterK() > 0.05) });
     }
     const frame = canvas.toBuffer('raw');
     if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain');
@@ -708,6 +709,7 @@ async function main() {
     const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: OFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5),
       bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6,
       ...(GEN ? { lines: 'general', bus: vBus, fade: GEN.fade || [0.04, 0.25], wet: GEN.wet ?? 0.22, soft: !!GEN.soft, beat: mp && GEN.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
+    if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
     console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
   }
   const L = new Float32Array(frames), R = new Float32Array(frames);
