@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 603 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 604 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -69,9 +69,9 @@ Records from 603 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - UNMAKER SLAYER: 9
 - MAGMA COLOSSUS SLAYER: 10
 - FORTRESS SLAYER: 12
-- MECH SLAYER: 12
-- GLACIER BEHEMOTH SLAYER: 13
+- MECH SLAYER: 13
 - PLAYER SLAYER: 14
+- GLACIER BEHEMOTH SLAYER: 14
 - CANNON SLAYER: 16
 - STAR EATER SLAYER: 16
 - TANK SLAYER: 17
@@ -84,7 +84,7 @@ Records from 603 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - CYCLOPS SLAYER: 26
 - SPIDER QUEEN SLAYER: 33
-- ELEPHANT SLAYER: 35
+- ELEPHANT SLAYER: 36
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 42
 - TITAN SLAYER: 45
@@ -188,6 +188,7 @@ Records from 603 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-11-29 13:37: The Cipher Cohort Take the Battlefield (revenge! · 5th win · 32 kills)
 - 2026-11-28 21:35: The Crew of the Golden Parrot Take the Battlefield (5th win · 18 kills)
 - 2026-11-28 19:11: The Coven of Ash Take the Battlefield (5th win · 16 kills)
 - 2026-11-27 22:31: The Viper Company Take the Canyon Pass (3 wins in a row · 18 kills)
@@ -197,4 +198,3 @@ Records from 603 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-26 13:40: The Duskwing Tribe Take the Open Plains (11th win · 23 kills)
 - 2026-11-25 22:31: The Black Bear Clan Take the Battlefield (3 wins in a row · 40 kills)
 - 2026-11-25 17:38: The Stormhorn Tribe Take the Trench Line (streak ended · 4 wins in a row · 21 kills)
-- 2026-11-25 13:55: The Mossback Tribe Take the Battlefield (revenge! · 19th win · 24 kills)
