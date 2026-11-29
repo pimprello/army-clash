@@ -13,6 +13,7 @@ Rellz: "make an update for all three shorts and longs make them all to the highe
 8. The hidden duck always shows: it was held back while captions were quiet (e.g. during the roster strips), and then the description would have promised a duck that never appeared.
 9. A guest star only when the line fits before the video freezes: otherwise there's no voice, and now no title or description line claiming one either (`dropGuest`).
 10. No comic captions while the roster strips are up: in a three-way battle they fill the top of the battlefield, and "CALCULATED" landed on them in a test render.
+11. Specials never roll the boss fight: a "Robots vs Knights" special could turn the robot side into a single Cyclops boss with five robots, so the video didn't match its title (`render.js`, after the mode roll). Other modes and every non-special video are unchanged.
 
 ## 2026-11-28: ENTERTAINMENT MODE (updates 66-76, all three channels)
 

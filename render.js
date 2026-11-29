@@ -147,6 +147,8 @@ else if (combat && !three && modeCfg.shares && mu0) {
   let r = modeRoll * total;
   for (const [k, w] of list) if ((r -= w) <= 0) { mode = k; break; }
   if (mode === 'classic') mode = null;
+  // (2026-11-29) a special's title promises its two armies ("Robots vs Knights"), so it never turns one of them into a single boss
+  if (special && mode === 'boss') mode = null;
 }
 let mu = mu0;
 if (mode === 'mirror') {
