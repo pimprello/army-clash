@@ -55,6 +55,8 @@ const seed = process.env.SEED ? Number(process.env.SEED) >>> 0 : crypto.randomBy
 
 // Video rules live in rules.json (team colours, how often swordsmen appear). See RULES.md.
 const rules = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8'));
+// (2026-11-29) the channel's own colour round the battlefield, like its profile picture and banner (rules.brand; engine.js background)
+RVB.BRAND = rules.brand && rules.brand.on !== false && process.env.BRAND !== '0' ? rules.brand : null;
 const pick = RVB.rng(seed ^ 0x5bd1e995);
 function weighted(list) {
   const total = list.reduce((t, x) => t + (x.weight ?? 1), 0);

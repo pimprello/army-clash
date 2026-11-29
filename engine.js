@@ -315,11 +315,25 @@ const RVB = (() => {
     if (bgCache[key] || !api.makeCanvas) return bgCache[key] || null;
     const RS = api.RS || 1, c = api.makeCanvas(Math.round(VW * RS), Math.round(VH * RS));
     const g = c.getContext('2d'); g.scale(RS, RS);
+    // (2026-11-29, Rellz: "give some personality to each channel ... make their themes resemble their pfp/banner") with api.BRAND
+    // (render.js, from rules.brand) the frame round the battlefield is the channel's own colour, deepening downwards, with faint
+    // rays and a few sparkles like its profile picture and banner; without it, the old navy. Looks only.
+    const B = api.BRAND;
     const lin = g.createLinearGradient(0, 0, 0, VH);
-      lin.addColorStop(0, COL.bg0);
-      lin.addColorStop(1, COL.bg1);
+      lin.addColorStop(0, B ? B.top : COL.bg0);
+      if (B && B.mid) lin.addColorStop(0.35, B.mid);
+      lin.addColorStop(1, B ? B.bottom : COL.bg1);
       g.fillStyle = lin;
       g.fillRect(0, 0, VW, VH);
+    if (B) {
+      g.save(); g.translate(VW / 2, 300); g.fillStyle = `rgba(255,255,255,${B.rays ?? 0.04})`;
+      for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 2400, a, a + Math.PI / 36 * 0.9); g.closePath(); g.fill(); }
+      g.restore();
+      for (let i = 0; i < 18; i++) {
+        const h1 = (Math.imul(i + 1, 2654435761) >>> 0), x = h1 % VW, y = (h1 >>> 11) % VH, s = 5 + (h1 >>> 7) % 8;
+        g.save(); g.globalAlpha = 0.18 + ((h1 >>> 3) % 20) / 100; g.fillStyle = '#FFFFFF'; g.beginPath(); g.moveTo(x, y - s); g.quadraticCurveTo(x, y, x + s, y); g.quadraticCurveTo(x, y, x, y + s); g.quadraticCurveTo(x, y, x - s, y); g.quadraticCurveTo(x, y, x, y - s); g.fill(); g.restore();
+      }
+    }
     const glow = (x, y, rad, color) => {
       const rg = g.createRadialGradient(x, y, 0, x, y, rad);
       rg.addColorStop(0, color);
@@ -13601,7 +13615,7 @@ const RVB = (() => {
       if (this.opts.noStack) {
         // (rules.ui.noStack: wait for an upgrade card that's still on screen, then show the shop for its full time)
         if (age < 0 || m.cardDone) return;
-        if (m.cardF === undefined) { if (this.finWin()) { m.cardDone = true; return; } if (this.evo && this.evo.show && age < 4) return; if (this.ui2 && this.rosterK() > 0.02 && age < 4) return;   /* (2026-11-29) and for the roster strips to go: with a banner it made five things on screen at once */ m.cardF = this.fightT - Math.max(0, Math.min(age, 0.05)); m.cardV = this.t; }
+        if (m.cardF === undefined) { if (this.finWin()) { m.cardDone = true; return; } if (this.evo && this.evo.show && age < 4) return; if (this.ui2 && this.rosterK() > 0.02 && age < 4) return; if (this.tribes && this.story && this.t < 4.5 && age < 6) return;   /* (2026-11-29) nor on the tribes' story card at the start */   /* (2026-11-29) and for the roster strips to go: with a banner it made five things on screen at once */ m.cardF = this.fightT - Math.max(0, Math.min(age, 0.05)); m.cardV = this.t; }
         // (smooth UI) once up, the card animates on the video clock, so a hit-stop never freezes it and then makes it jump
         age = m.cardV !== undefined ? this.t - m.cardV : this.fightT - m.cardF;
         if (age > dur) { m.cardDone = true; m.cardFree = this.t + 0.5; return; }

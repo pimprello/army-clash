@@ -1,4 +1,5 @@
 {
+  "brand": {"on": true, "top": "#1E5A9E", "mid": "#123E70", "bottom": "#081A33", "rays": 0.045},
   "teamPairs": [
     {
       "teams": [
