@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-11-29 17:23 | The Ironhorn Went DOWN 💀 | Red wins | https://youtube.com/shorts/DAPbmqYU4mc |
 | 2026-11-29 13:37 | Robots vs Knights... This Wasn't Fair 🤖⚔️ | Gold wins | https://youtube.com/shorts/t2R6YsXPnJk |
 | 2026-11-28 21:35 | This Ending Was WAY Too Close 😰 | White wins | https://youtube.com/shorts/haNm6muzYyk |
 | 2026-11-28 19:11 | LAST STAND: 25 Knights vs Gargoyles 🛡️ | Germany wins | https://youtube.com/shorts/RFJQPMvWXHQ |

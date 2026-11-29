@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 604 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 605 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -80,9 +80,9 @@ Records from 604 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - COLOSSUS SLAYER: 23
 - ACID LEVIATHAN SLAYER: 24
 - IRONHORN SLAYER: 24
-- STORM COLOSSUS SLAYER: 25
 - DRAGON SLAYER: 26
 - CYCLOPS SLAYER: 26
+- STORM COLOSSUS SLAYER: 26
 - SPIDER QUEEN SLAYER: 33
 - ELEPHANT SLAYER: 36
 - GOLEM SLAYER: 42
@@ -154,7 +154,7 @@ Records from 604 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 | Tribe | Battles | Wins | Losses | Kills | Streak | Best streak |
 |---|---|---|---|---|---|---|
-| Mossback Tribe | 30 | 19 | 11 | 1149 | 1 won | 7 |
+| Mossback Tribe | 31 | 20 | 11 | 1203 | 2 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Thornheart Circle | 19 | 15 | 4 | 949 | 1 lost | 6 |
 | Frostwhisper Tribe | 31 | 14 | 17 | 1328 | 6 lost | 4 |
@@ -166,7 +166,7 @@ Records from 604 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Raven Hill Clan | 20 | 12 | 8 | 766 | 4 won | 5 |
 | Brightwater Tribe | 23 | 12 | 11 | 763 | 5 won | 5 |
-| Glimmerdeep Kin | 22 | 12 | 10 | 732 | 1 lost | 6 |
+| Glimmerdeep Kin | 23 | 12 | 11 | 756 | 2 lost | 6 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
 | Frostmere Clan | 28 | 11 | 17 | 883 | 4 lost | 3 |
@@ -179,15 +179,16 @@ Records from 604 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 - **Frostmere Clan vs Greyfang Clan**: met 7 times, last won by Greyfang Clan
 - **Greyfang Clan vs Order of the Silver Stag**: met 5 times, last won by Greyfang Clan
+- **Glimmerdeep Kin vs Mossback Tribe**: met 5 times, last won by Mossback Tribe
 - **Duskwing Tribe vs Hollowbark Kin**: met 5 times, last won by Duskwing Tribe
 - **Silverbough Circle vs Starweave Circle**: met 5 times, last won by Starweave Circle
 - **Duskwing Tribe vs Frostwhisper Tribe**: met 4 times
 - **Red Hawk Company vs Wildbrook Clan**: met 4 times, last won by Wildbrook Clan
 - **Mossback Tribe vs Stormhorn Tribe**: met 4 times, last won by Stormhorn Tribe
-- **Oakshield Clan vs Wildbrook Clan**: met 4 times, last won by Oakshield Clan
 
 ### Latest from the battlefield
 
+- 2026-11-29 17:23: The Mossback Tribe Take the Open Plains (20th win · 54 kills)
 - 2026-11-29 13:37: The Cipher Cohort Take the Battlefield (revenge! · 5th win · 32 kills)
 - 2026-11-28 21:35: The Crew of the Golden Parrot Take the Battlefield (5th win · 18 kills)
 - 2026-11-28 19:11: The Coven of Ash Take the Battlefield (5th win · 16 kills)
@@ -197,4 +198,3 @@ Records from 604 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-26 17:37: The Raven Hill Clan Take the Battlefield (revenge! · 4 wins in a row · 32 kills)
 - 2026-11-26 13:40: The Duskwing Tribe Take the Open Plains (11th win · 23 kills)
 - 2026-11-25 22:31: The Black Bear Clan Take the Battlefield (3 wins in a row · 40 kills)
-- 2026-11-25 17:38: The Stormhorn Tribe Take the Trench Line (streak ended · 4 wins in a row · 21 kills)
