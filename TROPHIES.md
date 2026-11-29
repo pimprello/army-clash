@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 605 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 606 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -75,7 +75,7 @@ Records from 605 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - CANNON SLAYER: 16
 - STAR EATER SLAYER: 16
 - TANK SLAYER: 17
-- SIEGE GOLEM SLAYER: 19
+- SIEGE GOLEM SLAYER: 20
 - HYDRA SLAYER: 21
 - COLOSSUS SLAYER: 23
 - ACID LEVIATHAN SLAYER: 24
@@ -88,7 +88,7 @@ Records from 605 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 42
 - TITAN SLAYER: 45
-- GIANT SLAYER: 46
+- GIANT SLAYER: 48
 
 ## Mutations (rarest first)
 
@@ -162,11 +162,11 @@ Records from 605 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
 | Oakshield Clan | 21 | 13 | 8 | 804 | 1 won | 6 |
+| Glimmerdeep Kin | 24 | 13 | 11 | 783 | 1 won | 6 |
 | Wildbrook Clan | 30 | 12 | 18 | 1015 | 1 won | 2 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Raven Hill Clan | 20 | 12 | 8 | 766 | 4 won | 5 |
 | Brightwater Tribe | 23 | 12 | 11 | 763 | 5 won | 5 |
-| Glimmerdeep Kin | 23 | 12 | 11 | 756 | 2 lost | 6 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
 | Frostmere Clan | 28 | 11 | 17 | 883 | 4 lost | 3 |
@@ -188,6 +188,7 @@ Records from 605 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-11-29 21:35: The Glimmerdeep Kin Take the Battlefield (streak ended · 13th win · 27 kills)
 - 2026-11-29 17:23: The Mossback Tribe Take the Open Plains (20th win · 54 kills)
 - 2026-11-29 13:37: The Cipher Cohort Take the Battlefield (revenge! · 5th win · 32 kills)
 - 2026-11-28 21:35: The Crew of the Golden Parrot Take the Battlefield (5th win · 18 kills)
@@ -197,4 +198,3 @@ Records from 605 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-26 22:13: The Tidebreaker Crew Take the Battlefield (2nd win · 28 kills)
 - 2026-11-26 17:37: The Raven Hill Clan Take the Battlefield (revenge! · 4 wins in a row · 32 kills)
 - 2026-11-26 13:40: The Duskwing Tribe Take the Open Plains (11th win · 23 kills)
-- 2026-11-25 22:31: The Black Bear Clan Take the Battlefield (3 wins in a row · 40 kills)
