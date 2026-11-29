@@ -1,8 +1,8 @@
 # View stats
 
-Updated 2026-11-28 19:23 UTC. 1 videos, 0 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-11-29 17:35 UTC. 2 videos, 0 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 0. Median views per video: 0.
+Total views: 29. Median views per video: 0.
 
 ### By upload hour (UK time)
 
@@ -103,4 +103,5 @@ Total views: 0. Median views per video: 0.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 0 | 0 | LAST STAND: 25 Knights vs Gargoyles 🛡️ |
+| 29 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
+| 0 | 0 | The Ironhorn Went DOWN 💀 |

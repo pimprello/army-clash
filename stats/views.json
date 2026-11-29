@@ -1,109 +1,259 @@
 [
  {
-  "id": "RFJQPMvWXHQ",
-  "date": "2026-11-28 19:11",
-  "title": "LAST STAND: 25 Knights vs Gargoyles 🛡️",
-  "seed": 173003705,
-  "slot": 1126,
+  "id": "DAPbmqYU4mc",
+  "date": "2026-11-29 17:23",
+  "title": "The Ironhorn Went DOWN 💀",
+  "seed": 4170605968,
+  "slot": 1129,
   "era": "wild",
-  "map": "candy",
+  "map": "open",
   "teams": [
-   "GERMANY",
-   "ITALY"
+   "GREEN",
+   "RED",
+   "BLUE"
   ],
   "armies": [
-   "GARGOYLES",
-   "KNIGHTS"
+   "STAREATER",
+   "STORMEMPEROR",
+   "WORLDROOT"
   ],
   "formations": [
-   "echelon",
-   "flanks"
+   "columns",
+   "block"
   ],
   "troops": [],
-  "hook": "LAST STAND: 25 Knights vs Gargoyles 🛡️",
-  "winner": "GERMANY WINS",
+  "hook": "The Ironhorn Went DOWN 💀",
+  "winner": "RED WINS",
+  "wild": true,
+  "sides": [
+   "STAREATER",
+   "STORMEMPEROR",
+   "WORLDROOT"
+  ],
   "cinematic": true,
+  "three": true,
   "titleKind": "title",
   "trophy": {
    "mvp": {
-    "unit": "WAR ELEPHANT",
-    "kills": 5
+    "unit": "STORM EMPEROR",
+    "kills": 29
    },
-   "fight": 31.1,
+   "fight": 55.9,
    "wipeout": true,
-   "left": 34,
-   "moments": [
-    "portal:golem",
-    "extinct:GERMANY"
-   ]
+   "left": 5,
+   "titles": [
+    "STORM COLOSSUS SLAYER"
+   ],
+   "moments": []
   },
-  "mode": "heroes",
-  "heroes": 1,
+  "skins": [
+   null,
+   null,
+   "GHOST"
+  ],
   "combat": true,
-  "balKey": "GARGOYLES|KNIGHTS|heroes1",
-  "balance": 1.793,
+  "balance": [
+   0.994,
+   1.061,
+   0.945
+  ],
   "tribes": [
    {
-    "name": "THE WEEPING GATE",
+    "name": "GLIMMERDEEP KIN",
     "team": 0,
-    "kills": 9,
+    "kills": 24,
     "wt": 2,
-    "at": 1
+    "at": 2
    },
    {
-    "name": "COVEN OF ASH",
-    "team": 0,
-    "kills": 16,
+    "name": "MOSSBACK TRIBE",
+    "team": 1,
+    "kills": 54,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "MOONFANG TRIBE",
+    "team": 2,
+    "kills": 17,
     "wt": 3,
-    "at": 2
-   },
-   {
-    "name": "HIGHMOOR CLAN",
-    "team": 1,
-    "kills": 5,
-    "wt": 1,
-    "at": 2
-   },
-   {
-    "name": "COPPER CROWN COMPANY",
-    "team": 1,
-    "kills": 4,
-    "wt": 0,
-    "at": 2
+    "at": 3
    }
   ],
-  "winTeam": 0,
-  "story": "raid",
+  "winTeam": 1,
+  "story": "stake",
   "chron": [
-   "THE COVEN OF ASH TAKE THE BATTLEFIELD",
-   "5TH WIN · 16 KILLS"
+   "THE MOSSBACK TRIBE TAKE THE OPEN PLAINS",
+   "20TH WIN · 54 KILLS"
   ],
   "economy": {
-   "forges": 13,
-   "trades": 1
+   "forges": 15,
+   "trades": 0,
+   "merchant": "FLAME CORE"
   },
-  "seconds": 54.82,
+  "seconds": 72.43,
   "units": [
-   "siegegolem",
    "stareater",
-   "elephant",
+   "bonecolossus",
+   "ironhorn",
+   "juggernaut",
+   "skeleton",
+   "imp",
+   "stormemperor",
    "glaciergiant",
-   "gargoyle",
-   "vampire",
-   "goliath",
+   "stormcolossus",
+   "spiderqueen",
+   "swordsman",
    "minotaur",
-   "knight",
-   "soldier",
-   "archer",
-   "lancer",
-   "sunking",
-   "musketeer",
-   "valkyrie"
+   "ogre",
+   "worldroot",
+   "siegegolem",
+   "treant",
+   "rhino",
+   "goliath",
+   "wisp",
+   "elf"
   ],
   "views": 0,
   "likes": 0,
   "comments": 0,
-  "secs": 55,
-  "published": "2026-11-28T19:12:22Z"
+  "secs": 73,
+  "published": "2026-11-29T17:24:23Z"
+ },
+ {
+  "id": "t2R6YsXPnJk",
+  "date": "2026-11-29 13:37",
+  "title": "Robots vs Knights... This Wasn't Fair 🤖⚔️",
+  "seed": 2614100967,
+  "slot": 1128,
+  "era": "wild",
+  "map": "jungle",
+  "teams": [
+   "MAGENTA",
+   "GOLD"
+  ],
+  "armies": [
+   "ROBOT ARMY",
+   "ROYAL KNIGHTS"
+  ],
+  "formations": [
+   "wedge",
+   "line"
+  ],
+  "troops": [],
+  "hook": "Robots vs Knights... This Wasn't Fair 🤖⚔️",
+  "winner": "GOLD WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "ROBOT ARMY",
+    "mix": {
+     "robot": 0.75,
+     "drone": 0.25
+    },
+    "heavy": [
+     "mech"
+    ],
+    "base": "robot"
+   },
+   {
+    "name": "ROYAL KNIGHTS",
+    "mix": {
+     "knight": 0.65,
+     "royalguard": 0.35
+    },
+    "heavy": [],
+    "base": "knight"
+   }
+  ],
+  "cinematic": true,
+  "titleKind": "special",
+  "trophy": {
+   "mvp": {
+    "unit": "STORM COLOSSUS",
+    "kills": 11
+   },
+   "fight": 55.5,
+   "wipeout": true,
+   "left": 7,
+   "titles": [
+    "GLACIER BEHEMOTH SLAYER",
+    "ELEPHANT SLAYER",
+    "MECH SLAYER"
+   ],
+   "moments": []
+  },
+  "skins": [
+   "NEON",
+   null
+  ],
+  "combat": true,
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "MOUNTAIN WIND SCHOOL",
+    "team": 0,
+    "kills": 22,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "COMET WING",
+    "team": 0,
+    "kills": 10,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "CIPHER COHORT",
+    "team": 1,
+    "kills": 32,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "THE GRINNING MOON",
+    "team": 1,
+    "kills": 10,
+    "wt": 3,
+    "at": 3
+   }
+  ],
+  "winTeam": 1,
+  "story": "revenge",
+  "chron": [
+   "THE CIPHER COHORT TAKE THE BATTLEFIELD",
+   "REVENGE! · 5TH WIN · 32 KILLS"
+  ],
+  "economy": {
+   "forges": 23,
+   "trades": 3,
+   "merchant": "VENOM CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "mech",
+   "bonecolossus",
+   "elephant",
+   "acidwyrm",
+   "robot",
+   "goliath",
+   "minotaur",
+   "giant",
+   "stormcolossus",
+   "golem",
+   "glaciergiant",
+   "royalguard",
+   "knight",
+   "warmaster",
+   "gunslinger",
+   "pikeman",
+   "alchemist"
+  ],
+  "views": 29,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-11-29T13:39:24Z"
  }
 ]
