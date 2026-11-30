@@ -1,8 +1,8 @@
 # View stats
 
-Updated 2026-11-29 17:35 UTC. 2 videos, 0 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-11-30 13:42 UTC. 4 videos, 1 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 29. Median views per video: 0.
+Total views: 65. Median views per video: 59.
 
 ### By upload hour (UK time)
 
@@ -23,6 +23,7 @@ Total views: 29. Median views per video: 0.
 
 | Day | Videos | Median views | Total views |
 | --- | --- | --- | --- |
+| 2026-11-29 | 1 | 59 | 59 |
 
 ### By era
 
@@ -103,5 +104,7 @@ Total views: 29. Median views per video: 0.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 29 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
-| 0 | 0 | The Ironhorn Went DOWN 💀 |
+| 59 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
+| 6 | 0 | The Ironhorn Went DOWN 💀 |
+| 0 | 0 | Snipers Tried To Hunt Wizards... 🧙 |
+| 0 | 0 | Hold the HILL to Win? Shadows vs Goblins 🚩 |
