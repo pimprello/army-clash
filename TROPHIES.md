@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 608 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 609 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -69,16 +69,16 @@ Records from 608 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - UNMAKER SLAYER: 9
 - FORTRESS SLAYER: 12
 - MECH SLAYER: 13
-- MAGMA COLOSSUS SLAYER: 13
 - PLAYER SLAYER: 14
+- MAGMA COLOSSUS SLAYER: 14
 - GLACIER BEHEMOTH SLAYER: 14
 - CANNON SLAYER: 16
 - STAR EATER SLAYER: 16
 - TANK SLAYER: 17
-- SIEGE GOLEM SLAYER: 20
-- HYDRA SLAYER: 21
+- SIEGE GOLEM SLAYER: 22
+- HYDRA SLAYER: 23
 - COLOSSUS SLAYER: 23
-- ACID LEVIATHAN SLAYER: 24
+- ACID LEVIATHAN SLAYER: 25
 - IRONHORN SLAYER: 25
 - DRAGON SLAYER: 26
 - CYCLOPS SLAYER: 26
@@ -188,6 +188,7 @@ Records from 608 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-11-30 21:26: The Stone River School Take the Canyon Pass (5th win · 46 kills)
 - 2026-11-30 17:41: The Thornwood Company Take the Battlefield (revenge denied · 12th win · 25 kills)
 - 2026-11-30 13:30: The Ashmantle Kin Take the Haunted Crypt (streak ended · 7th win · 29 kills)
 - 2026-11-29 21:35: The Glimmerdeep Kin Take the Battlefield (streak ended · 13th win · 27 kills)
@@ -197,4 +198,3 @@ Records from 608 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-28 19:11: The Coven of Ash Take the Battlefield (5th win · 16 kills)
 - 2026-11-27 22:31: The Viper Company Take the Canyon Pass (3 wins in a row · 18 kills)
 - 2026-11-27 13:41: The Gloomcap Circle Take the Battlefield (revenge denied · 6th win · 44 kills)
-- 2026-11-26 22:13: The Tidebreaker Crew Take the Battlefield (2nd win · 28 kills)
