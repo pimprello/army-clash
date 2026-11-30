@@ -660,7 +660,9 @@ async function main() {
       // (with the calm camera the Short can run out of time before the finale: then the freeze comes when the director's clock hits FIGHT_S)
       if (!lastCall && ((finale && game.fightT >= finale.t - 7.5) || (CALM && director && director.t >= FIGHT_S - 7))) { lastCall = true; FUN.trigger({ text: process.env.LONG === '1' ? 'LOCK IN YOUR PICK NOW!' : 'LAST CHANCE TO LOCK IN YOUR PICK', dur: 2.6, col: '#FCA5A5' }, i / FPS + OFF); }
       // (quiet too while the roster strips are up: in a three-way they fill the top of the battlefield, where captions pop)
-      FUN.draw(ctx, i / FPS + OFF, { quiet: (!!finale && game.fightT > finale.t - 3) || (CALM && director && director.t >= FIGHT_S - 2.5) || (game.ui2 && game.rosterK && game.rosterK() > 0.05) });
+      // (2026-11-29) and the prompt lane waits while the WHO WINS? poll is up just under it (three cards stacked looked crowded)
+      const pollOn = game.cmb && game.opts.guess !== false && game.phase === 'fight' && Math.abs(game.fightT - ((game.opts.guessAt ?? 12) + 1.9)) < 2.4;
+      FUN.draw(ctx, i / FPS + OFF, { quiet: (!!finale && game.fightT > finale.t - 3) || (CALM && director && director.t >= FIGHT_S - 2.5) || (game.ui2 && game.rosterK && game.rosterK() > 0.05), hold: pollOn });
     }
     const frame = canvas.toBuffer('raw');
     if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain');

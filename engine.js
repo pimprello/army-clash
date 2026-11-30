@@ -3676,7 +3676,7 @@ const RVB = (() => {
             const early = tot < best * B.behind && this.fightT - (this.lastBuy ? this.lastBuy[tm] : -9) > B.gap;
             if (this.fightT >= wv.at || this.alive[tm] === 0 || early) {
               this.reinforce(tm, wv); (this.lastBuy || (this.lastBuy = Array(this.N).fill(-9)))[tm] = this.fightT;
-              const n = wv.list.length, txt = `${TEAMS[tm].name} BUY +${n} ${n > 1 ? 'TROOPS' : 'TROOP'}!`;
+              const n = wv.list.length, txt = `${TEAMS[tm].name} BUYS +${n} ${n > 1 ? 'TROOPS' : 'TROOP'}!`;
               // a comeback buy gets the big banner; the ordinary ones a quiet line in the feed, so the screen stays clean
               if (early && this.fightT < wv.at && this.fightT - (this.buyNote ?? -9) > B.note) { this.buyNote = this.fightT; this.banner(txt, TEAMS[tm].c, 1.2); } else this.say(txt, tm); this.snd('coin', { team: tm });
             }
@@ -9881,8 +9881,8 @@ const RVB = (() => {
     forge(tb, which, c) {
       tb.gold -= c.g; tb.iron -= c.i; tb.ups++;
       const N = TIER_NAMES[tb.set], oldK = which === 'w' ? tb.wt : tb.at;
-      if (which === 'w') { tb.wt++; this.say(`${sName(tb.name)} FORGE ${this.wName(tb, tb.wt)} ${N.noun}`, tb.team); }
-      else { tb.at++; this.say(`${sName(tb.name)} PUT ON ${this.aName(tb, tb.at)}`, tb.team); }
+      if (which === 'w') { tb.wt++; this.say(`${sName(tb.name)} FORGES ${this.wName(tb, tb.wt)} ${N.noun}`, tb.team); }
+      else { tb.at++; this.say(`${sName(tb.name)} PUTS ON ${this.aName(tb, tb.at)}`, tb.team); }
       if (this.evo) this.evolveFx(tb, which, oldK);
       tb.forgeT = this.t; tb.forged = (tb.forged || 0) + 1; this.forges = (this.forges || 0) + 1;
       // sparks fly from a few of its troops and from the anvil at its camp
@@ -9890,7 +9890,7 @@ const RVB = (() => {
       for (const u of this.units) if (u.tribe === tb && !u.dead && k++ < 10) this.burst(u.x, u.y, which === 'w' ? '#FFB020' : '#E2E8F0', 3, 140, 0.4, 4, -40);
       this.burst(tb.camp.x, tb.camp.y, '#FFB020', 8, 200, 0.5, 5, -80);
       this.snd('pickup', { team: tb.team });
-      if (which === 'w' && tb.wt === 3 && !this.evo) this.banner(`${sName(tb.name)} FORGE ${N.w[3]} ${N.noun}!`, TEAMS[tb.team].c, 1.6);
+      if (which === 'w' && tb.wt === 3 && !this.evo) this.banner(`${sName(tb.name)} FORGES ${N.w[3]} ${N.noun}!`, TEAMS[tb.team].c, 1.6);
       if (which === 'w' && tb.wt === 3) { this.xf.tier3 = this.xf.tier3 || []; this.xf.tier3.push(tb.team); }
     },
     // two tribes of the same army swap iron for gold (or gold for iron) when it lets one of them forge; a cart carries the goods along the back line
@@ -9916,7 +9916,7 @@ const RVB = (() => {
       this.carts.push({ from: ironFrom, to: buyer, iron, gold, t0: T, dur: 2, team: buyer.team });
       this.tradeAt[buyer.team] = T + (this.trb.tradeGap ?? 5);
       this.trades = (this.trades || 0) + 1;
-      this.say(`${sName(ironFrom.name)} TRADE ${iron} IRON TO ${sName(buyer.name)} FOR ${gold} GOLD`, buyer.team);
+      this.say(`${sName(ironFrom.name)} TRADES ${iron} IRON TO ${sName(buyer.name)} FOR ${gold} GOLD`, buyer.team);
     },
     // ----- the merchant caravan -----
     merchantTick() {
@@ -9988,8 +9988,8 @@ const RVB = (() => {
         }
         this.gained = this.gained || [0, 0, 0]; this.gained[tb.team] += 4;
       }
-      if (item !== 'evolve') this.banner(`${sName(tb.name)} BUY ${name}!`, TEAMS[tb.team].c, 1.6);
-      this.say(`${sName(tb.name)} BUY ${name} FROM THE MERCHANT${behind ? ' (30% OFF)' : ''}`, tb.team);
+      if (item !== 'evolve') this.banner(`${sName(tb.name)} BUYS ${name}!`, TEAMS[tb.team].c, 1.6);
+      this.say(`${sName(tb.name)} BUYS ${name} FROM THE MERCHANT${behind ? ' (30% OFF)' : ''}`, tb.team);
       this.snd('powerup', { team: tb.team });
       this.xf.merchant = { team: tb.team, item, name, tribe: tb.name };
     },
@@ -12125,7 +12125,7 @@ const RVB = (() => {
       const k = 0.7 + 0.3 * inK, X = x => cx + x * k, Y = y => cy + y * k, lay = this.lay;
       if (age < 0.28) this.lay = null;
       ctx.save(); ctx.globalAlpha = a;
-      const head = c.which === 'w' ? (c.tier >= 4 ? `${sName(tb.name)} EVOLVE` : `${sName(tb.name)} UPGRADE`) : `${sName(tb.name)} ARMOUR UP`;
+      const head = c.which === 'w' ? (c.tier >= 4 ? `${sName(tb.name)} EVOLVES` : `${sName(tb.name)} UPGRADES`) : `${sName(tb.name)} ARMOURS UP`;
       this.fitText(ctx, head, X(-W / 2 + 120), Y(-48), 560 * k, 24 * k, 800, true, COL.gold, 'left', 16 * k);
       this.fitText(ctx, `FROM ${c.from}`, X(-W / 2 + 120), Y(-12), 600 * k, 26 * k, 700, false, '#9AA4B2', 'left', 16 * k);
       this.fitText(ctx, c.to, X(-W / 2 + 120), Y(26), 610 * k, 44 * k, 800, true, ecol === '#FFFFFF' ? COL.white : ecol, 'left', 22 * k);
@@ -13495,8 +13495,8 @@ const RVB = (() => {
     useWare(tb, k, behind, n) {
       const T = this.fightT, name = this.wareName(tb, k), at = T + 0.9 + n * 1.6;
       (this.mkQ || (this.mkQ = [])).push({ tb, k, at, name });
-      this.banner(`${sName(tb.name)} BUY ${name}!`, TEAMS[tb.team].c, 1.6);
-      this.say(`${sName(tb.name)} BUY ${name} FROM THE MERCHANT${behind ? ' (30% OFF)' : ''}`, tb.team);
+      this.banner(`${sName(tb.name)} BUYS ${name}!`, TEAMS[tb.team].c, 1.6);
+      this.say(`${sName(tb.name)} BUYS ${name} FROM THE MERCHANT${behind ? ' (30% OFF)' : ''}`, tb.team);
       this.snd('coin', { team: tb.team });
       (this.xf.wares || (this.xf.wares = [])).push({ team: tb.team, item: k, name });
     },
@@ -14956,8 +14956,8 @@ const RVB = (() => {
         const x = clamp(f.x, AR.x + 50, AR.x + AR.w - 50), y = clamp(f.y, AR.y + 50, AR.y + AR.h - 50);
         this.g5.graves.push({ team: f.team, type: f.type, tribe: f.tribe, x, y, t0: T, at: T + 1.7, lt: this.t, done: false });
         const who = sName(first.name), name = labelOf(f.type).replace(/^THE /, '');
-        this.banner(`${who} BUY THE GRAVEYARD SPELL!`, TEAMS[f.team].c, 1.6);
-        this.say(`${who} PAY ${price} GOLD TO RAISE THEIR ${name} FROM THE GRAVE`, f.team);
+        this.banner(`${who} BUYS THE GRAVEYARD SPELL!`, TEAMS[f.team].c, 1.6);
+        this.say(`${who} PAYS ${price} GOLD TO RAISE THEIR ${name} FROM THE GRAVE`, f.team);
         this.snd('coin', { team: f.team }); this.snd('rumble', { pan: (x - AR.x) / AR.w * 1.4 - 0.7 });
         if (this.camEv) this.camEv.push({ type: 'spot', x, y, prio: 82, dur: 3.1, z: 1.9 });
         ((this.xf || (this.xf = {})).graves || (this.xf.graves = [])).push({ team: f.team, type: f.type, price });
@@ -15351,8 +15351,8 @@ const RVB = (() => {
       if (!BOOK[k]) return this.useWare(tb, k, behind, n);
       const T = this.fightT, name = BOOK[k].name, at = T + 0.9 + n * 1.8;
       (this.mkQ || (this.mkQ = [])).push({ tb, k, at, name, sp3: true });
-      this.banner(`${sName(tb.name)} BUY ${name}!`, TEAMS[tb.team].c, 1.6);
-      this.say(`${sName(tb.name)} BUY ${name} FROM THE MERCHANT${behind ? ' (30% OFF)' : ''}`, tb.team);
+      this.banner(`${sName(tb.name)} BUYS ${name}!`, TEAMS[tb.team].c, 1.6);
+      this.say(`${sName(tb.name)} BUYS ${name} FROM THE MERCHANT${behind ? ' (30% OFF)' : ''}`, tb.team);
       this.snd('coin', { team: tb.team });
       ((this.xf || (this.xf = {})).wares || (this.xf.wares = [])).push({ team: tb.team, item: k, name });
     },

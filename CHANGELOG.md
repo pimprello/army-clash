@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-11-30: polish pass (overlays, grammar, the cliffhanger, the long outro)
+
+Rellz: "improve logic, overlays, ui and everything make everything visually pleasing and fix all visual bugs". Full test renders of all three games were checked second by second at full size, and every bug found was fixed:
+
+- **Grammar on the banners and the ticker** (`engine.js`): a team or a tribe is one side, so "TEAL BUYS +3 TROOPS!", "ASH WOLF CLAN BUYS THE GRAVEYARD SPELL!", "... PAYS 22 GOLD TO RAISE ...", "... FORGES STEEL BLADES", "... PUTS ON ...", "... TRADES 2 IRON ...", and on the upgrade cards "... EVOLVES / UPGRADES / ARMOURS UP" (they said BUY, PAY, FORGE ...).
+- **Three cards stacked** (`render.js`): while the WHO WINS? COMMENT! poll is up, the fun layer's prompt lane above it waits (a test had LIKE IF YOU'RE ENJOYING THE BATTLE, the poll and the chapter pill in three rows on top of the battle).
+- `node check-layout.js` passes (39 battles).
+
+Shared with the other two games:
+
+- **The cliffhanger** (`cliffhanger.js`): the storm of reaction faces now rises only in the lower part of the frame (y 1560 to 1030) and fades out below the words, so no face sits on WHO WINS?! or SUBSCRIBE TO SEE THE ENDING; and the frozen picture goes soft over half a second (a blur made once from the frozen frame), so the question stands out from whatever cards and bubbles were up at the freeze (a test had a boss's speech bubble peeking out from behind WHO WINS?!).
+- **The fun layer** (`fun.js`): a `hold` option lets a game keep the prompt lane clear while a card of its own sits next to it (a prompt due then waits, one already up bows out early with its usual fade). Only Army Clash uses it, for its WHO WINS? poll; without it nothing changes.
+- **Long-form videos** (`long.js`): the info card's lines are centred in the card with even gaps, the results rows are never taller than 92 px, and when the results card has room left a dashed YOUR SCORE box asks viewers to keep count. The outro now moves: it is drawn frame by frame (the rays turn slowly and the sparkles twinkle, HOW MANY DID YOU GET RIGHT? pops in, the score line fades up, the two video tiles slide in from the sides, SUBSCRIBE pops and then breathes with a ring, with a whoosh and a pop), everything is settled by 1.4 s and stays put so YouTube's end-screen elements sit on still placeholders, and the last half second fades to black. The old outro's push-in had zoomed to 1.43x by the end, cutting off the edges of the tiles and the headline. If drawing it fails, the still with a gentle push-in is used as before.
+
+Already-posted videos don't change; the next scheduled posts show it.
+
 ## 2026-11-29: a steadier camera, cinematic moments only
 
 Rellz: "dont move the camera that much, cinematic zoom in on important events, update all 3 ... make it better for viewer retention". With `rules.video.steadyCam` on (`engine.js` `Director`, camera and pace only, the battle is the same):
