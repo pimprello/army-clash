@@ -663,7 +663,7 @@ const RVB = (() => {
     // at screen size where their spot is, so they don't swell, blur or swim with the zoom. (Looks only.)
     drawFloats(ctx, cam) {
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const cx = AR.x + AR.w / 2, cy = AR.y + AR.h / 2;
+      const cx = AR.x + AR.w / 2, cy = AR.y + AR.h / 2, fm = ctx.getTransform(), fRS = api.RS || 1;
       for (const f of this.floats) {
         const a = f.age, L = f.life, k = clamp(a / L, 0, 1);
         const fin = easeOutCubic(clamp(a / 0.16, 0, 1)), o = clamp((L - a) / Math.min(0.4, L * 0.45), 0, 1), fout = o * o * (3 - 2 * o);
@@ -677,7 +677,9 @@ const RVB = (() => {
         // outlined text is slow to draw, so each text is drawn once into a picture and stamped from then on
         const sp = textSprite(f.text, f.size, f.color);
         // (2026-11-28) kept inside the arena, so a call near the edge ("TRIPLE KILL" by a tower on the rim) is never cut off
-        if (sp) { const w = sp.w * sc, hh = sp.h * sc; x = Math.max(AR.x + 10 + w / 2, Math.min(AR.x + AR.w - 10 - w / 2, x)); ctx.drawImage(sp.cv, x - w / 2, y - hh / 2, w, hh); continue; }
+        // (2026-11-30) and, low on the screen, kept left of the like/comment column (right of x 860 from y 900 down: a test had MIMIC!
+        // and SHIELD BROKEN! under the buttons)
+        if (sp) { const w = sp.w * sc, hh = sp.h * sc; x = Math.max(AR.x + 10 + w / 2, Math.min(AR.x + AR.w - 10 - w / 2, x)); if (fm.a > 0 && (fm.d * (y + hh / 2) + fm.f) / fRS > 900) x = Math.min(x, (860 * fRS - fm.e) / fm.a - w / 2); ctx.drawImage(sp.cv, x - w / 2, y - hh / 2, w, hh); continue; }
         ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
         ctx.font = font(f.size, 800);
         strokeText(ctx, f.text, 0, 0, f.color, COL.ink, 9);
@@ -4162,107 +4164,9 @@ const RVB = (() => {
       if (zoom && 'patternQuality' in ctx) ctx.patternQuality = 'good';
       if (zoom) { ctx.save(); this.applyCam(ctx); }
       if (this.liveDecor && !this.liveDecorTop) this.drawLiveDecor(ctx);
-      // arrows
+      // (2026-11-30) the shots and explosions are drawn after the troops now (drawShots): a bullet flies at chest height and a
+      // fireball engulfs whoever it hits, so neither belongs under the troops, the blood or the bones
       ctx.lineCap = 'round';
-      const tracers = [], snipes = [], lasers = {};
-      if (this.clean && this.arrows.length) {
-        // (rules.ui.clean) every shot is tied to whoever fired it: a streak in the shooter's team colour from its muzzle to the
-        // shot, fading as the shot flies off, so it's clear who is shooting at whom even in a crowd (looks only)
-        ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 2.2;
-        for (const a of this.arrows) {
-          const o = a.from; if (!o || o.dead || LOBS[a.kind]) continue;
-          const dx = a.x - o.x, dy = a.y - o.y, d = Math.hypot(dx, dy);
-          if (d > 170 || d < o.r + 2) continue;
-          const tm = TEAMS[o.team]; ctx.globalAlpha = 0.6 * (1 - d / 170); ctx.strokeStyle = tm ? tm.l : '#FFFFFF';
-          ctx.beginPath(); ctx.moveTo(o.x + dx / d * o.r, o.y + dy / d * o.r); ctx.lineTo(a.x, a.y); ctx.stroke();
-        }
-        ctx.restore();
-      }
-      // (logic) a little person's shot leaves from its gun or bow, at chest height, not from its feet (drawn only)
-      const lifted = [];
-      if (this.humans) for (const a of this.arrows) { const o = a.from || a.owner; if (o && HUMAN[o.type] && !LOBS[a.kind]) { const lf = o.r * 0.32; a._ly = lf; a.y -= lf; lifted.push(a); } }
-      for (const a of this.arrows) {
-        const l = Math.hypot(a.vx, a.vy) || 1, ux = a.vx / l, uy = a.vy / l;
-        if (XSHOT[a.kind]) { this.drawShot(ctx, a, ux, uy); continue; }
-        if (a.kind === 'fireball') {
-          // a glowing purple-orange ball on a low arc
-          const p = a.t / a.T, hgt = Math.sin(Math.PI * p) * 22;
-          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 11, 0, TAU); ctx.fillStyle = 'rgba(192,132,252,0.35)'; ctx.fill();
-          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 6, 0, TAU); ctx.fillStyle = '#FFB347'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#7C3AED'; ctx.stroke();
-          continue;
-        }
-        if (a.kind === 'grenade') {
-          // arcs up and down on the way: shadow on the ground, grenade above it
-          const p = a.t / a.T, hgt = Math.sin(Math.PI * p) * 38;
-          ctx.beginPath(); ctx.ellipse(a.x, a.y, 5, 3, 0, 0, TAU); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
-          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 5, 0, TAU); ctx.fillStyle = '#4A6B2E'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COL.ink; ctx.stroke();
-          continue;
-        }
-        if (a.kind === 'shell') {
-          ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,159,28,0.45)';
-          ctx.beginPath(); ctx.moveTo(a.x - ux * 26, a.y - uy * 26); ctx.lineTo(a.x, a.y); ctx.stroke();
-          ctx.beginPath(); ctx.arc(a.x, a.y, 5, 0, TAU); ctx.fillStyle = '#2B2F36'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COL.ink; ctx.stroke();
-          continue;
-        }
-        if (a.kind === 'laser') { (lasers[a.team] || (lasers[a.team] = [])).push(a.x, a.y, ux, uy); continue; }
-        if (a.kind === 'rocket') {
-          // a small rocket with a flame behind it
-          ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,159,28,0.7)'; ctx.beginPath(); ctx.moveTo(a.x - ux * 22, a.y - uy * 22); ctx.lineTo(a.x - ux * 6, a.y - uy * 6); ctx.stroke();
-          ctx.lineWidth = 7; ctx.strokeStyle = COL.ink; ctx.beginPath(); ctx.moveTo(a.x - ux * 9, a.y - uy * 9); ctx.lineTo(a.x + ux * 6, a.y + uy * 6); ctx.stroke();
-          ctx.lineWidth = 4; ctx.strokeStyle = '#D9DEE6'; ctx.stroke();
-          continue;
-        }
-        if (a.kind === 'cannonball') {
-          const p = a.t / a.T, hgt = Math.sin(Math.PI * p) * 60;
-          ctx.beginPath(); ctx.ellipse(a.x, a.y, 7, 4.5, 0, 0, TAU); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
-          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 8, 0, TAU); ctx.fillStyle = '#1C1E22'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#5B6472'; ctx.stroke();
-          continue;
-        }
-        if (a.kind === 'bullet' || a.kind === 'sniper') {
-          // collected here and drawn together below (one stroke per kind keeps busy firefights fast and tidy)
-          if (a.tracer !== false) (a.kind === 'sniper' ? snipes : tracers).push(a.x, a.y, ux, uy);
-          continue;
-        }
-        if (a.bolt) {
-          // crossbow bolt: thicker, longer, with a gold streak
-          ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,210,63,0.35)';
-          ctx.beginPath(); ctx.moveTo(a.x - ux * 44, a.y - uy * 44); ctx.lineTo(a.x, a.y); ctx.stroke();
-          ctx.lineWidth = 4.5; ctx.strokeStyle = COL.steel;
-          ctx.beginPath(); ctx.moveTo(a.x - ux * 24, a.y - uy * 24); ctx.lineTo(a.x + ux * 6, a.y + uy * 6); ctx.stroke();
-          continue;
-        }
-        ctx.lineWidth = 3; ctx.strokeStyle = COL.steel;
-        ctx.beginPath(); ctx.moveTo(a.x - ux * 18, a.y - uy * 18); ctx.lineTo(a.x + ux * 4, a.y + uy * 4); ctx.stroke();
-      }
-      for (const a of lifted) { a.y += a._ly; a._ly = undefined; }
-      if (tracers.length) {
-        ctx.beginPath();
-        for (let i = 0; i < tracers.length; i += 4) { ctx.moveTo(tracers[i] - tracers[i + 2] * 16, tracers[i + 1] - tracers[i + 3] * 16); ctx.lineTo(tracers[i], tracers[i + 1]); }
-        ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,226,122,0.85)'; ctx.stroke();
-      }
-      for (const tm in lasers) {
-        // laser bolts glow in their team's colour around a white core
-        const L = lasers[tm]; if (!L.length) continue;
-        ctx.beginPath();
-        for (let i = 0; i < L.length; i += 4) { ctx.moveTo(L[i] - L[i + 2] * 24, L[i + 1] - L[i + 3] * 24); ctx.lineTo(L[i], L[i + 1]); }
-        ctx.lineWidth = 7; ctx.strokeStyle = rgba(TEAMS[tm].c, 0.55); ctx.stroke();
-        ctx.lineWidth = 2.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
-      }
-      if (snipes.length) {
-        ctx.beginPath();
-        for (let i = 0; i < snipes.length; i += 4) { ctx.moveTo(snipes[i] - snipes[i + 2] * 60, snipes[i + 1] - snipes[i + 3] * 60); ctx.lineTo(snipes[i], snipes[i + 1]); }
-        ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,240,180,0.22)'; ctx.stroke();
-        ctx.beginPath();
-        for (let i = 0; i < snipes.length; i += 4) { ctx.moveTo(snipes[i] - snipes[i + 2] * 40, snipes[i + 1] - snipes[i + 3] * 40); ctx.lineTo(snipes[i], snipes[i + 1]); }
-        ctx.lineWidth = 3; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
-      }
-      // explosions: a quick orange fireball with a bright ring
-      for (const b of this.booms || []) {
-        const p = b.t / 0.45, rr = b.r * (0.45 + 0.8 * p);
-        ctx.beginPath(); ctx.arc(b.x, b.y, rr, 0, TAU); ctx.fillStyle = b.magic ? `rgba(168,85,247,${(1 - p) * 0.5})` : b.zap ? `rgba(160,220,255,${(1 - p) * 0.55})` : `rgba(255,150,40,${(1 - p) * 0.5})`; ctx.fill();
-        ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,230,150,${1 - p})`; ctx.stroke();
-        if (p < 0.25) { ctx.beginPath(); ctx.arc(b.x, b.y, rr * 0.5, 0, TAU); ctx.fillStyle = `rgba(255,255,230,${(0.25 - p) * 3})`; ctx.fill(); }
-      }
       if (this.ext) this.drawField(ctx);
       // units by type for fewer state changes
       const cheer = this.phase === 'outro' ? this.winner : -1;
@@ -4360,35 +4264,15 @@ const RVB = (() => {
         if (HPBAR[u.type] && u.hp < u.max && !(this.clean && u.r < 20 && UNIT[u.type].rank !== 0)) {
           // (shine: health bars go over the troops' layer, so they get no gloss)
           const bar = (c, a) => { const w = u.r * 2, k = c.globalAlpha; c.globalAlpha = a; c.fillStyle = COL.ink; c.fillRect(x - w / 2 - 2, y - this.headR(u) - 13, w + 4, 8); c.fillStyle = tm.l; c.fillRect(x - w / 2, y - this.headR(u) - 11, w * clamp(u.hp / u.max, 0, 1), 4); c.globalAlpha = k; };
-          if (this.uiK < 0.999) { const a = ctx.globalAlpha; this._uiQ.push(c => bar(c, a)); }
-          else if (SH) { const a = ctx.globalAlpha; this._shHP.push(() => bar(mainCtx, a)); } else { const a = ctx.globalAlpha; bar(ctx, a); }
+          // (2026-11-30) always with the late world UI, after every shot, spell and effect, so nothing is drawn across a bar
+          { const a = ctx.globalAlpha; this._uiQ.push(c => bar(c, a)); }
         }
         if (this.ext) { if (this.uiK < 0.999) { const a = ctx.globalAlpha; this._uiQ.push(c => { c.globalAlpha = a; this.drawStatus(c, u, x, y, tm); c.globalAlpha = 1; }); } else this.drawStatus(ctx, u, x, y, tm); }
         ctx.globalAlpha = 1;
       }
       if (ART) this.flushArt(ctx);
       if (SH) { this.shineEnd(mainCtx, ctx); ctx = mainCtx; }
-      if (this._uiQ.length) { const q = this._uiQ; this._uiQ = []; this.uiLayer(ctx, c => { for (const f of q) f(c); }); }
-      if (this._labQ) this.uiLayer(ctx, ctx => {
-        // (logic) a name is kept inside what the camera shows, and is left out for a moment while a floating word (a kill streak,
-        // a callout) sits on it, so the two never print across each other
-        const Q = this._labQ, V = this.viewRect(ctx); this._labQ = null; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        // (smooth UI) names fade in and out over a few frames; a single still (no frame just before it) shows them as they are
-        const live = this._labFT !== undefined && this.t >= this._labFT && this.t - this._labFT < 0.3; this._labFT = this.t;
-        for (const q of Q) {
-          ctx.font = q.f; const [text, x0, y0, ...rest] = q.a, w = ctx.measureText(text).width, x = clamp(x0, V.x0 + w / 2 + 6, V.x1 - w / 2 - 6), y = clamp(y0, V.y0 + 14, V.y1 - 14);
-          const on = q.on !== false && !this.floats.some(f => f.age < f.life && Math.abs(f.x - x) < (w + String(f.text).length * f.size * 0.5) / 2 && Math.abs(f.y - 30 - y) < 34);
-          let al = on ? 1 : 0;
-          if (q.u) {
-            const o = q.u;
-            if (o.labAT === undefined || this.t < o.labAT || this.t - o.labAT > 0.3) { o.labA = live ? 0 : al; o.labAT = this.t; }
-            o.labA += (al - o.labA) * (1 - Math.exp(-(this.t - o.labAT) * 10)); o.labAT = this.t; al = o.labA;
-          }
-          if (al < 0.03) continue;
-          ctx.globalAlpha = al; strokeText(ctx, text, x, y, ...rest); ctx.globalAlpha = 1;
-        }
-        ctx.textBaseline = 'alphabetic';
-      });
+      this.drawShots(ctx);
       if (this.cast3on) this.drawCast3Fx(ctx);
       if (this.c4on) this.drawCast4Fx(ctx);
       if (this.g5) this.drawCast5Fx(ctx);
@@ -4407,10 +4291,48 @@ const RVB = (() => {
       if (this.events) this.drawEvents(ctx);
       if (this.ext) this.drawOver(ctx);
       this.drawMvp(ctx);
-      if (this.tag && this.tag.u && !this.tag.u.dead && this.tag.a > 0.01) {
-        // the director's hero tag: a team-coloured marker and a kill count above one troop
+      // (2026-11-30, Rellz: "fix all layering issues based on visual logic") the world's UI goes on last, over every shot, spell
+      // and effect: the health bars (and, while the UI fades, the status marks), then the troops' names, then the hero tag. A
+      // name never prints across the hero tag, and the followed troop's own name steps aside while its tag (which names it) is up
+      const tagU = this.tag && this.tag.u && !this.tag.u.dead && this.tag.a > 0.01 ? this.tag.u : null, tagBox = [];
+      let tagX = 0, tagY = 0;
+      if (tagU) {
         // (smooth UI) the tag follows its troop with a short glide, so a leap or a blink never makes it jump
-        const u = this.tag.u, tx = this.glide(u, 'tagX', u.x, 16), ty = this.glide(u, 'tagY', u.y - u.r - 20, 16) - 4 * Math.sin(this.t * 6);
+        tagX = this.glide(tagU, 'tagX', tagU.x, 16); tagY = this.glide(tagU, 'tagY', tagU.y - tagU.r - 20, 16) - 4 * Math.sin(this.t * 6);
+        ctx.save(); ctx.font = font(26, 800); tagBox.push([tagX, tagY - 26, ctx.measureText(this.tag.text).width + 14, 34], [tagX, tagY - 2, 24, 16]);
+        if (this.cmb) { ctx.font = font(20, 800); tagBox.push([tagX, tagY - 54, ctx.measureText(`${labelOf(tagU.type).replace(/^THE /, '')} · ${specOf(tagU.type)}`).width + 12, 28]); }
+        ctx.restore();
+      }
+      if (this._uiQ.length) { const q = this._uiQ; this._uiQ = []; this.uiLayer(ctx, c => { for (const f of q) f(c); }); }
+      if (this._labQ) this.uiLayer(ctx, ctx => {
+        // (logic) a name is kept inside what the camera shows, and is left out for a moment while a floating word (a kill streak,
+        // a callout) sits on it, so the two never print across each other
+        const Q = this._labQ, V = this.viewRect(ctx), bz = Q.length ? this.bannerZone(ctx) : null; this._labQ = null; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        // (2026-11-30) a tactic call drawn this frame counts like the hero tag: a name under it steps aside while it's up (a test had
+        // HYDRA printed across SURROUND!)
+        for (const L of this.tacLabels || []) if (L.dt === this.t && L.px !== undefined) tagBox.push([L.px, L.dy, L.w, 34]);
+        // (smooth UI) names fade in and out over a few frames; a single still (no frame just before it) shows them as they are
+        const live = this._labFT !== undefined && this.t >= this._labFT && this.t - this._labFT < 0.3; this._labFT = this.t;
+        for (const q of Q) {
+          ctx.font = q.f; const [text, x0, y0, ...rest] = q.a, w = ctx.measureText(text).width, x = clamp(x0, V.x0 + w / 2 + 6, V.x1 - w / 2 - 6), y = clamp(y0, V.y0 + 14, V.y1 - 14);
+          const on = q.on !== false && !(tagU && q.u === tagU) && !(bz && x + w / 2 > bz.x0 && x - w / 2 < bz.x1 && y + 12 > bz.y0 && y - 12 < bz.y1) && !tagBox.some(b => Math.abs(b[0] - x) < (b[2] + w) / 2 && Math.abs(b[1] - y) < (b[3] + 20) / 2) && !this.floats.some(f => f.age < f.life && Math.abs(f.x - x) < (w + String(f.text).length * f.size * 0.5) / 2 && Math.abs(f.y - 30 - y) < 34);
+          let al = on ? 1 : 0;
+          if (q.u) {
+            const o = q.u;
+            if (o.labAT === undefined || this.t < o.labAT || this.t - o.labAT > 0.3) { o.labA = live ? 0 : al; o.labAT = this.t; }
+            o.labA += (al - o.labA) * (1 - Math.exp(-(this.t - o.labAT) * 10)); o.labAT = this.t; al = o.labA;
+          }
+          if (al < 0.03) continue;
+          ctx.globalAlpha = al; strokeText(ctx, text, x, y, ...rest); ctx.globalAlpha = 1;
+        }
+        ctx.textBaseline = 'alphabetic';
+      });
+      // a game's own words in the world (Tower Clash: the base's damage numbers, the merchant's badges, the boss's taunt) go over
+      // the bars and names
+      if (this.drawWorldUi) this.drawWorldUi(ctx);
+      if (tagU) {
+        // the director's hero tag: a team-coloured marker and a kill count above one troop
+        const u = tagU, tx = tagX, ty = tagY;
         ctx.globalAlpha = this.tag.a;
         ctx.beginPath(); ctx.moveTo(tx - 9, ty - 8); ctx.lineTo(tx + 9, ty - 8); ctx.lineTo(tx, ty + 4); ctx.closePath();
         ctx.fillStyle = TEAMS[u.team].c; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = COL.ink; ctx.stroke();
@@ -5875,6 +5797,111 @@ const RVB = (() => {
       this.drawStatus2(ctx, u, x, y, tm);
       if (u.team === MONSTERS) { ctx.setLineDash([3, 4]); ctx.beginPath(); this.gRing(ctx, u, x, y, r + 4, 0, TAU); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(190,242,100,0.75)'; ctx.stroke(); ctx.setLineDash([]); }
       ctx.textBaseline = 'alphabetic';
+    },
+    // (2026-11-30, Rellz: "fix all layering issues based on visual logic") the shots in flight and the explosions, drawn over the
+    // troops (they used to be drawn on the ground, before the troops, the blood, the bones and the trees, which all covered them)
+    drawShots(ctx) {
+      // arrows
+      ctx.lineCap = 'round';
+      const tracers = [], snipes = [], lasers = {};
+      if (this.clean && this.arrows.length) {
+        // (rules.ui.clean) every shot is tied to whoever fired it: a streak in the shooter's team colour from its muzzle to the
+        // shot, fading as the shot flies off, so it's clear who is shooting at whom even in a crowd (looks only)
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 2.2;
+        for (const a of this.arrows) {
+          const o = a.from; if (!o || o.dead || LOBS[a.kind]) continue;
+          const dx = a.x - o.x, dy = a.y - o.y, d = Math.hypot(dx, dy);
+          if (d > 170 || d < o.r + 2) continue;
+          const tm = TEAMS[o.team]; ctx.globalAlpha = 0.6 * (1 - d / 170); ctx.strokeStyle = tm ? tm.l : '#FFFFFF';
+          ctx.beginPath(); ctx.moveTo(o.x + dx / d * o.r, o.y + dy / d * o.r); ctx.lineTo(a.x, a.y); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      // (logic) a little person's shot leaves from its gun or bow, at chest height, not from its feet (drawn only)
+      const lifted = [];
+      if (this.humans) for (const a of this.arrows) { const o = a.from || a.owner; if (o && HUMAN[o.type] && !LOBS[a.kind]) { const lf = o.r * 0.32; a._ly = lf; a.y -= lf; lifted.push(a); } }
+      for (const a of this.arrows) {
+        const l = Math.hypot(a.vx, a.vy) || 1, ux = a.vx / l, uy = a.vy / l;
+        if (XSHOT[a.kind]) { this.drawShot(ctx, a, ux, uy); continue; }
+        if (a.kind === 'fireball') {
+          // a glowing purple-orange ball on a low arc
+          const p = a.t / a.T, hgt = Math.sin(Math.PI * p) * 22;
+          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 11, 0, TAU); ctx.fillStyle = 'rgba(192,132,252,0.35)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 6, 0, TAU); ctx.fillStyle = '#FFB347'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#7C3AED'; ctx.stroke();
+          continue;
+        }
+        if (a.kind === 'grenade') {
+          // arcs up and down on the way: shadow on the ground, grenade above it
+          const p = a.t / a.T, hgt = Math.sin(Math.PI * p) * 38;
+          ctx.beginPath(); ctx.ellipse(a.x, a.y, 5, 3, 0, 0, TAU); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 5, 0, TAU); ctx.fillStyle = '#4A6B2E'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COL.ink; ctx.stroke();
+          continue;
+        }
+        if (a.kind === 'shell') {
+          ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,159,28,0.45)';
+          ctx.beginPath(); ctx.moveTo(a.x - ux * 26, a.y - uy * 26); ctx.lineTo(a.x, a.y); ctx.stroke();
+          ctx.beginPath(); ctx.arc(a.x, a.y, 5, 0, TAU); ctx.fillStyle = '#2B2F36'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COL.ink; ctx.stroke();
+          continue;
+        }
+        if (a.kind === 'laser') { (lasers[a.team] || (lasers[a.team] = [])).push(a.x, a.y, ux, uy); continue; }
+        if (a.kind === 'rocket') {
+          // a small rocket with a flame behind it
+          ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,159,28,0.7)'; ctx.beginPath(); ctx.moveTo(a.x - ux * 22, a.y - uy * 22); ctx.lineTo(a.x - ux * 6, a.y - uy * 6); ctx.stroke();
+          ctx.lineWidth = 7; ctx.strokeStyle = COL.ink; ctx.beginPath(); ctx.moveTo(a.x - ux * 9, a.y - uy * 9); ctx.lineTo(a.x + ux * 6, a.y + uy * 6); ctx.stroke();
+          ctx.lineWidth = 4; ctx.strokeStyle = '#D9DEE6'; ctx.stroke();
+          continue;
+        }
+        if (a.kind === 'cannonball') {
+          const p = a.t / a.T, hgt = Math.sin(Math.PI * p) * 60;
+          ctx.beginPath(); ctx.ellipse(a.x, a.y, 7, 4.5, 0, 0, TAU); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(a.x, a.y - hgt, 8, 0, TAU); ctx.fillStyle = '#1C1E22'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#5B6472'; ctx.stroke();
+          continue;
+        }
+        if (a.kind === 'bullet' || a.kind === 'sniper') {
+          // collected here and drawn together below (one stroke per kind keeps busy firefights fast and tidy)
+          if (a.tracer !== false) (a.kind === 'sniper' ? snipes : tracers).push(a.x, a.y, ux, uy);
+          continue;
+        }
+        if (a.bolt) {
+          // crossbow bolt: thicker, longer, with a gold streak
+          ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,210,63,0.35)';
+          ctx.beginPath(); ctx.moveTo(a.x - ux * 44, a.y - uy * 44); ctx.lineTo(a.x, a.y); ctx.stroke();
+          ctx.lineWidth = 4.5; ctx.strokeStyle = COL.steel;
+          ctx.beginPath(); ctx.moveTo(a.x - ux * 24, a.y - uy * 24); ctx.lineTo(a.x + ux * 6, a.y + uy * 6); ctx.stroke();
+          continue;
+        }
+        ctx.lineWidth = 3; ctx.strokeStyle = COL.steel;
+        ctx.beginPath(); ctx.moveTo(a.x - ux * 18, a.y - uy * 18); ctx.lineTo(a.x + ux * 4, a.y + uy * 4); ctx.stroke();
+      }
+      for (const a of lifted) { a.y += a._ly; a._ly = undefined; }
+      if (tracers.length) {
+        ctx.beginPath();
+        for (let i = 0; i < tracers.length; i += 4) { ctx.moveTo(tracers[i] - tracers[i + 2] * 16, tracers[i + 1] - tracers[i + 3] * 16); ctx.lineTo(tracers[i], tracers[i + 1]); }
+        ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,226,122,0.85)'; ctx.stroke();
+      }
+      for (const tm in lasers) {
+        // laser bolts glow in their team's colour around a white core
+        const L = lasers[tm]; if (!L.length) continue;
+        ctx.beginPath();
+        for (let i = 0; i < L.length; i += 4) { ctx.moveTo(L[i] - L[i + 2] * 24, L[i + 1] - L[i + 3] * 24); ctx.lineTo(L[i], L[i + 1]); }
+        ctx.lineWidth = 7; ctx.strokeStyle = rgba(TEAMS[tm].c, 0.55); ctx.stroke();
+        ctx.lineWidth = 2.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+      }
+      if (snipes.length) {
+        ctx.beginPath();
+        for (let i = 0; i < snipes.length; i += 4) { ctx.moveTo(snipes[i] - snipes[i + 2] * 60, snipes[i + 1] - snipes[i + 3] * 60); ctx.lineTo(snipes[i], snipes[i + 1]); }
+        ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,240,180,0.22)'; ctx.stroke();
+        ctx.beginPath();
+        for (let i = 0; i < snipes.length; i += 4) { ctx.moveTo(snipes[i] - snipes[i + 2] * 40, snipes[i + 1] - snipes[i + 3] * 40); ctx.lineTo(snipes[i], snipes[i + 1]); }
+        ctx.lineWidth = 3; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+      }
+      // explosions: a quick orange fireball with a bright ring
+      for (const b of this.booms || []) {
+        const p = b.t / 0.45, rr = b.r * (0.45 + 0.8 * p);
+        ctx.beginPath(); ctx.arc(b.x, b.y, rr, 0, TAU); ctx.fillStyle = b.magic ? `rgba(168,85,247,${(1 - p) * 0.5})` : b.zap ? `rgba(160,220,255,${(1 - p) * 0.55})` : `rgba(255,150,40,${(1 - p) * 0.5})`; ctx.fill();
+        ctx.lineWidth = 4; ctx.strokeStyle = `rgba(255,230,150,${1 - p})`; ctx.stroke();
+        if (p < 0.25) { ctx.beginPath(); ctx.arc(b.x, b.y, rr * 0.5, 0, TAU); ctx.fillStyle = `rgba(255,255,230,${(0.25 - p) * 3})`; ctx.fill(); }
+      }
     },
     // projectiles of the new troops
     drawShot(ctx, a, ux, uy) {
@@ -10048,6 +10075,17 @@ const RVB = (() => {
       }
       tb.focus = best; tb.focusAt = this.fightT + 3;
     },
+    // (2026-11-30) where the top banner sits right now, in the world's coordinates under the camera ({ y0, y1, x0, x1 }), or null
+    // when no banner is up: world labels near the top step clear of it (a test had HOLD THE LINE! peeking out from behind MINT
+    // HYDRA · PHASE 3)
+    bannerZone(ctx) {
+      const B = (this.banners || []).filter(b => b.age >= -0.1 && b.age < b.life);
+      if (!B.length || this.noUi) return null;
+      const V = this.viewRect(ctx), s = (V.y1 - V.y0) / AR.h, sx = (V.x1 - V.x0) / AR.w;
+      const by = lerp(AR.y + 82, AR.y + 14 + (this.N === 3 ? 3 * 84 : 100) + 48, this.ui2 && this.rosterK ? this.rosterK() : 0);
+      const w = this.ui2 ? 900 : 1040;
+      return { y0: V.y0 + (by - 48 - AR.y) * s, y1: V.y0 + (by + 48 - AR.y) * s, x0: V.x0 + (VW / 2 - w / 2 - AR.x) * sx, x1: V.x0 + (VW / 2 + w / 2 - AR.x) * sx, s };
+    },
     tacLabel(tb, text) {
       const T = this.fightT;
       if (T < (tb.labelAt || 0)) return;
@@ -10334,7 +10372,7 @@ const RVB = (() => {
         ctx.lineWidth = 3; ctx.stroke(); ctx.globalAlpha = 1;
       }
       // tactic calls: a tag with the tribe's emblem over the middle of the tribe (stacked so two tags never overlap)
-      const placed = [];
+      const placed = [], bz = this.tacLabels.length ? this.bannerZone(ctx) : null;
       for (const L of this.tacLabels) {
         const k = (t - L.t0) / 1.8;
         if (k < 0 || k > 1) continue;
@@ -10349,11 +10387,15 @@ const RVB = (() => {
           L.py = y;
         }
         let y = clamp(L.py, V.y0 + 24, V.y1 - 24) - 10 * easeOutCubic(k);
+        // (2026-11-30) while a banner is up across the top, a tag in its lane glides down below it instead of hiding behind it
+        if (bz && x + w / 2 > bz.x0 && x - w / 2 < bz.x1 && y + 17 > bz.y0 && y - 17 < bz.y1) y = bz.y1 + 24 * bz.s;
         // (logic) two tags pushed to the same edge of the view would overlap: the later one steps clear of the earlier
         for (let tries = 0; tries < 3 && placed.some(p => Math.abs(p.x - x) < (p.w + w) / 2 + 6 && Math.abs(p.y - y) < 40); tries++) y = y - 42 < V.y0 + 24 ? y + 42 : y - 42;
         // (smooth UI) stepping clear of another tag, or being held inside the view, is a glide, never a hop
-        const gx = this.glide(L, 'gx', x, 14); y = this.glide(L, 'gy', y, 14);
-        placed.push({ x: gx, y, w }); L.px = gx; L.w = w;
+        // (2026-11-30: and the glide stays inside what the camera shows: when the camera moved on, a gliding tag could trail
+        // outside the battlefield, over the scoreboard, for a few frames)
+        const gx = clamp(this.glide(L, 'gx', x, 14), V.x0 + w / 2 + 4, V.x1 - w / 2 - 4); y = clamp(this.glide(L, 'gy', y, 14), V.y0 + 20, V.y1 - 20);
+        placed.push({ x: gx, y, w }); L.px = gx; L.w = w; L.dy = y; L.dt = this.t;   // (L.dy/L.dt: names step aside from it)
         ctx.globalAlpha = al;
         roundRect(ctx, gx - w / 2, y - 17, w, 34, 17); ctx.fillStyle = 'rgba(8,11,20,0.88)'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = TEAMS[tb.team].c; ctx.stroke();
         disc(ctx, gx - w / 2 + 17, y, 13, TEAMS[tb.team].c, 2); drawEmblem(ctx, tb.emblem, gx - w / 2 + 17, y, 9.5);

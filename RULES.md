@@ -416,3 +416,7 @@ The frame round the battlefield in the channel's own colour, like its profile pi
 ## video.steadyCam (2026-11-29)
 
 `on`: the camera holds still between the big moments (a dead zone for re-framing, no filler drift or crate punch-ins), kill-cams at least 8 s apart, spot shots only for priority 70+. Camera and pace only. `on: false` = the busier camera from before.
+
+## coldOpen.hook (2026-11-30)
+
+Words on the cold open, so a viewer swiping past knows at once that something is coming: WAIT FOR IT... (or DON'T BLINK..., WATCH THIS..., KEEP WATCHING..., picked by the seed) pops in as the moment builds (the impact knocks it away), then HOW DID IT COME TO THIS? (or HOW DID WE GET HERE?, RUN IT BACK..., LET'S REWIND...) sits over the rewind. All are true of every cold open and none tells the result. `false` turns them off; a list of two lines (`["...", "..."]`) uses other words (keep them true, short and free of the result). The same `coldopen.js` code in all three games.

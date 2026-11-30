@@ -454,7 +454,7 @@ async function main() {
         const a0 = aim(0); g3.cam = { x: a0.x, y: a0.y, z: 1.4 }; g3.noUi = true;
         const dy = (rules.ui && rules.ui.layout >= 2) ? -90 : 0, ins = 8, k2 = RS * KS;
         const crop = { sx: (AR.x + ins) * k2, sy: (AR.y + dy + ins) * k2, sw: (AR.w - ins * 2) * k2, sh: (AR.h - ins * 2) * k2 };
-        const cold = new CO.ColdOpen(ctx, { fps: FPS, seconds: CT.seconds, rewind: CT.rewind, seed });
+        const cold = new CO.ColdOpen(ctx, { fps: FPS, seconds: CT.seconds, rewind: CT.rewind, seed, hook: CO_R.hook });
         for (let j = 0; j < CT.n; j++) {
           const f = j / CT.n;
           if (CT.live(j)) {
@@ -662,7 +662,10 @@ async function main() {
       // (quiet too while the roster strips are up: in a three-way they fill the top of the battlefield, where captions pop)
       // (2026-11-29) and the prompt lane waits while the WHO WINS? poll is up just under it (three cards stacked looked crowded)
       const pollOn = game.cmb && game.opts.guess !== false && game.phase === 'fight' && Math.abs(game.fightT - ((game.opts.guessAt ?? 12) + 1.9)) < 2.4;
-      FUN.draw(ctx, i / FPS + OFF, { quiet: (!!finale && game.fightT > finale.t - 3) || (CALM && director && director.t >= FIGHT_S - 2.5) || (game.ui2 && game.rosterK && game.rosterK() > 0.05), hold: pollOn });
+      // (2026-11-30) and no new comic caption while a world event's big title is up in the middle of the battle, or about to be (a
+      // test had ON A ROLL printed across SUPERSIZE): the title shows for its first 1.5 s, a caption lives 1.7 s
+      const wtUp = !!game.wq && game.wq.some(e => { const t0 = e.t0 ?? e.at; return t0 !== undefined && game.fightT >= t0 - 1.8 && game.fightT < t0 + 1.6; });
+      FUN.draw(ctx, i / FPS + OFF, { quiet: (!!finale && game.fightT > finale.t - 3) || (CALM && director && director.t >= FIGHT_S - 2.5) || (game.ui2 && game.rosterK && game.rosterK() > 0.05) || wtUp, hold: pollOn });
     }
     const frame = canvas.toBuffer('raw');
     if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain');

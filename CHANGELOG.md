@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-11-30: layering by visual logic, a hook on the cold open
+
+Rellz: "fix all layering issues based on visual logic for all 3 games, for example, the speech bubble should be layered on top of the totem because that visually makes sense. fix all layering and minor ui across all 3 games for the last time. update all 3 games to increase viewer retention, impression". The order everything is drawn in now follows what sits on what: the ground and what lies on it, then whatever stands (troops, towers, totems), then what flies or explodes, then the world's own words (health bars, names, speech bubbles, damage numbers, troop counts), then the screen's UI.
+
+- **Shots and explosions fly over the troops** (`engine.js` `drawShots`, also in Tower Clash): bullets, arrows, lasers, shells, rockets, cannonballs and fireballs were drawn on the ground before the troops, so the troops, the blood pools, the bones and the trees all covered them. They are drawn right after the troops now.
+- **Health bars and names go on last in the world** (`engine.js`, also in Tower Clash): after every shot, spell, aura, beam and effect (a test had a purple beam across LIVING FORTRESS and rings across ANCIENT TITAN), and before the hero tag. The night, the weather and the world events no longer dim them either.
+- **The hero tag is never buried in names**: the followed troop's own name steps aside while its tag (which already names it) is up, and any other name that would print across the tag fades out for that moment (a test had HYDRA, ANCIENT TITAN · SMASHES WALLS, 6 KILLS and ANCIENT TITAN piled on one spot).
+- **One big title at a time** (`render.js`): no comic caption starts while a world event's big title is up in the middle of the battle, or is about to be (a test had ON A ROLL printed across SUPERSIZE).
+- **Words on the cold open** (`coldopen.js`, `rules.coldOpen.hook`, all three games): so a viewer swiping past knows at once that something is coming, WAIT FOR IT... (or DON'T BLINK..., WATCH THIS..., KEEP WATCHING...) pops in as the moment builds (the impact knocks it away), then HOW DID IT COME TO THIS? (or HOW DID WE GET HERE?, RUN IT BACK..., LET'S REWIND...) sits over the rewind, big, bold and tilted, in the family style (white, then gold), drawn over the finished frame and never into the rewind's copies. The pair is picked by the video's seed, so the channel doesn't open every Short with the same words. All are true of every cold open and none tells the result. `hook: false` turns them off; a list of two lines uses other words.
+- **The cliffhanger's frozen frame is softer** (`cliffhanger.js`, all three games): the blur behind WHO WINS?! is stronger, so words that were on screen at the freeze (a boss's speech bubble, a card) can no longer be read through it.
+- **Tactic calls step out from behind banners** (`engine.js`): while a banner is up across the top, a tactic call in its lane (HOLD THE LINE!, SURROUND!) glides down just below it instead of hiding behind it, and a troop's name under a banner or under a tactic call fades out for that moment (a test had HYDRA printed across SURROUND!). A gliding call also stays inside what the camera shows.
+- **Pop-up words keep clear of the like button** (`engine.js`): kill streaks and callouts (TRIPLE KILL, SHIELD BROKEN!, MIMIC!) low on the screen stay left of x 860, out of the like/comment column.
+- **The face-off question fits every phone** (`faceoff.js`, all three games): at most 600 px wide and a hair left of the middle, so even its pop overshoot stays left of x 860, clear of the like/comment column (WILL THE BASE SURVIVE? reached x 952).
+
 ## 2026-11-30: polish pass (overlays, grammar, the cliffhanger, the long outro)
 
 Rellz: "improve logic, overlays, ui and everything make everything visually pleasing and fix all visual bugs". Full test renders of all three games were checked second by second at full size, and every bug found was fixed:
