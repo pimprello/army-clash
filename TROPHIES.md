@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 608 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **DRAVEN THE MAD** (TROLL), 12 kills · 2026-11-30 17:41
 - **MORGRA THE WALL** (SINGULARITY SAGE), 12 kills · 2026-11-26 17:37
 - **PELL STORMBORN** (YETI), 28 kills · 2026-11-22 18:50
 - **TALVO BONECRUSHER** (GENERAL), 28 kills · 2026-11-21 10:54
@@ -47,7 +48,6 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **VEXA STORMBORN** (MINOTAUR), 15 kills · 2026-11-13 22:34
 - **NYRA THE MAD** (SINGULARITY SAGE), 13 kills · 2026-11-13 12:45
 - **MORGRA IRONHIDE** (MINOTAUR), 16 kills · 2026-11-13 05:12
-- **SIRA SKULLTAKER** (WAR RHINO), 36 kills · 2026-11-12 22:32
 
 ## Titles earned (rarest first)
 
@@ -68,8 +68,8 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - EXECUTIONER SLAYER: 8
 - UNMAKER SLAYER: 9
 - FORTRESS SLAYER: 12
-- MAGMA COLOSSUS SLAYER: 12
 - MECH SLAYER: 13
+- MAGMA COLOSSUS SLAYER: 13
 - PLAYER SLAYER: 14
 - GLACIER BEHEMOTH SLAYER: 14
 - CANNON SLAYER: 16
@@ -79,7 +79,7 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - HYDRA SLAYER: 21
 - COLOSSUS SLAYER: 23
 - ACID LEVIATHAN SLAYER: 24
-- IRONHORN SLAYER: 24
+- IRONHORN SLAYER: 25
 - DRAGON SLAYER: 26
 - CYCLOPS SLAYER: 26
 - STORM COLOSSUS SLAYER: 26
@@ -96,8 +96,8 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - wings: 43
 - spellward: 51
 - venom: 94
-- swift: 97
-- spikes: 117
+- swift: 98
+- spikes: 118
 - regen: 123
 
 ## Big moments
@@ -129,10 +129,10 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - copied: trooper: 2
 - possess: stormemperor: 2
 - possess: giant: 2
-- portal: hydra: 3
 - extinct: RED: 3
 - extinct: GREEN: 3
 - extinct: PURPLE: 3
+- portal: hydra: 4
 - extinct: ORANGE: 4
 - extinct: BLUE: 4
 - possess: cannon: 5
@@ -161,18 +161,18 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Hollowbark Kin | 32 | 14 | 18 | 1154 | 1 won | 3 |
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
+| Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Oakshield Clan | 21 | 13 | 8 | 804 | 1 won | 6 |
 | Glimmerdeep Kin | 24 | 13 | 11 | 783 | 1 won | 6 |
-| Wildbrook Clan | 30 | 12 | 18 | 1015 | 1 won | 2 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Raven Hill Clan | 20 | 12 | 8 | 766 | 4 won | 5 |
 | Brightwater Tribe | 23 | 12 | 11 | 763 | 5 won | 5 |
+| Thornwood Company | 18 | 12 | 6 | 487 | 2 won | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
-| Frostmere Clan | 28 | 11 | 17 | 883 | 4 lost | 3 |
+| Frostmere Clan | 29 | 11 | 18 | 919 | 5 lost | 3 |
 | Stormhorn Tribe | 18 | 11 | 7 | 778 | 1 lost | 4 |
 | Nightjar Company | 15 | 11 | 4 | 552 | 5 won | 5 |
-| Thornwood Company | 17 | 11 | 6 | 462 | 1 won | 9 |
 | Sunspire Kin | 22 | 10 | 12 | 977 | 1 won | 2 |
 
 ### Great rivalries
@@ -182,12 +182,13 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **Glimmerdeep Kin vs Mossback Tribe**: met 5 times, last won by Mossback Tribe
 - **Duskwing Tribe vs Hollowbark Kin**: met 5 times, last won by Duskwing Tribe
 - **Silverbough Circle vs Starweave Circle**: met 5 times, last won by Starweave Circle
+- **Frostmere Clan vs Wildbrook Clan**: met 5 times, last won by Wildbrook Clan
 - **Duskwing Tribe vs Frostwhisper Tribe**: met 4 times
 - **Red Hawk Company vs Wildbrook Clan**: met 4 times, last won by Wildbrook Clan
-- **Mossback Tribe vs Stormhorn Tribe**: met 4 times, last won by Stormhorn Tribe
 
 ### Latest from the battlefield
 
+- 2026-11-30 17:41: The Thornwood Company Take the Battlefield (revenge denied · 12th win · 25 kills)
 - 2026-11-30 13:30: The Ashmantle Kin Take the Haunted Crypt (streak ended · 7th win · 29 kills)
 - 2026-11-29 21:35: The Glimmerdeep Kin Take the Battlefield (streak ended · 13th win · 27 kills)
 - 2026-11-29 17:23: The Mossback Tribe Take the Open Plains (20th win · 54 kills)
@@ -197,4 +198,3 @@ Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-27 22:31: The Viper Company Take the Canyon Pass (3 wins in a row · 18 kills)
 - 2026-11-27 13:41: The Gloomcap Circle Take the Battlefield (revenge denied · 6th win · 44 kills)
 - 2026-11-26 22:13: The Tidebreaker Crew Take the Battlefield (2nd win · 28 kills)
-- 2026-11-26 17:37: The Raven Hill Clan Take the Battlefield (revenge! · 4 wins in a row · 32 kills)
