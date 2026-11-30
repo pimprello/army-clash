@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-11-30 13:30 | Snipers Tried To Hunt Wizards... 🧙 | Blue wins | https://youtube.com/shorts/SBnalOL3UlY |
 | 2026-11-29 21:35 | Hold the HILL to Win? Shadows vs Goblins 🚩 | Mint wins | https://youtube.com/shorts/Dm4cVu8KdHU |
 | 2026-11-29 17:23 | The Ironhorn Went DOWN 💀 | Red wins | https://youtube.com/shorts/DAPbmqYU4mc |
 | 2026-11-29 13:37 | Robots vs Knights... This Wasn't Fair 🤖⚔️ | Gold wins | https://youtube.com/shorts/t2R6YsXPnJk |

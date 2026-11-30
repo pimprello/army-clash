@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 606 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 607 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -67,8 +67,8 @@ Records from 606 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - STORM EMPEROR SLAYER: 8
 - EXECUTIONER SLAYER: 8
 - UNMAKER SLAYER: 9
-- MAGMA COLOSSUS SLAYER: 10
 - FORTRESS SLAYER: 12
+- MAGMA COLOSSUS SLAYER: 12
 - MECH SLAYER: 13
 - PLAYER SLAYER: 14
 - GLACIER BEHEMOTH SLAYER: 14
@@ -83,10 +83,10 @@ Records from 606 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - CYCLOPS SLAYER: 26
 - STORM COLOSSUS SLAYER: 26
-- SPIDER QUEEN SLAYER: 33
+- SPIDER QUEEN SLAYER: 34
 - ELEPHANT SLAYER: 36
 - GOLEM SLAYER: 42
-- MAMMOTH SLAYER: 42
+- MAMMOTH SLAYER: 43
 - TITAN SLAYER: 45
 - GIANT SLAYER: 48
 
@@ -170,7 +170,7 @@ Records from 606 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
 | Frostmere Clan | 28 | 11 | 17 | 883 | 4 lost | 3 |
-| Stormhorn Tribe | 17 | 11 | 6 | 764 | 4 won | 4 |
+| Stormhorn Tribe | 18 | 11 | 7 | 778 | 1 lost | 4 |
 | Nightjar Company | 15 | 11 | 4 | 552 | 5 won | 5 |
 | Thornwood Company | 17 | 11 | 6 | 462 | 1 won | 9 |
 | Sunspire Kin | 22 | 10 | 12 | 977 | 1 won | 2 |
@@ -188,6 +188,7 @@ Records from 606 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-11-30 13:30: The Ashmantle Kin Take the Haunted Crypt (streak ended · 7th win · 29 kills)
 - 2026-11-29 21:35: The Glimmerdeep Kin Take the Battlefield (streak ended · 13th win · 27 kills)
 - 2026-11-29 17:23: The Mossback Tribe Take the Open Plains (20th win · 54 kills)
 - 2026-11-29 13:37: The Cipher Cohort Take the Battlefield (revenge! · 5th win · 32 kills)
@@ -197,4 +198,3 @@ Records from 606 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-27 13:41: The Gloomcap Circle Take the Battlefield (revenge denied · 6th win · 44 kills)
 - 2026-11-26 22:13: The Tidebreaker Crew Take the Battlefield (2nd win · 28 kills)
 - 2026-11-26 17:37: The Raven Hill Clan Take the Battlefield (revenge! · 4 wins in a row · 32 kills)
-- 2026-11-26 13:40: The Duskwing Tribe Take the Open Plains (11th win · 23 kills)
