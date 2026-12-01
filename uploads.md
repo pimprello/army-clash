@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-01 13:39 | Orcs Storm The Elven Forest 🌲 | Blue wins | https://youtube.com/shorts/rXwRGNiewhg |
 | 2026-11-30 21:26 | 3 Armies, Only 1 SURVIVES 💀 | Cyan wins | https://youtube.com/shorts/QOaGbb6zpBs |
 | 2026-11-30 17:41 | A Surprise GUEST Crashed The Battle 😳 | Norway wins | https://youtube.com/shorts/YMWhFIC9AOs |
 | 2026-11-30 13:30 | Snipers Tried To Hunt Wizards... 🧙 | Blue wins | https://youtube.com/shorts/SBnalOL3UlY |
