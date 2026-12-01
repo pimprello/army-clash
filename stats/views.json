@@ -1,5 +1,423 @@
 [
  {
+  "id": "rXwRGNiewhg",
+  "date": "2026-12-01 13:39",
+  "title": "Orcs Storm The Elven Forest 🌲",
+  "seed": 962377838,
+  "slot": 1134,
+  "era": "wild",
+  "map": "rainbow",
+  "teams": [
+   "BLUE",
+   "ORANGE"
+  ],
+  "armies": [
+   "ORC WARBAND",
+   "ELVEN GUARD"
+  ],
+  "formations": [
+   "line",
+   "columns"
+  ],
+  "troops": [],
+  "hook": "Orcs Storm The Elven Forest 🌲",
+  "winner": "BLUE WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "ORC WARBAND",
+    "mix": {
+     "orc": 0.75,
+     "troll": 0.25
+    },
+    "heavy": [],
+    "base": "orc"
+   },
+   {
+    "name": "ELVEN GUARD",
+    "mix": {
+     "elf": 0.6,
+     "longbow": 0.4
+    },
+    "heavy": [],
+    "base": "elf"
+   }
+  ],
+  "cinematic": true,
+  "titleKind": "special",
+  "trophy": {
+   "mvp": {
+    "unit": "ACID LEVIATHAN",
+    "kills": 9
+   },
+   "fight": 47.9,
+   "wipeout": true,
+   "left": 34,
+   "titles": [
+    "SPIDER QUEEN SLAYER",
+    "ACID LEVIATHAN SLAYER",
+    "TITAN SLAYER"
+   ],
+   "moments": [
+    "possess:spiderqueen",
+    "extinct:BLUE"
+   ]
+  },
+  "skins": [
+   "TOXIC",
+   null
+  ],
+  "combat": true,
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "THUNDER GATE SCHOOL",
+    "team": 0,
+    "kills": 26,
+    "wt": 3,
+    "at": 1
+   },
+   {
+    "name": "FROSTMERE CLAN",
+    "team": 0,
+    "kills": 18,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "SOLAR WING",
+    "team": 1,
+    "kills": 3,
+    "wt": 1,
+    "at": 2
+   },
+   {
+    "name": "CIPHER COHORT",
+    "team": 1,
+    "kills": 18,
+    "wt": 3,
+    "at": 2
+   }
+  ],
+  "winTeam": 0,
+  "story": "revenge",
+  "chron": [
+   "THE THUNDER GATE SCHOOL TAKE THE BATTLEFIELD",
+   "REVENGE DENIED · 4TH WIN · 26 KILLS"
+  ],
+  "economy": {
+   "forges": 17,
+   "trades": 2,
+   "merchant": "HOLY CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "stareater",
+   "livingfortress",
+   "acidwyrm",
+   "magmacolossus",
+   "orc",
+   "troll",
+   "yeti",
+   "goliath",
+   "mammoth",
+   "ironhorn",
+   "spiderqueen",
+   "rhino",
+   "longbow",
+   "elf",
+   "necromancer",
+   "warlock",
+   "pikeman",
+   "zerog",
+   "imp"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-01T13:40:33Z"
+ },
+ {
+  "id": "QOaGbb6zpBs",
+  "date": "2026-11-30 21:26",
+  "title": "3 Armies, Only 1 SURVIVES 💀",
+  "seed": 1792317583,
+  "slot": 1133,
+  "era": "wild",
+  "map": "canyon",
+  "teams": [
+   "CYAN",
+   "ORANGE",
+   "PURPLE"
+  ],
+  "armies": [
+   "ROYAL MIMICS",
+   "LUNAR SNIPERS",
+   "SHADOW LICHES"
+  ],
+  "formations": [
+   "echelon",
+   "flanks"
+  ],
+  "troops": [],
+  "hook": "3 Armies, Only 1 SURVIVES 💀",
+  "winner": "CYAN WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "ROYAL MIMICS",
+    "mix": {
+     "mimic": 0.56,
+     "hollow": 0.33,
+     "engineer": 0.11
+    },
+    "heavy": [],
+    "base": "hollow"
+   },
+   {
+    "name": "LUNAR SNIPERS",
+    "mix": {
+     "sniper": 0.56,
+     "gravitymonk": 0.32,
+     "mirrorknight": 0.12
+    },
+    "heavy": [],
+    "base": "sniper"
+   },
+   {
+    "name": "SHADOW LICHES",
+    "mix": {
+     "traitor": 0.68,
+     "lich": 0.32
+    },
+    "heavy": [],
+    "base": "traitor"
+   }
+  ],
+  "cinematic": true,
+  "three": true,
+  "titleKind": "title",
+  "trophy": {
+   "mvp": {
+    "unit": "ACID LEVIATHAN",
+    "kills": 10
+   },
+   "fight": 54.2,
+   "wipeout": true,
+   "left": 12,
+   "titles": [
+    "HYDRA SLAYER",
+    "SIEGE GOLEM SLAYER",
+    "ACID LEVIATHAN SLAYER",
+    "SIEGE GOLEM SLAYER",
+    "HYDRA SLAYER",
+    "MAGMA COLOSSUS SLAYER"
+   ],
+   "moments": []
+  },
+  "skins": [
+   null,
+   null,
+   "GHOST"
+  ],
+  "combat": true,
+  "balance": [
+   1.044,
+   0.718,
+   1.238
+  ],
+  "tribes": [
+   {
+    "name": "STONE RIVER SCHOOL",
+    "team": 0,
+    "kills": 46,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "EMBERROOT CIRCLE",
+    "team": 1,
+    "kills": 30,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "DRIFTWOOD CREW",
+    "team": 2,
+    "kills": 17,
+    "wt": 4,
+    "at": 4
+   }
+  ],
+  "winTeam": 0,
+  "story": "stake",
+  "chron": [
+   "THE STONE RIVER SCHOOL TAKE THE CANYON PASS",
+   "5TH WIN · 46 KILLS"
+  ],
+  "economy": {
+   "forges": 16,
+   "trades": 0,
+   "merchant": "FLAME CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "siegegolem",
+   "acidwyrm",
+   "golem",
+   "mimic",
+   "troll",
+   "ogre",
+   "hydra",
+   "magmacolossus",
+   "mirrorknight",
+   "yeti",
+   "gravitymonk",
+   "sniper",
+   "spiderqueen",
+   "treant",
+   "traitor",
+   "lich",
+   "blinkblade",
+   "bannerman"
+  ],
+  "views": 5,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-11-30T21:27:45Z"
+ },
+ {
+  "id": "YMWhFIC9AOs",
+  "date": "2026-11-30 17:41",
+  "title": "A Surprise GUEST Crashed The Battle 😳",
+  "seed": 2268031479,
+  "slot": 1132,
+  "era": "medieval",
+  "map": "jungle",
+  "teams": [
+   "SWEDEN",
+   "NORWAY"
+  ],
+  "armies": [
+   "SIEGE",
+   "FORTRESS"
+  ],
+  "formations": [
+   "block",
+   "echelon"
+  ],
+  "troops": [],
+  "hook": "A Surprise GUEST Crashed The Battle 😳",
+  "winner": "NORWAY WINS",
+  "clickbait": true,
+  "cinematic": true,
+  "titleKind": "clickbait",
+  "trophy": {
+   "mvp": {
+    "unit": "TROLL",
+    "kills": 12,
+    "name": "DRAVEN THE MAD",
+    "title": "MAGMA COLOSSUS SLAYER"
+   },
+   "fight": 51,
+   "wipeout": true,
+   "left": 19,
+   "titles": [
+    "IRONHORN SLAYER",
+    "MAGMA COLOSSUS SLAYER"
+   ],
+   "mutations": [
+    "spikes",
+    "swift"
+   ],
+   "moments": [
+    "portal:hydra"
+   ]
+  },
+  "mode": "hill",
+  "combat": true,
+  "balKey": "SIEGE|FORTRESS|hill",
+  "balance": 1.887,
+  "tribes": [
+   {
+    "name": "GOLDEN LION ORDER",
+    "team": 0,
+    "kills": 23,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "FROSTMERE CLAN",
+    "team": 0,
+    "kills": 36,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "THORNWOOD COMPANY",
+    "team": 1,
+    "kills": 25,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "WILDBROOK CLAN",
+    "team": 1,
+    "kills": 16,
+    "wt": 2,
+    "at": 1
+   }
+  ],
+  "winTeam": 1,
+  "story": "revenge",
+  "chron": [
+   "THE THORNWOOD COMPANY TAKE THE BATTLEFIELD",
+   "REVENGE DENIED · 12TH WIN · 25 KILLS"
+  ],
+  "economy": {
+   "forges": 20,
+   "trades": 4,
+   "merchant": "HOLY CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "catapult",
+   "magmacolossus",
+   "cyclops",
+   "mammoth",
+   "troll",
+   "goliath",
+   "pikeman",
+   "soldier",
+   "crossbowman",
+   "siegegunner",
+   "fortress",
+   "elephant",
+   "ironhorn",
+   "bonecolossus",
+   "minotaur",
+   "drummer",
+   "archer",
+   "bannerman",
+   "crystalqueen",
+   "ninja",
+   "dwarf",
+   "paladin",
+   "wolfrider",
+   "imp",
+   "soulsmith",
+   "elf",
+   "phalanx"
+  ],
+  "views": 1,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-11-30T17:42:20Z"
+ },
+ {
   "id": "SBnalOL3UlY",
   "date": "2026-11-30 13:30",
   "title": "Snipers Tried To Hunt Wizards... 🧙",
@@ -127,7 +545,7 @@
    "beekeeper",
    "longbow"
   ],
-  "views": 0,
+  "views": 3,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -239,7 +657,7 @@
    "demon",
    "oracle"
   ],
-  "views": 0,
+  "views": 8,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -360,7 +778,7 @@
    "wisp",
    "elf"
   ],
-  "views": 6,
+  "views": 11,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -496,7 +914,7 @@
    "pikeman",
    "alchemist"
   ],
-  "views": 59,
+  "views": 64,
   "likes": 0,
   "comments": 0,
   "secs": 73,

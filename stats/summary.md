@@ -1,8 +1,8 @@
 # View stats
 
-Updated 2026-11-30 13:42 UTC. 4 videos, 1 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-01 13:51 UTC. 7 videos, 4 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 65. Median views per video: 59.
+Total views: 92. Median views per video: 11.
 
 ### By upload hour (UK time)
 
@@ -13,37 +13,44 @@ Total views: 65. Median views per video: 59.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| Sun | 3 | 11 | 28 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| 61-75 s | 4 | 11 | 22 |
 
 ### Posts per day
 
 | Day | Videos | Median views | Total views |
 | --- | --- | --- | --- |
-| 2026-11-29 | 1 | 59 | 59 |
+| 2026-11-29 | 3 | 11 | 83 |
+| 2026-11-30 | 1 | 3 | 3 |
 
 ### By era
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| wild | 4 | 11 | 22 |
 
 ### Creative (invented) vs list line-ups
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| creative | 3 | 11 | 26 |
 
 ### Cinematic camera
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| on | 4 | 11 | 22 |
 
 ### Clickbait title
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| normal | 4 | 11 | 22 |
 
 ### By map
 
@@ -59,6 +66,7 @@ Total views: 65. Median views per video: 59.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| skinned | 3 | 11 | 26 |
 
 ### Tribe story
 
@@ -74,6 +82,7 @@ Total views: 65. Median views per video: 59.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| colours | 4 | 11 | 22 |
 
 ### By colour pair
 
@@ -104,7 +113,10 @@ Total views: 65. Median views per video: 59.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 59 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
-| 6 | 0 | The Ironhorn Went DOWN 💀 |
-| 0 | 0 | Snipers Tried To Hunt Wizards... 🧙 |
-| 0 | 0 | Hold the HILL to Win? Shadows vs Goblins 🚩 |
+| 64 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
+| 11 | 0 | The Ironhorn Went DOWN 💀 |
+| 8 | 0 | Hold the HILL to Win? Shadows vs Goblins 🚩 |
+| 5 | 0 | 3 Armies, Only 1 SURVIVES 💀 |
+| 3 | 0 | Snipers Tried To Hunt Wizards... 🧙 |
+| 1 | 0 | A Surprise GUEST Crashed The Battle 😳 |
+| 0 | 0 | Orcs Storm The Elven Forest 🌲 |
