@@ -49,7 +49,8 @@ const OUTRO = process.env.SECS ? 0 : LONG1 ? (LG1.outroSeconds || 9) : VID.outro
 const SECS = process.env.SECS ? Number(process.env.SECS) : OUTRO ? (LONG1 ? LFIGHT : (VID.fightSeconds || 60)) + OUTRO : 60;
 // (the finale's slow motion adds up to about 8 s after the battle: rules.video.finale)
 // (LONG=1: a long-form battle runs to its real ending, so it gets a minute more room)
-const MAXFRAMES = FPS * (OUTRO ? (LONG1 ? Math.round(SECS * 1.3) + 40 : SECS + 16 + (process.env.LONG === '1' ? 60 : 0)) : SECS);
+// (the long battle: its close-ups in slow motion stretch it by about a third, so it gets half again its length)
+const MAXFRAMES = FPS * (OUTRO ? (LONG1 ? Math.round(SECS * 1.5) + 40 : SECS + 16 + (process.env.LONG === '1' ? 60 : 0)) : SECS);
 // the intro (rules.intro, Rellz 2026-11-15: "instead of the video starting right in the battle it should be a bit like the
 // thumbnail and should be a few seconds giving context about who vs who"): a short title card before the battle
 const INTRO = (() => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).intro || {}; return r.on && (!process.env.SECS || process.env.INTRO === '1') ? Math.max(1, Math.min(4, r.seconds || 2.4)) : 0; })();
