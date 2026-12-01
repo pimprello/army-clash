@@ -2244,6 +2244,14 @@ const RVB = (() => {
         this.pushAt = this.opts.pace ? [this.cap - 6, this.cap - 3, this.cap - 1.5] : [0.8 * F, 0.89 * F, 0.93 * F];
         this.pushMul = [2, 3, 5];
         this.pushSpeed = [1.15, 1.3, 1.7];
+        // (2026-12-01, the long-form video: one long battle, LONG_ONE=1) opts.longWaves: the armies come in big waves of
+        // reinforcements at these points of the battle, each kind of troop shared out over the waves (longW); without it, as before
+        if (this.opts.longWaves) {
+          const LWv = this.opts.longWaves, cum = []; let acc = 0;
+          for (const sh of LWv.share) cum.push(acc += sh);
+          waveAt = LWv.at.map(f => f * F);
+          this.longW = (i, n) => { const f = (i - 0.5) / Math.max(1, n) * acc; let w = 0; while (w < cum.length - 1 && f >= cum[w]) w++; return w; };
+        }
       } else {
         const tk = clamp(this.target / 45, 0.62, 1.25);
         this.hpScale = clamp(0.92 * Math.pow(this.target / 45, 1.5), 0.5, 1.15);
@@ -2290,6 +2298,12 @@ const RVB = (() => {
         if (this.titansOn && this.heroTeam !== team && this.bossTeam !== team) { this.addTitans(list, team); if (this.opts.titans.giants) this.addGiants(list, team); }
         this.start[team] = list.length;
         const parts = waveAt.map(() => []).concat([[]]), seen = {};
+        if (this.longW) {
+          // (the long battle) every kind of troop, the heavies and titans too, is shared out over the waves
+          const cnt = {}; for (const k of list) cnt[k] = (cnt[k] || 0) + 1;
+          for (const k of list) { const i = seen[k] = (seen[k] || 0) + 1; parts[Math.min(parts.length - 1, this.longW(i, cnt[k]))].push(k); }
+          if (!parts[0].length && list.length) parts[0].push(...parts.find(q => q.length).splice(0, 1));
+        } else
         for (const k of list) { const i = seen[k] = (seen[k] || 0) + 1; parts[UNIT[k].rank === 0 ? 0 : waveOf(i)].push(k); }
         this.deploy(team, parts[0], 'front');
         // (rules.titans.hp: with two or three titans an army, each is a little lighter, so battles still end with a final blow)
@@ -2728,6 +2742,8 @@ const RVB = (() => {
       wave.done = true;
       this.reserve[team] -= wave.list.length;
       this.deploy(team, wave.list, 'back');
+      // (the long battle: titans that arrive later are as light as the ones there from the start)
+      if (this.longW && this.titansOn) for (const u of this.units) if (u.team === team && !u.t5hp && isTitan(u.type)) { u.t5hp = 1; u.max *= this.opts.titans.hp ?? 0.8; u.hp = u.max; }
     }
     // ----- obstacles -----
     // closest point on an obstacle to (x, y)
@@ -4290,6 +4306,10 @@ const RVB = (() => {
       if (this.cls) this.drawClassFx(ctx, drawOrder, true);
       if (this.events) this.drawEvents(ctx);
       if (this.ext) this.drawOver(ctx);
+      // (rules.atmos, Rellz 2026-12-01: "make everything more realistic in every aspect") the light over the field: the shadows of
+      // drifting clouds, warm sun on one side and cool shade on the other, dust in the light (atmos.js; looks only), over every
+      // troop, shot and effect and under the world's words (bars, names, the hero tag)
+      if (api.ATMOS) api.ATMOS.draw(ctx, AR, this.t, this.mod === 'night' || this.weather === 'eclipse' ? 0.3 : this.weather ? 0.6 : 1);
       this.drawMvp(ctx);
       // (2026-11-30, Rellz: "fix all layering issues based on visual logic") the world's UI goes on last, over every shot, spell
       // and effect: the health bars (and, while the UI fades, the status marks), then the troops' names, then the hero tag. A
