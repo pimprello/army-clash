@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-01 21:48 | 🇧🇪 Belgium vs Netherlands 🇳🇱: The RIVALRY ⚔️ | Belgium wins | https://youtube.com/shorts/QBzGcz3Y9TI |
 | 2026-12-01 17:42 | 👑 Protect the KING: Storm Rats vs Ram Goblins | Orange wins | https://youtube.com/shorts/OcBA7Q0uZJg |
 | 2026-12-01 13:39 | Orcs Storm The Elven Forest 🌲 | Blue wins | https://youtube.com/shorts/rXwRGNiewhg |
 | 2026-11-30 21:26 | 3 Armies, Only 1 SURVIVES 💀 | Cyan wins | https://youtube.com/shorts/QOaGbb6zpBs |

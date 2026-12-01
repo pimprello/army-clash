@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 611 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 612 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -78,11 +78,11 @@ Records from 611 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - SIEGE GOLEM SLAYER: 22
 - HYDRA SLAYER: 23
 - COLOSSUS SLAYER: 23
-- IRONHORN SLAYER: 25
 - DRAGON SLAYER: 26
-- CYCLOPS SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
 - STORM COLOSSUS SLAYER: 26
+- CYCLOPS SLAYER: 27
+- IRONHORN SLAYER: 27
 - SPIDER QUEEN SLAYER: 35
 - ELEPHANT SLAYER: 36
 - GOLEM SLAYER: 42
@@ -162,12 +162,12 @@ Records from 611 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
+| Brightwater Tribe | 24 | 13 | 11 | 809 | 6 won | 6 |
 | Oakshield Clan | 21 | 13 | 8 | 804 | 1 won | 6 |
 | Glimmerdeep Kin | 24 | 13 | 11 | 783 | 1 won | 6 |
 | Frostmere Clan | 31 | 12 | 19 | 945 | 1 lost | 3 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Raven Hill Clan | 20 | 12 | 8 | 766 | 4 won | 5 |
-| Brightwater Tribe | 23 | 12 | 11 | 763 | 5 won | 5 |
 | Thornwood Company | 18 | 12 | 6 | 487 | 2 won | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
@@ -188,6 +188,7 @@ Records from 611 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-01 21:48: The Brightwater Tribe Take the Battlefield (6 wins in a row · 46 kills)
 - 2026-12-01 17:42: The Crew of the Red Kraken Take the Desert Well (3 wins in a row · 35 kills)
 - 2026-12-01 13:39: The Thunder Gate School Take the Battlefield (revenge denied · 4th win · 26 kills)
 - 2026-11-30 21:26: The Stone River School Take the Canyon Pass (5th win · 46 kills)
@@ -197,4 +198,3 @@ Records from 611 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-29 17:23: The Mossback Tribe Take the Open Plains (20th win · 54 kills)
 - 2026-11-29 13:37: The Cipher Cohort Take the Battlefield (revenge! · 5th win · 32 kills)
 - 2026-11-28 21:35: The Crew of the Golden Parrot Take the Battlefield (5th win · 18 kills)
-- 2026-11-28 19:11: The Coven of Ash Take the Battlefield (5th win · 16 kills)
