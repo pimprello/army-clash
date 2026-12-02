@@ -4279,7 +4279,20 @@ const RVB = (() => {
         // (rules.ui.clean: health bars only on titans, giants and other big troops, so a crowd isn't a mass of bars)
         if (HPBAR[u.type] && u.hp < u.max && !(this.clean && u.r < 20 && UNIT[u.type].rank !== 0)) {
           // (shine: health bars go over the troops' layer, so they get no gloss)
-          const bar = (c, a) => { const w = u.r * 2, k = c.globalAlpha; c.globalAlpha = a; c.fillStyle = COL.ink; c.fillRect(x - w / 2 - 2, y - this.headR(u) - 13, w + 4, 8); c.fillStyle = tm.l; c.fillRect(x - w / 2, y - this.headR(u) - 11, w * clamp(u.hp / u.max, 0, 1), 4); c.globalAlpha = k; };
+          // (2026-12-02, the UI beautifier: looks only) a rounded bar with a gloss on its fill and a white trail that drains a
+          // moment after each hit, so every loss reads at a glance (u._hp*: drawing's own memory; the battle never reads it)
+          const bar = (c, a) => {
+            const w = u.r * 2, k = c.globalAlpha, f = clamp(u.hp / u.max, 0, 1), by = y - this.headR(u) - 13, now = this.t;
+            if (u._hpT == null) { u._hpT = f; u._hpF = f; u._hpTt = now; u._hpHit = -9; }
+            if (f < u._hpF - 1e-6) u._hpHit = now; u._hpF = f;
+            const dt = Math.max(0, Math.min(0.1, now - u._hpTt)); u._hpTt = now;
+            if (u._hpT < f) u._hpT = f; else if (now - u._hpHit > 0.3) u._hpT = Math.max(f, u._hpT - dt * 0.9);
+            const pill = (px, py, pw, ph) => { const r = Math.min(ph / 2, pw / 2); c.beginPath(); c.moveTo(px + r, py); c.arcTo(px + pw, py, px + pw, py + ph, r); c.arcTo(px + pw, py + ph, px, py + ph, r); c.arcTo(px, py + ph, px, py, r); c.arcTo(px, py, px + pw, py, r); c.closePath(); };
+            c.globalAlpha = a; pill(x - w / 2 - 2, by, w + 4, 8); c.fillStyle = COL.ink; c.fill();
+            if (u._hpT > f + 0.004) { pill(x - w / 2, by + 2, Math.max(4, w * u._hpT), 4); c.fillStyle = 'rgba(255,255,255,0.88)'; c.fill(); }
+            if (f > 0) { pill(x - w / 2, by + 2, Math.max(4, w * f), 4); c.fillStyle = tm.l; c.fill(); c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(x - w / 2 + 1.5, by + 2.4, Math.max(0, w * f - 3), 1.1); }
+            c.globalAlpha = k;
+          };
           // (2026-11-30) always with the late world UI, after every shot, spell and effect, so nothing is drawn across a bar
           { const a = ctx.globalAlpha; this._uiQ.push(c => bar(c, a)); }
         }
@@ -10680,7 +10693,8 @@ const RVB = (() => {
         const tm = TEAMS[i], x = i ? VW - 96 : 96, al = i ? 'right' : 'left';
         ctx.textAlign = al;
         spaced(ctx, 3); ctx.font = font(32, 800); ctx.fillStyle = tm.c; ctx.fillText(tm.name, x, 224, 300);
-        spaced(ctx, 0); ctx.font = font(104, 800); ctx.fillStyle = COL.white; ctx.fillText(String(Math.round(this.hudN[i])), x, 324);
+        // (2026-12-02, the UI beautifier) the big count sits on a soft drop shadow, so it lifts off whatever is behind it
+        spaced(ctx, 0); ctx.font = font(104, 800); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillText(String(Math.round(this.hudN[i])), x + 4, 329); ctx.fillStyle = COL.white; ctx.fillText(String(Math.round(this.hudN[i])), x, 324);
         const lab = `${this.skins ? this.skinName(i) : ''}${docLabel(this.doc[i])}`;
         spaced(ctx, 2); ctx.font = font(22, 700, false); ctx.fillStyle = COL.muted; ctx.fillText(lab, x, 358, 300); spaced(ctx, 0);
         if (hasFlag(tm)) drawFlag(ctx, tm.key, i ? VW - 96 - 160 - 84 : 96 + 160, 262, 84, 56, 3);
@@ -10715,7 +10729,7 @@ const RVB = (() => {
       for (let tm = 0; tm < 3; tm++) {
         const x = xs[tm];
         spaced(ctx, 3); ctx.font = font(30, 800); ctx.fillStyle = TEAMS[tm].c; ctx.fillText(TEAMS[tm].name, x, 224, 300);
-        spaced(ctx, 0); ctx.font = font(92, 800); ctx.fillStyle = COL.white; ctx.fillText(String(tot[tm]), x, 316);
+        spaced(ctx, 0); ctx.font = font(92, 800); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillText(String(tot[tm]), x + 4, 321); ctx.fillStyle = COL.white; ctx.fillText(String(tot[tm]), x, 316);   // (2026-12-02: on a soft drop shadow)
         spaced(ctx, 1); ctx.font = font(20, 700, false); ctx.fillStyle = COL.muted; ctx.fillText(docLabel(this.doc[tm]), x, 352, 300); spaced(ctx, 0);
       }
       ctx.font = font(26, 800); ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText('VS', 375, 290); ctx.fillText('VS', 705, 290);
@@ -16237,7 +16251,9 @@ const RVB = (() => {
       // shadow and legs
       // (a flying troop, a jetpack or a valkyrie, hovers above its shadow with its legs hanging, instead of standing on the ground)
       const fly = !kit.seated && (u.flying || UNIT[u.type].flying);
-      if (!kit.seated) { ctx.beginPath(); ctx.ellipse(0, 8.2, fly ? 6 : 7.5, fly ? 1.9 : 2.4, 0, 0, TAU); ctx.fillStyle = fly ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.28)'; ctx.fill(); }
+      // (rules.atmos: one sun, on the upper left like every other shadow in the game, so a little person's shadow falls a touch
+      // down and to the right; dir flips the drawing for a troop facing left, so the offset is flipped back)
+      if (!kit.seated) { ctx.beginPath(); ctx.ellipse((api.ATMOS ? 1.3 : 0) * dir, api.ATMOS ? 8.5 : 8.2, fly ? 6 : 7.5, fly ? 1.9 : 2.4, 0, 0, TAU); ctx.fillStyle = fly ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.28)'; ctx.fill(); }
       if (fly) ctx.translate(0, -8 - Math.sin(T * 4 + (u.gait || 0)) * 1.4);
       const pants = kit.body === 'armor' ? '#8E99A8' : kit.body === 'suit' || kit.body === 'suitb' ? '#E8EDF3' : tm.d;
       if (kit.seated) { line(-1.8, 2.5, -4.6, 5.6, 2.6, pants); line(1.8, 2.5, 4.6, 5.6, 2.6, pants); }
