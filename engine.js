@@ -3877,7 +3877,7 @@ const RVB = (() => {
         this.parts = all.filter(p => p.confetti); if (this.parts.length) super.drawFX(ctx);
         this.parts = all; this.floats = fl;
         if (this.shine) this.shinePost(ctx);
-        if (fl.length) { this.uiLayer(ctx, c => this.drawFloats(c, null)); ctx.textBaseline = 'alphabetic'; }
+        if (fl.length) { this.worldLayer(ctx, c => this.drawFloats(c, null)); ctx.textBaseline = 'alphabetic'; }
         return;
       }
       const all = this.parts, fl = this.floats;
@@ -3889,7 +3889,7 @@ const RVB = (() => {
       this.parts = all; this.floats = fl;
       if (this.shine) this.shinePost(ctx);
       // the labels at screen size, over the zoomed battle (clipped to the battlefield)
-      if (fl.length) { this.uiLayer(ctx, c => { c.save(); roundRect(c, AR.x, AR.y, AR.w, AR.h, 18); c.clip(); this.drawFloats(c, this.cam); c.restore(); }); ctx.textBaseline = 'alphabetic'; }
+      if (fl.length) { this.worldLayer(ctx, c => { c.save(); roundRect(c, AR.x, AR.y, AR.w, AR.h, 18); c.clip(); this.drawFloats(c, this.cam); c.restore(); }); ctx.textBaseline = 'alphabetic'; }
     }
     // film bars and a dark vignette during the director's slow-motion moments
     drawCine(ctx) {
@@ -4057,6 +4057,9 @@ const RVB = (() => {
     // cinematic effect") while the film bars are in, every piece of overlay UI fades out together, and back in as they leave.
     // fn draws some UI; at full strength it goes straight on, otherwise it's drawn on a layer of its own and laid on faded
     // (it's always drawn, so the UI's own easing and timers carry on unbroken while it's hidden). Looks only.
+    // (this.worldUi, 2026-12-02, the long-form broadcast: the Shorts' screen UI is hidden with noUi, but the world's own words, the
+    // health bars, status marks, names and floating numbers, stay on the battlefield at full strength)
+    worldLayer(ctx, fn) { return this.worldUi ? fn(ctx) : this.uiLayer(ctx, fn); }
     uiLayer(ctx, fn) {
       const k = this.uiK === undefined ? 1 : this.uiK;
       if (k >= 0.999 || !api.makeCanvas) return fn(ctx);
@@ -4332,12 +4335,18 @@ const RVB = (() => {
       if (tagU) {
         // (smooth UI) the tag follows its troop with a short glide, so a leap or a blink never makes it jump
         tagX = this.glide(tagU, 'tagX', tagU.x, 16); tagY = this.glide(tagU, 'tagY', tagU.y - tagU.r - 20, 16) - 4 * Math.sin(this.t * 6);
-        ctx.save(); ctx.font = font(26, 800); tagBox.push([tagX, tagY - 26, ctx.measureText(this.tag.text).width + 14, 34], [tagX, tagY - 2, 24, 16]);
-        if (this.cmb) { ctx.font = font(20, 800); tagBox.push([tagX, tagY - 54, ctx.measureText(`${labelOf(tagU.type).replace(/^THE /, '')} · ${specOf(tagU.type)}`).width + 12, 28]); }
+        // (2026-12-02) its words stay inside what the camera shows, so a troop at the edge never has its tag cut off by the frame of the
+        // battlefield (the marker stays on the troop); a test of the long battle had "...ARMOUR-PIERCING" and "...ILLS" at the left edge
+        ctx.save(); ctx.font = font(26, 800); const w1 = ctx.measureText(this.tag.text).width;
+        ctx.font = font(20, 800); const w2 = this.cmb ? ctx.measureText(`${labelOf(tagU.type).replace(/^THE /, '')} · ${specOf(tagU.type)}`).width : 0;
+        const V = this.viewRect(ctx), hw = Math.max(w1 + 14, w2 + 12) / 2 + 6;
+        this.tagTX = V.x1 - V.x0 > hw * 2 ? clamp(tagX, V.x0 + hw, V.x1 - hw) : tagX;
+        tagBox.push([this.tagTX, tagY - 26, w1 + 14, 34], [tagX, tagY - 2, 24, 16]);
+        if (this.cmb) tagBox.push([this.tagTX, tagY - 54, w2 + 12, 28]);
         ctx.restore();
       }
-      if (this._uiQ.length) { const q = this._uiQ; this._uiQ = []; this.uiLayer(ctx, c => { for (const f of q) f(c); }); }
-      if (this._labQ) this.uiLayer(ctx, ctx => {
+      if (this._uiQ.length) { const q = this._uiQ; this._uiQ = []; this.worldLayer(ctx, c => { for (const f of q) f(c); }); }
+      if (this._labQ) this.worldLayer(ctx, ctx => {
         // (logic) a name is kept inside what the camera shows, and is left out for a moment while a floating word (a kill streak,
         // a callout) sits on it, so the two never print across each other
         const Q = this._labQ, V = this.viewRect(ctx), bz = Q.length ? this.bannerZone(ctx) : null; this._labQ = null; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -4370,9 +4379,10 @@ const RVB = (() => {
         ctx.beginPath(); ctx.moveTo(tx - 9, ty - 8); ctx.lineTo(tx + 9, ty - 8); ctx.lineTo(tx, ty + 4); ctx.closePath();
         ctx.fillStyle = TEAMS[u.team].c; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = COL.ink; ctx.stroke();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = font(26, 800);
-        strokeText(ctx, this.tag.text, tx, ty - 26, COL.gold, COL.ink, 6);
+        const wx = this.tagTX ?? tx;
+        strokeText(ctx, this.tag.text, wx, ty - 26, COL.gold, COL.ink, 6);
         // with intelligent combat on, the followed fighter's type and speciality too
-        if (this.cmb) { ctx.font = font(20, 800); strokeText(ctx, `${labelOf(u.type).replace(/^THE /, '')} · ${specOf(u.type)}`, tx, ty - 54, '#FFFFFF', COL.ink, 5); }
+        if (this.cmb) { ctx.font = font(20, 800); strokeText(ctx, `${labelOf(u.type).replace(/^THE /, '')} · ${specOf(u.type)}`, wx, ty - 54, '#FFFFFF', COL.ink, 5); }
         ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
       }
       if (this.wq) this.worldMid(ctx);
@@ -4408,9 +4418,9 @@ const RVB = (() => {
         c.restore();
       });
       if (U2) {
-        if (!this.opts.charge) this.drawIntro(ctx, 'CHARGE!');
-        this.drawOutro(ctx);
-        this.drawTally(ctx);
+        // (worldUi: the long-form broadcast has its own opening, result card and outro, so none of the Shorts' words go over the battle)
+        if (!this.opts.charge && !this.worldUi) this.drawIntro(ctx, 'CHARGE!');
+        if (!this.worldUi) { this.drawOutro(ctx); this.drawTally(ctx); }
         if (this.finalePlan) this.drawFinale(ctx);
         ctx.restore(); this.layDY = 0;
         if (this.tribes) this.uiLayer(ctx, c => this.drawCouncil2(c));
@@ -4423,9 +4433,8 @@ const RVB = (() => {
         if (this.evo) this.drawEvolveCards(c);
         if (this.market2) this.drawShopCard(c);
       });
-      if (!this.opts.charge) this.drawIntro(ctx, 'CHARGE!');
-      this.drawOutro(ctx);
-      this.drawTally(ctx);
+      if (!this.opts.charge && !this.worldUi) this.drawIntro(ctx, 'CHARGE!');
+      if (!this.worldUi) { this.drawOutro(ctx); this.drawTally(ctx); }
       if (this.finalePlan) this.drawFinale(ctx);
     }
     // one troop's body and weapon (also used for the portraits on the roster cards)
@@ -11314,7 +11323,7 @@ const RVB = (() => {
       if (this.phase !== 'outro' || this.finFlash === undefined) return;
       const a = (this.realT || 0) - this.finFlash;
       if (a < 0.3) { ctx.fillStyle = `rgba(255,255,255,${0.65 * (1 - a / 0.3)})`; ctx.fillRect(AR.x, AR.y, AR.w, AR.h); }
-      if (!this.holdOutro) return;
+      if (!this.holdOutro || this.worldUi) return;   // (worldUi: the flash, but not the Shorts' FINAL BLOW words)
       const kill = this.endHow === 'kill', d = this.lastDeath, k = easeOutBack(clamp((a - 0.1) / 0.3, 0, 1)), out = clamp((1.7 - a) / 0.2, 0, 1);
       const big = kill ? 'FINAL BLOW' : 'TIME!', kt = kill && d && d.byType && d.byTeam >= 0 ? TEAMS[d.byTeam] : TEAMS[this.winner];
       const sub = kill ? (d && d.byType ? `THE ${labelOf(d.byType).replace(/^THE /, '')} ENDS IT` : `THE LAST ${labelOf(d ? d.type : 'soldier').replace(/^THE /, '')} FALLS`) : `${TEAMS[this.winner].name} HOLDS THE FIELD`;

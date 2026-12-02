@@ -53,7 +53,8 @@ const SECS = process.env.SECS ? Number(process.env.SECS) : OUTRO ? (LONG1 ? LFIG
 const MAXFRAMES = FPS * (OUTRO ? (LONG1 ? Math.round(SECS * 1.5) + 40 : SECS + 16 + (process.env.LONG === '1' ? 60 : 0)) : SECS);
 // the intro (rules.intro, Rellz 2026-11-15: "instead of the video starting right in the battle it should be a bit like the
 // thumbnail and should be a few seconds giving context about who vs who"): a short title card before the battle
-const INTRO = (() => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).intro || {}; return r.on && (!process.env.SECS || process.env.INTRO === '1') ? Math.max(1, Math.min(4, r.seconds || 2.4)) : 0; })();
+// (the long battle, Rellz 2026-12-02: "longs have nothing to do with shorts": no Shorts face-off; long.js opens it with its own title card)
+const INTRO = (() => { const r = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).intro || {}; return r.on && !LONG1 && (!process.env.SECS || process.env.INTRO === '1') ? Math.max(1, Math.min(4, r.seconds || 2.4)) : 0; })();
 const INTRO_F = Math.round(INTRO * FPS), IN_S = INTRO_F / FPS;
 // the charge (rules.charge, Rellz 2026-11-15: "make it like they arent fighting then a nice charge animation pops up with a voice
 // saying charge like in a war and then they start running to eachother"): a stand-off before the battle, with both armies still
@@ -428,10 +429,15 @@ async function main() {
   }
   if (process.env.DUMP_OPTS) { fs.writeFileSync(process.env.DUMP_OPTS, JSON.stringify({ bseed, opts: optsFor(wildMul) })); process.exit(0); }
   const game = new RVB.Army(bseed, optsFor(wildMul));
+  // (the long battle, 2026-12-02: none of the Shorts' screen UI over the battlefield (scoreboard, banners, cards, strips, poll, outro);
+  // only the world's own words stay: health bars, status marks, names, floating numbers. broadcast.js draws everything else. Looks only)
+  if (LONG1) { game.noUi = true; game.worldUi = true; }
   // every troop type in this battle (saved in videos.jsonl, so freshness can pick the troops seen least)
   const unitsAtStart = [...new Set(game.units.filter(u => !RVB.UNIT[u.type].uncounted).map(u => u.type).concat(...(game.waves || []).flat().map(w => w.list || [])))];
   const director = cinematic ? new RVB.Director(game, { seed: bseed, finale }) : null;
-  const CH_F = CHARGE && director ? Math.round(CHARGE.len * FPS) : 0, CH_S = CH_F / FPS;
+  // (the long battle: no Shorts stand-off either; it opens straight on the broadcast. opts.charge stays as it was, so the battle and
+  // the director's opening glide are the same)
+  const CH_F = CHARGE && director && !LONG1 ? Math.round(CHARGE.len * FPS) : 0, CH_S = CH_F / FPS;
   const synth = new RVB.Synth(SR, MAXFRAMES / FPS + 4 + IN_S + CH_S + 6);
   synth.reset(bseed);
   synth.variety = (rules.sound && rules.sound.variety) || 0;   // rules.json: how much each sound's pitch and volume vary (0 = off)
@@ -698,7 +704,8 @@ async function main() {
   // all three games): comic captions with cartoon stings on big moments, reaction faces, a hidden golden duck to spot, and two
   // context prompts (find the duck; still sure about your pick?). Looks and sound only.
   const FU = rules.fun || {}, fEnd = Math.min(FIGHT_S, finale ? finale.t : FIGHT_S);
-  const FUN = FU.on === false ? null : Fun.create({ seed, cues: pkCalls, font: (s, w = 800) => `${w} ${s}px ${RVB.FONT || 'sans-serif'}`, maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
+  // (the long battle: none of the Shorts' fun layer, no captions, faces, duck or prompts; it only carries the broadcast's stings)
+  const FUN = FU.on === false ? null : Fun.create({ seed, extrasOnly: LONG1, cues: pkCalls, font: (s, w = 800) => `${w} ${s}px ${RVB.FONT || 'sans-serif'}`, maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
     box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: OFF + 8, to: OFF + Math.max(12, fEnd * 0.8) }, laneY: 1090 /* (2026-11-29: above the WHO WINS? poll, which sits at 1140-1300; at 1180 a prompt covered its top) */,
     guest: { self: 'army', from: OFF + 12, to: OFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
     prompts: [{ at: OFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
@@ -707,7 +714,7 @@ async function main() {
   let pkEndAt = null, landOutro = null;
   // the slow-motion replay of the final kill (rules.picks.replay): the last moments of the fight are kept at half size, and as the
   // battle ends they play again at half speed over the start of the outro, then fade back; the video is no longer for it
-  const RP = PK && PK.replay !== false ? { n: Math.round((PK.replaySecs ?? 0.8) * FPS), ring: [], at: -1, k: 0 } : null;
+  const RP = PK && PK.replay !== false && !LONG1 ? { n: Math.round((PK.replaySecs ?? 0.8) * FPS), ring: [], at: -1, k: 0 } : null;
   let cliffed = false;
   const aHist = [], aEmo = [null, null], aLow = [false, false], aBehind = [null, null];
   let aComeback = false;
@@ -721,7 +728,7 @@ async function main() {
     // defensive reset: clear any leaked canvas state from draw() so overlays are never invisible
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     if (punch) game.cam.z = z0;
-    if (muOn && MU.loop !== false) {
+    if (muOn && MU.loop !== false && !LONG1) {   // (the Shorts' seamless loop; a long-form video doesn't loop)
       if (i === 0 && !firstCv) { firstCv = createCanvas(W * RS, H * RS); firstCv.getContext('2d').drawImage(canvas, 0, 0); }
       const left = game.phase === 'outro' && game.outroLen ? game.outroLen - game.outroT : 9;
       if (firstCv && left < 0.45 && !game.holdOutro) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = Math.min(1, (0.45 - left) / 0.4); ctx.drawImage(firstCv, 0, 0); ctx.globalAlpha = 1; }
@@ -771,7 +778,7 @@ async function main() {
           if (was[t] - now[t] >= Math.max(6, was[t] * 0.18) && tv - (aEmo[t] ? aEmo[t].t : -9) > 4) { aEmo[t] = { t: tv, f: 'shock' }; if (!aEmo[1 - t] || tv - aEmo[1 - t].t > 1) aEmo[1 - t] = { t: tv, f: 'laugh' }; }
           if (now[t] > 0 && now[t] <= 3 && !aLow[t]) { aLow[t] = true; aEmo[t] = { t: tv, f: 'shock' }; }
           const e = aEmo[t];
-          if (e && tv - e.t < 1.6) { const k = (tv - e.t) / 1.6, pz = k < 0.12 ? 0.5 + 0.5 * k / 0.12 * 1.1 : 1; ctx.save(); ctx.globalAlpha = Math.min(1, (1 - k) * 4); Fun.drawFace(ctx, e.f, t ? 700 : 380, 292 - 8 * Math.sin(k * Math.PI), 26 * pz); ctx.restore(); }
+          if (e && tv - e.t < 1.6 && !LONG1) { const k = (tv - e.t) / 1.6, pz = k < 0.12 ? 0.5 + 0.5 * k / 0.12 * 1.1 : 1; ctx.save(); ctx.globalAlpha = Math.min(1, (1 - k) * 4); Fun.drawFace(ctx, e.f, t ? 700 : 380, 292 - 8 * Math.sin(k * Math.PI), 26 * pz); ctx.restore(); }
         }
       }
       // (with the calm camera the Short can run out of time before the finale: then the freeze comes when the director's clock hits FIGHT_S)
@@ -1042,7 +1049,7 @@ async function main() {
   };
   if (HOL) meta.description = `${HOL.emoji} ${HOL.line}\n\n${meta.description}`.slice(0, 4900);
   // (2026-11-28) the hidden duck: the description asks viewers to comment the time they spotted it (rewatch bait)
-  if (FUN) { meta.description = `${meta.description}\n\n${FUN.duckLine()}${FUN.guest ? `\n${FUN.guestLine()}` : ''}`.slice(0, 4900); meta.fun = FUN.meta(); }
+  if (FUN && FUN.on) { meta.description = `${meta.description}\n\n${FUN.duckLine()}${FUN.guest ? `\n${FUN.guestLine()}` : ''}`.slice(0, 4900); meta.fun = FUN.meta(); }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   // the thumbnail: out/thumb.jpg (upload.js sets it on the video when YouTube allows it)
   if (TH.on && thumbLists) {
