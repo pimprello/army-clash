@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 614 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 615 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -84,11 +84,11 @@ Records from 614 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - CYCLOPS SLAYER: 27
 - IRONHORN SLAYER: 27
 - SPIDER QUEEN SLAYER: 35
-- ELEPHANT SLAYER: 36
+- ELEPHANT SLAYER: 37
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 43
-- TITAN SLAYER: 47
 - GIANT SLAYER: 48
+- TITAN SLAYER: 48
 
 ## Mutations (rarest first)
 
@@ -130,10 +130,10 @@ Records from 614 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: giant: 2
 - possess: spiderqueen: 2
 - extinct: RED: 3
-- extinct: GREEN: 3
 - extinct: PURPLE: 3
 - portal: hydra: 4
 - extinct: ORANGE: 4
+- extinct: GREEN: 4
 - possess: cannon: 5
 - possess: treant: 5
 - extinct: BLUE: 5
@@ -143,7 +143,7 @@ Records from 614 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - portal: wolfrider: 13
 - sudden: boss: 17
 - sudden: ring: 19
-- portal: demon: 20
+- portal: demon: 21
 - portal: troll: 21
 - sudden: meteors: 26
 - sudden: lava: 29
@@ -188,6 +188,7 @@ Records from 614 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-02 21:51: The Thunder Gate School Take the Mirror Gate (revenge! · 5th win · 20 kills)
 - 2026-12-02 17:52: The Frostmere Clan Take the Battlefield (revenge! · 13th win · 51 kills)
 - 2026-12-02 13:42: The Emberroot Circle Take the Open Plains (10th win · 36 kills)
 - 2026-12-01 21:48: The Brightwater Tribe Take the Battlefield (6 wins in a row · 46 kills)
@@ -197,4 +198,3 @@ Records from 614 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-30 17:41: The Thornwood Company Take the Battlefield (revenge denied · 12th win · 25 kills)
 - 2026-11-30 13:30: The Ashmantle Kin Take the Haunted Crypt (streak ended · 7th win · 29 kills)
 - 2026-11-29 21:35: The Glimmerdeep Kin Take the Battlefield (streak ended · 13th win · 27 kills)
-- 2026-11-29 17:23: The Mossback Tribe Take the Open Plains (20th win · 54 kills)
