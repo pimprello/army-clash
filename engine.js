@@ -4214,6 +4214,9 @@ const RVB = (() => {
       // and marks all lie under the obstacles, so the map's obstacles go back on top of them
       if (this.obstacles.length && api.makeCanvas) { const ob = this.obsLayer(); ctx.drawImage(ob, AR.x, AR.y, AR.w, AR.h); }
       if (this.liveDecor && this.liveDecorTop) this.drawLiveDecor(ctx);   // (a game whose standing things are drawn live, like Tower Clash's towers, puts them here: above the ground effects)
+      // (2026-12-02) the Easter eggs (eggs.js, set by render.js): the golden duck and other little secrets hidden in the map, standing
+      // on the ground with the map's own things, under the troops; never in a picture-only draw
+      if (this.eggsDraw && !this.picOnly) this.eggsDraw(ctx);
       if (ART) {
         ctx.beginPath();
         for (const u of drawOrder) {

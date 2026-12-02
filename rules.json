@@ -2490,5 +2490,6 @@
     "format": "one",
     "one": { "outroSeconds": 9, "calls": 7, "army": { "seconds": 360, "budget": 3.2, "paceGain": 3, "paceSlowest": 0.05, "endAt": 0.88, "longEnough": 0.78, "maxSize": 4, "searches": 7, "screen": 4, "lastsFor": 0.72, "waveAt": [0.12, 0.26, 0.4, 0.54, 0.68], "waveShare": [0.2, 0.16, 0.16, 0.16, 0.16, 0.16] } }
   },
-  "fun": {"on": true, "maxCaps": 4, "capGap": 7}
+  "fun": {"on": true, "maxCaps": 4, "capGap": 7},
+  "eggs": {"on": true, "shorts": 3, "long": 5, "rainbow": 0.1, "scale": 1.15}
 }

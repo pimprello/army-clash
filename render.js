@@ -26,7 +26,51 @@ const NOTCH = !!(require('./rules.json').ui || {}).notch;
 const chronicle = require('./chronicle.js');
 const Music = require('./music.js');
 const Commentary = require('./commentary.js');
-const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, the hidden duck, prompts (looks and sound only)
+const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, prompts (looks and sound only)
+const Eggs = require('./eggs.js');   // (2026-12-02) the Easter eggs hidden in the map: the golden duck and more (looks only)
+// (2026-12-02) the places on this map where an Easter egg can hide (eggs.js): never in a rock, a tree, a wall, a fire or a puddle
+// (except the ones that float in one), never under the armies' starting lines, tucked beside an obstacle when one is near (a real
+// hiding place), in the middle part of the field the camera keeps in view (x 220-860), inside the part of the battlefield every
+// phone shows: clear of the like/comment column and of the Shorts' prompt lane and poll below y 1110 on screen. The egg's own dice
+// (R) only: never the battle's.
+function armyEggPlaces(game) {
+  const dy = (rules.ui && rules.ui.layout >= 2) ? -90 : 0, long = process.env.LONG === '1' && process.env.LONG_ONE === '1';
+  const box = { x0: AR.x + 160, x1: AR.x + AR.w - 160, y0: AR.y + 40, y1: long ? AR.y + AR.h - 44 : Math.min(AR.y + AR.h - 44, 1110 - dy) };
+  const start = (game.units || []).map(u => ({ x: u.x, y: u.y, r: u.r || 10 }));   // (where the troops stand before the charge)
+  const obD = (o, x, y) => o.circle ? Math.hypot(x - o.x, y - o.y) - o.r : Math.hypot(Math.max(o.x0 - x, 0, x - o.x1), Math.max(o.y0 - y, 0, y - o.y1));
+  const free = (hab, x, y) => {
+    if (x < box.x0 || x > box.x1 || y < box.y0 || y > box.y1 || (!long && x > 845 && y + dy > 880)) return false;
+    if ((game.obstacles || []).some(o => obD(o, x, y) < 18)) return false;
+    for (const d of game.decor || []) {
+      const r = Math.hypot(x - d.x, y - d.y);
+      if (d.kind === 'fire' && r < d.r + 28) return false;
+      if (hab !== 'puddle' && d.kind === 'puddle' && r < d.r + 14) return false;
+      if (d.kind === 'crater' && r < d.r * 0.7) return false;
+    }
+    return true;
+  };
+  return {
+    free,
+    spot(hab, R) {
+      if (hab === 'puddle') {
+        const P = (game.decor || []).filter(d => d.kind === 'puddle' && d.r >= 22 && free('puddle', d.x, d.y) && !start.some(u => Math.hypot(u.x - d.x, u.y - d.y) < u.r + 30));
+        if (!P.length) return null;
+        const d = P[Math.floor(R() * P.length)];
+        return { x: d.x + (R() - 0.5) * d.r * 0.35, y: d.y + (R() - 0.5) * d.r * 0.2 };
+      }
+      if (hab !== 'land') return null;
+      let best = null, bs = -1;
+      for (let i = 0; i < 60; i++) {
+        const x = box.x0 + R() * (box.x1 - box.x0), y = box.y0 + R() * (box.y1 - box.y0);
+        if (!free('land', x, y) || start.some(u => Math.hypot(u.x - x, u.y - y) < u.r + 34)) continue;
+        let near = 1e9; for (const o of game.obstacles || []) near = Math.min(near, obD(o, x, y));
+        const sc = (near < 48 ? 2 : 0) + R();
+        if (sc > bs) { bs = sc; best = { x, y }; }
+      }
+      return best;
+    },
+  };
+}
 RVB.makeCanvas = (w, h) => createCanvas(w, h);
 
 // rules.video.scale 2 = 4K: everything is laid out in 1080x1920 units and drawn at twice the size (not stretched up).
@@ -432,6 +476,15 @@ async function main() {
   // (the long battle, 2026-12-02: none of the Shorts' screen UI over the battlefield (scoreboard, banners, cards, strips, poll, outro);
   // only the world's own words stay: health bars, status marks, names, floating numbers. broadcast.js draws everything else. Looks only)
   if (LONG1) { game.noUi = true; game.worldUi = true; }
+  // (2026-12-02, Rellz: "duck should be placed in the map like easter egg not on the screen more easter eggs") the Easter eggs
+  // (eggs.js, the same in all three games): the golden duck and a few more secrets hidden IN the map, drawn in the world pass
+  // with the map's obstacles, under the troops (engine.js eggsDraw); the description lists only the ones really on screen
+  const EGR = rules.eggs || {};
+  const EGG = EGR.on === false ? null : Eggs.create(Object.assign({ seed, self: 'army', n: LONG1 ? (EGR.long ?? 5) : (EGR.shorts ?? 3), holiday: HOL && HOL.key,
+    rainbow: EGR.rainbow, scale: EGR.scale ?? 1.15, T: SECS + 6, rs: RS, font: (sz, w = 800) => `${w} ${sz}px ${RVB.FONT || 'sans-serif'}`,
+    // (where an egg counts as seen: the part of the frame every phone shows; in the long, the battlefield's window)
+    area: LONG1 ? { x0: AR.x + 8, y0: AR.y - 90 + 8, x1: AR.x + AR.w - 8, y1: AR.y - 90 + AR.h - 8 } : undefined, column: !LONG1 }, armyEggPlaces(game)));
+  if (EGG) game.eggsDraw = c => EGG.draw(c, game.eggT || 0);
   // every troop type in this battle (saved in videos.jsonl, so freshness can pick the troops seen least)
   const unitsAtStart = [...new Set(game.units.filter(u => !RVB.UNIT[u.type].uncounted).map(u => u.type).concat(...(game.waves || []).flat().map(w => w.list || [])))];
   const director = cinematic ? new RVB.Director(game, { seed: bseed, finale }) : null;
@@ -562,6 +615,7 @@ async function main() {
     if (peakT != null) {
       const CT = CO.make({ fps: FPS, seconds: CO_R.seconds || 3.4, rewind: CO_R.rewind !== false });
       const g3 = new RVB.Army(bseed, optsFor(wildMul)); g3.noLate = true; g3.fixedTicks = true; g3.tickAcc = 0; g3.camEv = [];
+      if (EGG) g3.eggsDraw = c => EGG.draw(c, (g3.fightT || 0) + 6, { track: false });   // (the eggs are in the flash-forward too, but it doesn't count as seeing them)
       const t0 = Math.max(4, peakT - CT.lead);
       let q = 0; while (g3.phase === 'fight' && g3.fightT < t0 && q < MAXFRAMES * 3) { g3.frame(1 / FPS); g3.sfx.length = 0; q++; }
       // where the action is at the peak (another copy run up to it), so the camera is already heading there
@@ -689,7 +743,7 @@ async function main() {
       cam.x = x0; cam.y = y0; cam.z = 1 + 0.05 * sm(Math.min(1, t / at)) + punch;
       const sh = kk > 0 ? 7 * Math.exp(-kk * 4) : 0; game.shakeX = Math.sin(t * 57) * sh; game.shakeY = Math.cos(t * 49) * sh;
       game.must = { t, at, len }; game.cine.bars = Math.min(1, t / at);
-      ctx.setTransform(RS, 0, 0, RS, 0, 0); game.draw(ctx); game.drawCharge(ctx, game.must);
+      game.eggT = PRE + t; ctx.setTransform(RS, 0, 0, RS, 0, 0); game.draw(ctx); game.drawCharge(ctx, game.must);
       if (process.env.CHARGE_STILLS && [10, Math.round(at * FPS) - 10, Math.round(at * FPS) + 4, Math.round(at * FPS) + 20, CH_F - 8].includes(k)) fs.writeFileSync(path.join(OUT, `charge-${k}.png`), OUTF('live', PRE + t, true).toBuffer('image/png'));
       const frame = OUTF('live', PRE + t, true).toBuffer('raw'); if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain');
       nFrames++;
@@ -704,11 +758,12 @@ async function main() {
   // all three games): comic captions with cartoon stings on big moments, reaction faces, a hidden golden duck to spot, and two
   // context prompts (find the duck; still sure about your pick?). Looks and sound only.
   const FU = rules.fun || {}, fEnd = Math.min(FIGHT_S, finale ? finale.t : FIGHT_S);
+  if (EGG) EGG.duckWindow(OFF + 8, OFF + Math.max(12, fEnd * 0.85));   // (the duck wakes up once the fight is on, never in its last seconds)
   // (the long battle: none of the Shorts' fun layer, no captions, faces, duck or prompts; it only carries the broadcast's stings)
   const FUN = FU.on === false ? null : Fun.create({ seed, extrasOnly: LONG1, cues: pkCalls, font: (s, w = 800) => `${w} ${s}px ${RVB.FONT || 'sans-serif'}`, maxCaps: FU.maxCaps ?? 4, capGap: FU.capGap ?? 7,
     box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: OFF + 8, to: OFF + Math.max(12, fEnd * 0.8) }, laneY: 1090 /* (2026-11-29: above the WHO WINS? poll, which sits at 1140-1300; at 1180 a prompt covered its top) */,
     guest: { self: 'army', from: OFF + 12, to: OFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
-    prompts: [{ at: OFF + 1.2, dur: 3.2, text: 'FIND THE HIDDEN GOLDEN DUCK', icon: 'duck' },
+    prompts: [...(EGG && EGG.list.length ? [{ at: OFF + 1.2, dur: 3.2, text: 'SPOT THE HIDDEN EASTER EGGS', icon: 'egg' }] : []),
       { at: OFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
       { at: OFF + fEnd * 0.6, dur: 2.8, text: game.N === 3 ? 'STILL SURE WHO SURVIVES?' : 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }] });
   let pkEndAt = null, landOutro = null;
@@ -724,6 +779,7 @@ async function main() {
     ctx.setTransform(RS, 0, 0, RS, 0, 0);
     const z0 = game.cam && game.cam.z, punch = muOn && MU.pulse !== false && game.cam && game.phase === 'fight' && game.fightT > FIGHT_S - 6 ? Music.pulse(mp, i / FPS + OFF) : 0;
     if (punch) game.cam.z = z0 * (1 + punch);
+    game.eggT = i / FPS + OFF;
     game.draw(ctx);
     // defensive reset: clear any leaked canvas state from draw() so overlays are never invisible
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
@@ -853,7 +909,7 @@ async function main() {
   if (FUN) for (const [st0, nm, gn] of bcStings) FUN.sting(st0, nm, gn);   // (the long battle's chapter and result stings)
   if (PK && (PK.commentator !== false || PK.crowd !== false)) {
     const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: OFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5),
-      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: LONG1 ? (LG1.calls ?? 7) : PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: FUN ? FUN.stings() : [], avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6,
+      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: LONG1 ? (LG1.calls ?? 7) : PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6,
       ...(GEN ? { lines: 'general', bus: vBus, fade: GEN.fade || [0.04, 0.25], wet: GEN.wet ?? 0.22, soft: !!GEN.soft, beat: mp && GEN.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
     if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
     console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
@@ -1048,8 +1104,12 @@ async function main() {
     })(),
   };
   if (HOL) meta.description = `${HOL.emoji} ${HOL.line}\n\n${meta.description}`.slice(0, 4900);
-  // (2026-11-28) the hidden duck: the description asks viewers to comment the time they spotted it (rewatch bait)
-  if (FUN && FUN.on) { meta.description = `${meta.description}\n\n${FUN.duckLine()}${FUN.guest ? `\n${FUN.guestLine()}` : ''}`.slice(0, 4900); meta.fun = FUN.meta(); }
+  // (2026-12-02) the Easter eggs: the description lists the ones that were really on screen and asks for the times they were
+  // spotted (rewatch bait); the long battle's line goes to long.js (meta.eggLine)
+  const eggLine = EGG ? EGG.line(LONG1) : '';
+  { const more = [LONG1 ? '' : eggLine, FUN && FUN.on && FUN.guest ? FUN.guestLine() : ''].filter(Boolean).join('\n'); if (more) meta.description = `${meta.description}\n\n${more}`.slice(0, 4900); }
+  if (FUN && FUN.on) meta.fun = FUN.meta();
+  if (EGG) { meta.eggs = EGG.meta(); if (eggLine) meta.eggLine = eggLine; }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   // the thumbnail: out/thumb.jpg (upload.js sets it on the video when YouTube allows it)
   if (TH.on && thumbLists) {
