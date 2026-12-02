@@ -27,6 +27,8 @@ const chronicle = require('./chronicle.js');
 const Music = require('./music.js');
 const Commentary = require('./commentary.js');
 const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, prompts (looks and sound only)
+const Ambience = require('./ambience.js');   // (2026-12-02) the quiet sound of the place under the music: sea, wind, forest, fire...
+const Master = require('./master.js');   // (2026-12-02) the finishing pass for the sound: -14 LUFS, true peak, AAC 384k
 const Eggs = require('./eggs.js');   // (2026-12-02) the Easter eggs hidden in the map: the golden duck and more (looks only)
 // (2026-12-02) the places on this map where an Easter egg can hide (eggs.js): never in a rock, a tree, a wall, a fire or a puddle
 // (except the ones that float in one), never under the armies' starting lines, tucked beside an obstacle when one is near (a real
@@ -552,6 +554,7 @@ async function main() {
       if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`${LNAME(0)}: ${left[0]} LEFT · ${LNAME(1)}: ${left[1]} LEFT`, `${fallen[0] + fallen[1]} TROOPS HAVE FALLEN SO FAR`], col: '#7DD3FC', dur: 6 });
       if (t > BC_T * 0.8) st.callouts.push({ id: 'pick', title: 'LOCK IN YOUR PREDICTION', lines: ['THE LAST WAVES ARE IN', 'WHO WINS? COMMENT NOW'], col: '#FDA4AF', dur: 5 });
       st.onPhase = (pi, at) => { bcChapters.push({ name: bcPhases[pi].name, at }); bcStings.push([at, 'whoosh', 0.45], [at + 0.38, 'impact', 0.42]); };
+      st.onMoment = at => { bcStings.push([at, 'whoosh', 0.3]); };   // (2026-12-02: a big moment's lower third slides in)
       if (g.phase !== 'fight') {
         if (bcResultAt == null) { bcResultAt = vt + 1.9; bcChapters.push({ name: 'The result', at: vt }); bcStings.push([vt + 2, 'tada', 0.4]); }
         const w = g.winner, ok = w === 0 || w === 1;
@@ -927,11 +930,18 @@ async function main() {
     console.log(`Music: ${muStyle}${mp.theme ? ` (${mp.theme} theme)` : ''}${mp.human ? ', human' : ''}, ${mp.bpm} bpm, the drop at ${mus.drop.toFixed(1)} s, the final hit at ${mus.fin.toFixed(1)} s`);
   }
   const wav = path.join(OUT, 'sound.wav');
+  // (2026-12-02, Rellz: "more realistic and better audio quality") the sound of the place under everything (ambience.js, the
+  // same in all three games: sea, wind, forest, fire, night, space), quiet: about 13 dB under the music
+  { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35 }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
   writeWav(wav, mixed.L, mixed.R, frames);
 
   const final = path.join(OUT, 'army-clash.mp4');
-  await ffmpeg(['-i', silent, '-i', wav, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-t', DUR.toFixed(3), '-movflags', '+faststart', final]).done;
-  fs.rmSync(silent); fs.rmSync(wav);
+  // (2026-12-02, Rellz: "better audio quality and more professional") the finishing pass for the sound (master.js, the same in
+  // all three games): a steady gain to -14 LUFS, peaks under -1.5 dBTP, AAC at 384 kb/s; the plain mix if it fails
+  const MSR = rules.master || {}, mst = MSR.on === false ? { file: wav, ok: false } : Master.wav(wav, path.join(OUT, 'sound-master.wav'), { I: MSR.lufs, TP: MSR.truePeak });
+  if (mst.ok) console.log(`Master: ${mst.before.I.toFixed(1)} LUFS, peak ${mst.before.TP.toFixed(1)} dBTP -> -14 LUFS (gain ${mst.gain.toFixed(1)} dB)`);
+  await ffmpeg(['-i', silent, '-i', mst.file, '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', ...Master.AAC, '-t', DUR.toFixed(3), '-movflags', '+faststart', final]).done;
+  fs.rmSync(silent); fs.rmSync(wav); if (mst.ok) fs.rmSync(mst.file, { force: true });
 
   // nations keep their usual short names (UK, USA); colours are title-cased
   const NATION = { UK: 'UK', USA: 'USA', FRANCE: 'France', GERMANY: 'Germany', ITALY: 'Italy', BRAZIL: 'Brazil', ARGENTINA: 'Argentina', CANADA: 'Canada', SPAIN: 'Spain', PORTUGAL: 'Portugal',
