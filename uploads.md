@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-02 17:52 | One Troop CARRIED the Whole Army 😳 | Navy wins | https://youtube.com/shorts/0Raq3kHoEFY |
 | 2026-12-02 13:42 | The BIGGEST Comeback I've Seen 😱 | Olive wins | https://youtube.com/shorts/Hqroy2Pi_yM |
 | 2026-12-01 21:48 | 🇧🇪 Belgium vs Netherlands 🇳🇱: The RIVALRY ⚔️ | Belgium wins | https://youtube.com/shorts/QBzGcz3Y9TI |
 | 2026-12-01 17:42 | 👑 Protect the KING: Storm Rats vs Ram Goblins | Orange wins | https://youtube.com/shorts/OcBA7Q0uZJg |
