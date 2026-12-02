@@ -9734,7 +9734,8 @@ const RVB = (() => {
       const P = this.opts.pace === true ? {} : this.opts.pace || {}, end = Math.max(10, this.cap - (P.margin ?? 1.5) - (this.crowd ? this.crowd.early : 0)), tgt = clamp(1 - Math.pow(T / end, P.curve ?? 1.8), 0.03, 1);
       const r = frac[1] / tgt;
       // under the curve: slow the fighting down (never below 15%); well over it from halfway on: speed it up a little
-      let want = r < 1 ? clamp(Math.pow(r, 1.5), P.slowest ?? 0.15, 1) : T > end * 0.45 && r > 1.3 ? clamp(Math.sqrt(r / 1.3), 1, P.fastest ?? 1.5) : 1;
+      // (P.gain: how hard it holds back under the curve; 1.5 for the Shorts, more for the long battle, which would otherwise be over early)
+      let want = r < 1 ? clamp(Math.pow(r, P.gain ?? 1.5), P.slowest ?? 0.15, 1) : T > end * 0.45 && r > 1.3 ? clamp(Math.sqrt(r / 1.3), 1, P.fastest ?? 1.5) : 1;
       // in the last few seconds, a side down to its last few troops is finished off rather than held on to (a wipe-out, not "time")
       const tot = this.totals().slice().sort((a, b) => b - a);
       if (T > end - 5 && tot[1] <= 3) want = Math.max(want, 1.5);

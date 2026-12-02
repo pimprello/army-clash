@@ -267,11 +267,14 @@ async function main() {
   const cmbOpts = combat ? { combat: { armySize: combat.armySize ?? 0.8, hp: combat.hp ?? 1, moves: combat.moves !== false, fewerBullets: combat.fewerBullets !== false, roster: combat.roster !== false, smart: !!combat.smart, buyIn: LONG1 ? null : combat.buyIn, duelStart: combat.duelStart }, mode: mode || undefined, skins, heroes: mode === 'heroes' ? heroTeam : undefined } : {};
   // (rules.video.calmCam, Rellz 2026-11-23) close-ups in slow motion, no fast-forward, the camera on the busiest fighting (camera and pace only)
   const CALM = VID.calmCam && VID.calmCam.on ? { slow: VID.calmCam.slow ?? 0.5, focus: !!VID.calmCam.focus } : null;
-  const pacing = Object.assign(OUTRO ? { outroSecs: OUTRO, pace: VID.pace !== false } : {}, VID.smooth ? { smooth: true } : {}, CALM ? { calmCam: CALM } : {}, VID.steadyCam && VID.steadyCam.on ? { steadyCam: true } : {} /* (2026-11-29: engine.js Director) */, (rules.ui || {}).tidy ? { tidy: true } : {}, (JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).ui || {}).inside ? { inside: true } : {});
+  // (the long battle: the pacing may hold the fighting back harder, down to rules.long.one.army.paceSlowest of its speed instead of
+  // 15%, so a war of several minutes isn't over in two)
+  const pacing = Object.assign(OUTRO ? { outroSecs: OUTRO, pace: VID.pace !== false && (LONG1 ? { slowest: LA1.paceSlowest ?? 0.05, gain: LA1.paceGain ?? 3 } : true) } : {}, VID.smooth ? { smooth: true } : {}, CALM ? { calmCam: CALM } : {}, VID.steadyCam && VID.steadyCam.on ? { steadyCam: true } : {} /* (2026-11-29: engine.js Director) */, (rules.ui || {}).tidy ? { tidy: true } : {}, (JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).ui || {}).inside ? { inside: true } : {});
   const UIL = (rules.ui && rules.ui.layout) || 1; // 2 = the Shorts-safe layout (scoreboard on top, tribes strip above YouTube's title)
   // (the long battle) both armies, about three times a Short's, come in waves (engine.js longWaves)
+  let LTOPK = 1;   // (the long battle's sizing: the top army's share, so the two sizes meet in the middle and the total stays the same)
   const LWV = LONG1 ? { at: LA1.waveAt || [0.12, 0.26, 0.4, 0.54, 0.68], share: LA1.waveShare || [0.2, 0.16, 0.16, 0.16, 0.16, 0.16] } : null, LK = LA1.budget || 3.2;
-  const optsFor = mul => ({ ...(LONG1 ? { longWaves: LWV, budgetLo: 190 * LK, budgetHi: 215 * LK } : {}), ...(CHARGE && rules.cinematic !== false && process.env.CINEMATIC !== '0' ? { charge: true } : {}), target: SECS, fixedLength: SECS, weaponSfx: !!(rules.sound && rules.sound.weapons), ...pacing, swordsmen, crossbowmen, map, doctrines, budgetMul: three ? mul : [bm[0], bm[1] * mul], swordsmenByTeam, extras, extrasByTeam, era, formations, events,
+  const optsFor = mul => ({ ...(LONG1 ? { longWaves: LWV, budgetLo: 190 * LK, budgetHi: 215 * LK } : {}), ...(CHARGE && rules.cinematic !== false && process.env.CINEMATIC !== '0' ? { charge: true } : {}), target: SECS, fixedLength: SECS, weaponSfx: !!(rules.sound && rules.sound.weapons), ...pacing, swordsmen, crossbowmen, map, doctrines, budgetMul: three ? mul : [bm[0] * LTOPK, bm[1] * mul], swordsmenByTeam, extras, extrasByTeam, era, formations, events,
     teams: three ? 3 : 2, dream: !!(wild || custom || three), ...systems, ...cmbOpts, ...trbOpts, ...(UIL >= 2 ? { ui: UIL } : {}), ...(rules.ui && rules.ui.art >= 2 ? { art: rules.ui.art } : {}), ...(rules.ui && rules.ui.anim ? { anim: true } : {}), ...(rules.ui && rules.ui.shine && rules.ui.shine.on ? { shine: rules.ui.shine } : {}), ...(rules.world && rules.world.on ? { world: rules.world } : {}),
     // the roster, classes, minds and pathfinding (each off when its rule is off, which keeps old seeds playing out as before)
     ...(roster ? { roster } : {}), ...(rules.classes && rules.classes.on ? { classes: rules.classes } : {}), ...(rules.minds && rules.minds.on ? { minds: rules.minds } : {}),
@@ -382,6 +385,38 @@ async function main() {
     const nb = (g.booms || []).length, booms = Math.max(0, nb - (this.nb || 0)); this.nb = nb;
     if (g.phase === 'fight') this.list.push([g.fightT, kills * 2 + titan * 10 + booms * 1.5 + Math.min(20, g.shakeAmt || 0) * 0.08, [0, 1, 2].map(t => ((g.alive[t] || 0) + (g.reserve[t] || 0)) / Math.max(1, g.start[t] || 0))]);
   } } : null;
+  // (2026-12-02, the long battle) a lopsided line-up would be over in a minute and a half (cowboys vs aliens: 92 s of a 360 s
+  // battle, the beaten side's waves thrown in early one after another), so the long battle sizes the bottom army until the
+  // battle lasts: headless runs, a stronger bottom army when the top wins too soon and a weaker one when it does, halving the
+  // gap, keeping the run that ends closest to rules.long.one.army.endAt of its length (LONG_MUL=<x> skips it for a test)
+  if (LONG1 && !three && typeof wildMul === 'number') {
+    if (process.env.LONG_MUL) { const m = Number(process.env.LONG_MUL); LTOPK = 1 / Math.sqrt(m); wildMul *= Math.sqrt(m); }
+    else {
+      // (m is the bottom army's size against the top's: the bottom gets √m and the top 1/√m, so the armies don't grow overall)
+      const tl = Date.now(), want = LFIGHT * (LA1.endAt ?? 0.88), runEnd = m => {
+        LTOPK = 1 / Math.sqrt(m); const g = new RVB.Army(bseed, optsFor(wildMul0 * Math.sqrt(m))), d = new RVB.Director(g, { seed: bseed }); g.noLate = true;
+        const n0 = [0, 1].map(i => (g.alive[i] || 0) + (g.reserve[i] || 0));
+        for (let k = 0; g.phase === 'fight' && k < MAXFRAMES * 3; k++) { d.advance(1 / FPS); g.sfx.length = 0; }
+        return { t: g.fightT, w: g.winner, n0 };
+      };
+      const wildMul0 = wildMul; let lo = null, hi = null, m = 1, best = null;
+      for (let it = 0; it < (LA1.searches ?? 7); it++) {
+        const r = runEnd(m), sc = Math.abs(r.t - want);
+        if (!best || sc < best.sc) best = { m, sc, t: r.t };
+        console.log(`Long battle: bottom army x${m.toFixed(3)} against the top (${r.n0.join(' vs ')} troops) ends at ${r.t.toFixed(1)} s, won by ${r.w === 0 ? 'the top' : r.w === 1 ? 'the bottom' : 'nobody'}`);
+        if (r.t >= LFIGHT * (LA1.longEnough ?? 0.78) || (r.w !== 0 && r.w !== 1)) break;
+        if (r.w === 0) lo = m; else hi = m;
+        // (never past rules.long.one.army.maxSize either way: a line-up that needs more isn't a fair fight for a long battle,
+        // and long.js tries another line-up instead)
+        const MX = LA1.maxSize ?? 4, nm = lo != null && hi != null ? Math.sqrt(lo * hi) : lo != null ? m * 1.7 : m / 1.7;
+        if (nm > MX * 1.0001 && m >= MX - 1e-6 || nm < 1 / MX / 1.0001 && m <= 1 / MX + 1e-6) break;
+        m = Math.min(MX, Math.max(1 / MX, nm));
+      }
+      LTOPK = 1 / Math.sqrt(best.m); wildMul = wildMul0 * Math.sqrt(best.m);
+      console.log(`Long battle: the bottom army x${best.m.toFixed(3)} against the top (top x${LTOPK.toFixed(3)}, bottom x${(wildMul / wildMul0).toFixed(3)}), ends at about ${best.t.toFixed(0)} s of ${LFIGHT} (searched in ${((Date.now() - tl) / 1000).toFixed(0)} s)`);
+      if (process.env.LONG_SEARCH_ONLY === '1') { console.log('LONG_FIT ' + JSON.stringify({ m: +best.m.toFixed(4), t: +best.t.toFixed(1), of: LFIGHT })); process.exit(0); }
+    }
+  }
   if (cinematic && OUTRO && VID.finale !== false) {
     const tf = Date.now(), pre = new RVB.Army(bseed, optsFor(wildMul)), pd = new RVB.Director(pre, { seed: bseed });
     pre.noLate = true;

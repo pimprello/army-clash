@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-02: Army Clash's long battle lasts
+
+A full-length check of the long battle found a dream match-up over far too soon: cowboys vs aliens ended at 92 s of a 360 s battle (the beaten side's waves were thrown in one after another as its troops fell).
+
+- **The pacing holds a long battle back harder** (`engine.js` `paceTick`: `P.gain`, 1.5 as before for the Shorts; `rules.long.one.army.paceGain` 3 and `paceSlowest` 0.05 for the long battle), so the war follows its curve for minutes instead of burning out.
+- **The long battle is sized to last** (`render.js`, long battle only): headless runs of the same battle with the bottom army bigger or smaller against the top (the bottom gets √m and the top 1/√m, so the armies don't grow overall), halving the gap, until it lasts most of its length (`longEnough` 0.78), never past `maxSize` (4) either way.
+- **And a fair match-up is picked for it** (`long.js`, Army Clash only): a few dream match-ups from this video's place in the rotation are sized headless first (`render.js` `LONG_SEARCH_ONLY=1`, about a minute each, `rules.long.one.army.screen` 4), and the first whose battle lasts (`lastsFor` 0.72 of its length) is filmed at the size found; else the one that lasted longest. Cowboys vs aliens now lasts 358 s of 360 at x4. Tested to the end of a 60 s battle and with the full 360 s search.
+
 ## 2026-12-02: the rest of the realism and UI pass (Shorts and long-form)
 
 Rellz: "make everything more realistic in every aspect ... ui beautifier" (1 Dec), then "finish all tasks" (2 Dec).
