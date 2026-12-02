@@ -1,56 +1,59 @@
 # View stats
 
-Updated 2026-12-01 13:51 UTC. 7 videos, 4 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-02 13:54 UTC. 10 videos, 7 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 92. Median views per video: 11.
+Total views: 307. Median views per video: 14.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| 13:00 | 3 | 56 | 45 |
 
 ### By weekday (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| Sun | 3 | 11 | 28 |
+| Sun | 3 | 15 | 32 |
+| Mon | 3 | 12 | 12 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 4 | 11 | 22 |
+| 61-75 s | 7 | 14 | 27 |
 
 ### Posts per day
 
 | Day | Videos | Median views | Total views |
 | --- | --- | --- | --- |
-| 2026-11-29 | 3 | 11 | 83 |
-| 2026-11-30 | 1 | 3 | 3 |
+| 2026-11-29 | 3 | 15 | 96 |
+| 2026-11-30 | 3 | 12 | 37 |
+| 2026-12-01 | 1 | 56 | 56 |
 
 ### By era
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| wild | 4 | 11 | 22 |
+| wild | 6 | 15 | 30 |
 
 ### Creative (invented) vs list line-ups
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| creative | 3 | 11 | 26 |
+| creative | 5 | 14 | 33 |
 
 ### Cinematic camera
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| on | 4 | 11 | 22 |
+| on | 7 | 14 | 27 |
 
 ### Clickbait title
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| normal | 4 | 11 | 22 |
+| normal | 6 | 15 | 30 |
 
 ### By map
 
@@ -61,17 +64,19 @@ Total views: 92. Median views per video: 11.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| classic | 3 | 56 | 45 |
 
 ### Skins
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| skinned | 3 | 11 | 26 |
+| skinned | 5 | 14 | 33 |
 
 ### Tribe story
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| revenge | 3 | 56 | 45 |
 
 ### Merchant item bought
 
@@ -82,7 +87,7 @@ Total views: 92. Median views per video: 11.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| colours | 4 | 11 | 22 |
+| colours | 6 | 15 | 30 |
 
 ### By colour pair
 
@@ -103,6 +108,8 @@ Total views: 92. Median views per video: 11.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| special | 3 | 56 | 45 |
+| title | 3 | 14 | 14 |
 
 ### By formation (top side)
 
@@ -113,10 +120,13 @@ Total views: 92. Median views per video: 11.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 64 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
-| 11 | 0 | The Ironhorn Went DOWN 💀 |
-| 8 | 0 | Hold the HILL to Win? Shadows vs Goblins 🚩 |
-| 5 | 0 | 3 Armies, Only 1 SURVIVES 💀 |
-| 3 | 0 | Snipers Tried To Hunt Wizards... 🧙 |
-| 1 | 0 | A Surprise GUEST Crashed The Battle 😳 |
-| 0 | 0 | Orcs Storm The Elven Forest 🌲 |
+| 69 | 0 | 👑 Protect the KING: Storm Rats vs Ram Goblins |
+| 67 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
+| 56 | 0 | Orcs Storm The Elven Forest 🌲 |
+| 49 | 0 | 🇧🇪 Belgium vs Netherlands 🇳🇱: The RIVALRY ⚔️ |
+| 15 | 0 | Hold the HILL to Win? Shadows vs Goblins 🚩 |
+| 14 | 0 | 3 Armies, Only 1 SURVIVES 💀 |
+| 14 | 0 | The Ironhorn Went DOWN 💀 |
+| 12 | 0 | Snipers Tried To Hunt Wizards... 🧙 |
+| 11 | 0 | A Surprise GUEST Crashed The Battle 😳 |
+| 0 | 0 | The BIGGEST Comeback I've Seen 😱 |
