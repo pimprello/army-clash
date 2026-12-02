@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 612 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 613 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -71,10 +71,10 @@ Records from 612 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - MECH SLAYER: 13
 - PLAYER SLAYER: 14
 - MAGMA COLOSSUS SLAYER: 14
-- GLACIER BEHEMOTH SLAYER: 14
+- GLACIER BEHEMOTH SLAYER: 15
 - CANNON SLAYER: 16
-- STAR EATER SLAYER: 16
 - TANK SLAYER: 17
+- STAR EATER SLAYER: 17
 - SIEGE GOLEM SLAYER: 22
 - HYDRA SLAYER: 23
 - COLOSSUS SLAYER: 23
@@ -98,7 +98,7 @@ Records from 612 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - venom: 94
 - swift: 98
 - spikes: 118
-- regen: 123
+- regen: 124
 
 ## Big moments
 
@@ -171,7 +171,7 @@ Records from 612 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Thornwood Company | 18 | 12 | 6 | 487 | 2 won | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
-| Stormhorn Tribe | 18 | 11 | 7 | 778 | 1 lost | 4 |
+| Stormhorn Tribe | 19 | 11 | 8 | 792 | 2 lost | 4 |
 | Nightjar Company | 15 | 11 | 4 | 552 | 5 won | 5 |
 | Sunspire Kin | 22 | 10 | 12 | 977 | 1 won | 2 |
 
@@ -188,6 +188,7 @@ Records from 612 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-02 13:42: The Emberroot Circle Take the Open Plains (10th win · 36 kills)
 - 2026-12-01 21:48: The Brightwater Tribe Take the Battlefield (6 wins in a row · 46 kills)
 - 2026-12-01 17:42: The Crew of the Red Kraken Take the Desert Well (3 wins in a row · 35 kills)
 - 2026-12-01 13:39: The Thunder Gate School Take the Battlefield (revenge denied · 4th win · 26 kills)
@@ -197,4 +198,3 @@ Records from 612 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-29 21:35: The Glimmerdeep Kin Take the Battlefield (streak ended · 13th win · 27 kills)
 - 2026-11-29 17:23: The Mossback Tribe Take the Open Plains (20th win · 54 kills)
 - 2026-11-29 13:37: The Cipher Cohort Take the Battlefield (revenge! · 5th win · 32 kills)
-- 2026-11-28 21:35: The Crew of the Golden Parrot Take the Battlefield (5th win · 18 kills)
