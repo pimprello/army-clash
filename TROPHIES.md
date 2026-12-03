@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 615 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 616 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -75,20 +75,20 @@ Records from 615 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - CANNON SLAYER: 16
 - TANK SLAYER: 17
 - STAR EATER SLAYER: 17
-- SIEGE GOLEM SLAYER: 22
 - COLOSSUS SLAYER: 23
 - HYDRA SLAYER: 24
+- SIEGE GOLEM SLAYER: 24
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
 - STORM COLOSSUS SLAYER: 26
 - CYCLOPS SLAYER: 27
-- IRONHORN SLAYER: 27
+- IRONHORN SLAYER: 28
 - SPIDER QUEEN SLAYER: 35
 - ELEPHANT SLAYER: 37
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 43
 - GIANT SLAYER: 48
-- TITAN SLAYER: 48
+- TITAN SLAYER: 49
 
 ## Mutations (rarest first)
 
@@ -124,12 +124,12 @@ Records from 615 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - copied: giant: 2
 - possess: phoenix: 2
 - extinct: LIME: 2
-- extinct: YELLOW: 2
 - copied: trooper: 2
 - possess: stormemperor: 2
 - possess: giant: 2
 - possess: spiderqueen: 2
 - extinct: RED: 3
+- extinct: YELLOW: 3
 - extinct: PURPLE: 3
 - portal: hydra: 4
 - extinct: ORANGE: 4
@@ -140,7 +140,7 @@ Records from 615 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - portal: cyclops: 9
 - portal: golem: 11
 - fusion: 12
-- portal: wolfrider: 13
+- portal: wolfrider: 14
 - sudden: boss: 17
 - sudden: ring: 19
 - portal: demon: 21
@@ -188,6 +188,7 @@ Records from 615 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-03 13:34: The Viper Company Take the Battlefield (revenge! · 4 wins in a row · 36 kills)
 - 2026-12-02 21:51: The Thunder Gate School Take the Mirror Gate (revenge! · 5th win · 20 kills)
 - 2026-12-02 17:52: The Frostmere Clan Take the Battlefield (revenge! · 13th win · 51 kills)
 - 2026-12-02 13:42: The Emberroot Circle Take the Open Plains (10th win · 36 kills)
@@ -197,4 +198,3 @@ Records from 615 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-11-30 21:26: The Stone River School Take the Canyon Pass (5th win · 46 kills)
 - 2026-11-30 17:41: The Thornwood Company Take the Battlefield (revenge denied · 12th win · 25 kills)
 - 2026-11-30 13:30: The Ashmantle Kin Take the Haunted Crypt (streak ended · 7th win · 29 kills)
-- 2026-11-29 21:35: The Glimmerdeep Kin Take the Battlefield (streak ended · 13th win · 27 kills)
