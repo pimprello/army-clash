@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-03 17:54 | Pick ONE: Wild Ghosts, Omega Rats, Ghost Drones 👇 | Yellow wins | https://youtube.com/shorts/i2TZqXazlZo |
 | 2026-12-03 13:34 | Berserkers Fight The Undead 🪓 | Yellow wins | https://youtube.com/shorts/_i6WBXciUwA |
 | 2026-12-02 21:51 | The Merchant Sold Them a Venom Core 💰 | Green wins | https://youtube.com/shorts/YGCcVd9cDSk |
 | 2026-12-02 17:52 | One Troop CARRIED the Whole Army 😳 | Navy wins | https://youtube.com/shorts/0Raq3kHoEFY |

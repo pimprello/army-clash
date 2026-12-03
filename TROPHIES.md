@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 616 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 617 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -76,8 +76,8 @@ Records from 616 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - TANK SLAYER: 17
 - STAR EATER SLAYER: 17
 - COLOSSUS SLAYER: 23
-- HYDRA SLAYER: 24
 - SIEGE GOLEM SLAYER: 24
+- HYDRA SLAYER: 25
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
 - STORM COLOSSUS SLAYER: 26
@@ -87,7 +87,7 @@ Records from 616 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - ELEPHANT SLAYER: 37
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 43
-- GIANT SLAYER: 48
+- GIANT SLAYER: 49
 - TITAN SLAYER: 49
 
 ## Mutations (rarest first)
@@ -117,6 +117,7 @@ Records from 616 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - extinct: BRAZIL: 1
 - possess: ironhorn: 1
 - extinct: GERMANY: 1
+- possess: acidwyrm: 1
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
@@ -188,6 +189,7 @@ Records from 616 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-03 17:54: The Highmoor Clan Take the Canyon Pass (10th win · 28 kills)
 - 2026-12-03 13:34: The Viper Company Take the Battlefield (revenge! · 4 wins in a row · 36 kills)
 - 2026-12-02 21:51: The Thunder Gate School Take the Mirror Gate (revenge! · 5th win · 20 kills)
 - 2026-12-02 17:52: The Frostmere Clan Take the Battlefield (revenge! · 13th win · 51 kills)
@@ -197,4 +199,3 @@ Records from 616 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-01 13:39: The Thunder Gate School Take the Battlefield (revenge denied · 4th win · 26 kills)
 - 2026-11-30 21:26: The Stone River School Take the Canyon Pass (5th win · 46 kills)
 - 2026-11-30 17:41: The Thornwood Company Take the Battlefield (revenge denied · 12th win · 25 kills)
-- 2026-11-30 13:30: The Ashmantle Kin Take the Haunted Crypt (streak ended · 7th win · 29 kills)
