@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-04 21:37 | The Weapons Came ALIVE 🗡️ | Argentina wins | https://youtube.com/shorts/m9jASLw6yc0 |
 | 2026-12-04 17:43 | Helicopter Army vs SOLDIERS 🪖 | Yellow wins | https://youtube.com/shorts/SqDDh4Ny6nY |
 | 2026-12-04 13:45 | Can Archers Shoot Down A Dragon? 🏹🐉 | Finland wins | https://youtube.com/shorts/a-i5LYmhqi0 |
 | 2026-12-03 21:51 | The Storm Colossus Went DOWN 💀 | Yellow wins | https://youtube.com/shorts/ejsTA2v8lEg |

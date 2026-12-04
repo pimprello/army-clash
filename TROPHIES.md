@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 620 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -80,10 +80,10 @@ Records from 620 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - HYDRA SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
-- CYCLOPS SLAYER: 28
 - IRONHORN SLAYER: 28
 - STORM COLOSSUS SLAYER: 28
-- SPIDER QUEEN SLAYER: 35
+- CYCLOPS SLAYER: 29
+- SPIDER QUEEN SLAYER: 36
 - ELEPHANT SLAYER: 37
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 43
@@ -158,7 +158,7 @@ Records from 620 battles with trophies (videos from 1 November 2026 on). Rebuilt
 |---|---|---|---|---|---|---|
 | Mossback Tribe | 31 | 20 | 11 | 1203 | 2 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
-| Thornheart Circle | 19 | 15 | 4 | 949 | 1 lost | 6 |
+| Thornheart Circle | 20 | 15 | 5 | 976 | 2 lost | 6 |
 | Frostwhisper Tribe | 31 | 14 | 17 | 1328 | 6 lost | 4 |
 | Hollowbark Kin | 32 | 14 | 18 | 1154 | 1 won | 3 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
@@ -170,11 +170,11 @@ Records from 620 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Glimmerdeep Kin | 24 | 13 | 11 | 783 | 1 won | 6 |
 | Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
+| Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
 | Nightjar Company | 16 | 12 | 4 | 565 | 6 won | 6 |
 | Thornwood Company | 19 | 12 | 7 | 496 | 1 lost | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
-| Stormhorn Tribe | 19 | 11 | 8 | 792 | 2 lost | 4 |
 | Sunspire Kin | 22 | 10 | 12 | 977 | 1 won | 2 |
 
 ### Great rivalries
@@ -190,6 +190,7 @@ Records from 620 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
 - 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
 - 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
 - 2026-12-03 21:51: The Kestrel Squadron Take the Battlefield (revenge! · 7th win · 18 kills)
@@ -199,4 +200,3 @@ Records from 620 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-02 17:52: The Frostmere Clan Take the Battlefield (revenge! · 13th win · 51 kills)
 - 2026-12-02 13:42: The Emberroot Circle Take the Open Plains (10th win · 36 kills)
 - 2026-12-01 21:48: The Brightwater Tribe Take the Battlefield (6 wins in a row · 46 kills)
-- 2026-12-01 17:42: The Crew of the Red Kraken Take the Desert Well (3 wins in a row · 35 kills)
