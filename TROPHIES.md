@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 619 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 620 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -71,14 +71,14 @@ Records from 619 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - MECH SLAYER: 13
 - PLAYER SLAYER: 14
 - MAGMA COLOSSUS SLAYER: 14
-- GLACIER BEHEMOTH SLAYER: 15
 - CANNON SLAYER: 16
+- GLACIER BEHEMOTH SLAYER: 16
 - TANK SLAYER: 17
 - STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 23
 - SIEGE GOLEM SLAYER: 24
-- HYDRA SLAYER: 25
 - DRAGON SLAYER: 26
+- HYDRA SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
 - CYCLOPS SLAYER: 28
 - IRONHORN SLAYER: 28
@@ -93,7 +93,7 @@ Records from 619 battles with trophies (videos from 1 November 2026 on). Rebuilt
 ## Mutations (rarest first)
 
 - vampiric: 11
-- wings: 43
+- wings: 44
 - spellward: 51
 - venom: 94
 - swift: 99
@@ -131,11 +131,11 @@ Records from 619 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: giant: 2
 - possess: spiderqueen: 2
 - extinct: RED: 3
-- extinct: YELLOW: 3
 - extinct: PURPLE: 3
 - portal: hydra: 4
 - extinct: ORANGE: 4
 - extinct: GREEN: 4
+- extinct: YELLOW: 4
 - possess: cannon: 5
 - possess: treant: 5
 - extinct: BLUE: 5
@@ -190,6 +190,7 @@ Records from 619 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
 - 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
 - 2026-12-03 21:51: The Kestrel Squadron Take the Battlefield (revenge! · 7th win · 18 kills)
 - 2026-12-03 17:54: The Highmoor Clan Take the Canyon Pass (10th win · 28 kills)
@@ -199,4 +200,3 @@ Records from 619 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-02 13:42: The Emberroot Circle Take the Open Plains (10th win · 36 kills)
 - 2026-12-01 21:48: The Brightwater Tribe Take the Battlefield (6 wins in a row · 46 kills)
 - 2026-12-01 17:42: The Crew of the Red Kraken Take the Desert Well (3 wins in a row · 35 kills)
-- 2026-12-01 13:39: The Thunder Gate School Take the Battlefield (revenge denied · 4th win · 26 kills)
