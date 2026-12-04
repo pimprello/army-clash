@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 619 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **DRAVEN THE LUCKY** (DEMON), 15 kills · 2026-12-04 13:45
 - **DRAVEN THE MAD** (TROLL), 12 kills · 2026-11-30 17:41
 - **MORGRA THE WALL** (SINGULARITY SAGE), 12 kills · 2026-11-26 17:37
 - **PELL STORMBORN** (YETI), 28 kills · 2026-11-22 18:50
@@ -47,7 +48,6 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **SIRA THE BOLD** (SUN KING), 18 kills · 2026-11-14 01:09
 - **VEXA STORMBORN** (MINOTAUR), 15 kills · 2026-11-13 22:34
 - **NYRA THE MAD** (SINGULARITY SAGE), 13 kills · 2026-11-13 12:45
-- **MORGRA IRONHIDE** (MINOTAUR), 16 kills · 2026-11-13 05:12
 
 ## Titles earned (rarest first)
 
@@ -74,15 +74,15 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - GLACIER BEHEMOTH SLAYER: 15
 - CANNON SLAYER: 16
 - TANK SLAYER: 17
-- STAR EATER SLAYER: 17
+- STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 23
 - SIEGE GOLEM SLAYER: 24
 - HYDRA SLAYER: 25
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
-- CYCLOPS SLAYER: 27
-- STORM COLOSSUS SLAYER: 27
+- CYCLOPS SLAYER: 28
 - IRONHORN SLAYER: 28
+- STORM COLOSSUS SLAYER: 28
 - SPIDER QUEEN SLAYER: 35
 - ELEPHANT SLAYER: 37
 - GOLEM SLAYER: 42
@@ -96,7 +96,7 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - wings: 43
 - spellward: 51
 - venom: 94
-- swift: 98
+- swift: 99
 - spikes: 118
 - regen: 124
 
@@ -118,6 +118,7 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: ironhorn: 1
 - extinct: GERMANY: 1
 - possess: acidwyrm: 1
+- possess: demon: 1
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
@@ -167,8 +168,8 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Frostmere Clan | 32 | 13 | 19 | 996 | 1 won | 3 |
 | Brightwater Tribe | 24 | 13 | 11 | 809 | 6 won | 6 |
 | Glimmerdeep Kin | 24 | 13 | 11 | 783 | 1 won | 6 |
+| Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
-| Raven Hill Clan | 20 | 12 | 8 | 766 | 4 won | 5 |
 | Nightjar Company | 16 | 12 | 4 | 565 | 6 won | 6 |
 | Thornwood Company | 19 | 12 | 7 | 496 | 1 lost | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
@@ -189,6 +190,7 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
 - 2026-12-03 21:51: The Kestrel Squadron Take the Battlefield (revenge! · 7th win · 18 kills)
 - 2026-12-03 17:54: The Highmoor Clan Take the Canyon Pass (10th win · 28 kills)
 - 2026-12-03 13:34: The Viper Company Take the Battlefield (revenge! · 4 wins in a row · 36 kills)
@@ -198,4 +200,3 @@ Records from 618 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-01 21:48: The Brightwater Tribe Take the Battlefield (6 wins in a row · 46 kills)
 - 2026-12-01 17:42: The Crew of the Red Kraken Take the Desert Well (3 wins in a row · 35 kills)
 - 2026-12-01 13:39: The Thunder Gate School Take the Battlefield (revenge denied · 4th win · 26 kills)
-- 2026-11-30 21:26: The Stone River School Take the Canyon Pass (5th win · 46 kills)
