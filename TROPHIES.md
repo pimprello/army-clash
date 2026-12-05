@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 623 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 624 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -80,9 +80,9 @@ Records from 623 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
 - HYDRA SLAYER: 28
-- IRONHORN SLAYER: 28
 - STORM COLOSSUS SLAYER: 28
 - CYCLOPS SLAYER: 29
+- IRONHORN SLAYER: 30
 - SPIDER QUEEN SLAYER: 36
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
@@ -95,7 +95,7 @@ Records from 623 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - vampiric: 11
 - wings: 44
 - spellward: 51
-- venom: 94
+- venom: 95
 - swift: 100
 - spikes: 118
 - regen: 124
@@ -192,6 +192,7 @@ Records from 623 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
 - 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
 - 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
 - 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
@@ -201,4 +202,3 @@ Records from 623 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-03 17:54: The Highmoor Clan Take the Canyon Pass (10th win · 28 kills)
 - 2026-12-03 13:34: The Viper Company Take the Battlefield (revenge! · 4 wins in a row · 36 kills)
 - 2026-12-02 21:51: The Thunder Gate School Take the Mirror Gate (revenge! · 5th win · 20 kills)
-- 2026-12-02 17:52: The Frostmere Clan Take the Battlefield (revenge! · 13th win · 51 kills)
