@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-05 17:49 | TIME Stopped Mid-Battle ⏸️ | Amber wins | https://youtube.com/shorts/RlN8HYrwVA8 |
 | 2026-12-05 13:31 | Cowboys vs Space Army: Who Wins? 🚀 | Netherlands wins | https://youtube.com/shorts/6XnHUTQXx1I |
 | 2026-12-04 21:37 | The Weapons Came ALIVE 🗡️ | Argentina wins | https://youtube.com/shorts/m9jASLw6yc0 |
 | 2026-12-04 17:43 | Helicopter Army vs SOLDIERS 🪖 | Yellow wins | https://youtube.com/shorts/SqDDh4Ny6nY |

@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 622 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 623 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -59,8 +59,8 @@ Records from 622 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - CATHEDRAL SLAYER: 5
 - HELICOPTER SLAYER: 5
 - WORLDROOT SLAYER: 5
-- KNIGHT SLAYER: 6
 - THOUSAND-MAN SLAYER: 6
+- KNIGHT SLAYER: 7
 - MIRROR KING SLAYER: 8
 - IMMORTAL FRAUD SLAYER: 8
 - PHOENIX SLAYER: 8
@@ -120,6 +120,7 @@ Records from 622 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: acidwyrm: 1
 - possess: demon: 1
 - extinct: NETHERLANDS: 1
+- extinct: AMBER: 1
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
@@ -176,7 +177,7 @@ Records from 622 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Thornwood Company | 19 | 12 | 7 | 496 | 1 lost | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
-| Sunspire Kin | 22 | 10 | 12 | 977 | 1 won | 2 |
+| Highmoor Clan | 19 | 11 | 8 | 643 | 2 won | 7 |
 
 ### Great rivalries
 
@@ -191,6 +192,7 @@ Records from 622 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
 - 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
 - 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
 - 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
@@ -200,4 +202,3 @@ Records from 622 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-03 13:34: The Viper Company Take the Battlefield (revenge! · 4 wins in a row · 36 kills)
 - 2026-12-02 21:51: The Thunder Gate School Take the Mirror Gate (revenge! · 5th win · 20 kills)
 - 2026-12-02 17:52: The Frostmere Clan Take the Battlefield (revenge! · 13th win · 51 kills)
-- 2026-12-02 13:42: The Emberroot Circle Take the Open Plains (10th win · 36 kills)
