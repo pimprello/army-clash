@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 622 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **SABRE-6** (GUNSLINGER), 12 kills · 2026-12-05 13:31
 - **DRAVEN THE LUCKY** (DEMON), 15 kills · 2026-12-04 13:45
 - **DRAVEN THE MAD** (TROLL), 12 kills · 2026-11-30 17:41
 - **MORGRA THE WALL** (SINGULARITY SAGE), 12 kills · 2026-11-26 17:37
@@ -47,7 +48,6 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **ORLOK THE WALL** (JUGGERNAUT), 11 kills · 2026-11-14 08:53
 - **SIRA THE BOLD** (SUN KING), 18 kills · 2026-11-14 01:09
 - **VEXA STORMBORN** (MINOTAUR), 15 kills · 2026-11-13 22:34
-- **NYRA THE MAD** (SINGULARITY SAGE), 13 kills · 2026-11-13 12:45
 
 ## Titles earned (rarest first)
 
@@ -72,23 +72,23 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - PLAYER SLAYER: 14
 - MAGMA COLOSSUS SLAYER: 14
 - CANNON SLAYER: 16
-- GLACIER BEHEMOTH SLAYER: 16
 - TANK SLAYER: 17
+- GLACIER BEHEMOTH SLAYER: 17
 - STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 23
 - SIEGE GOLEM SLAYER: 24
 - DRAGON SLAYER: 26
-- HYDRA SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
+- HYDRA SLAYER: 28
 - IRONHORN SLAYER: 28
 - STORM COLOSSUS SLAYER: 28
 - CYCLOPS SLAYER: 29
 - SPIDER QUEEN SLAYER: 36
-- ELEPHANT SLAYER: 37
+- ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 43
-- TITAN SLAYER: 49
 - GIANT SLAYER: 50
+- TITAN SLAYER: 50
 
 ## Mutations (rarest first)
 
@@ -96,7 +96,7 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - wings: 44
 - spellward: 51
 - venom: 94
-- swift: 99
+- swift: 100
 - spikes: 118
 - regen: 124
 
@@ -119,6 +119,7 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - extinct: GERMANY: 1
 - possess: acidwyrm: 1
 - possess: demon: 1
+- extinct: NETHERLANDS: 1
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
@@ -166,7 +167,7 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Frostmere Clan | 32 | 13 | 19 | 996 | 1 won | 3 |
-| Brightwater Tribe | 24 | 13 | 11 | 809 | 6 won | 6 |
+| Brightwater Tribe | 25 | 13 | 12 | 812 | 1 lost | 6 |
 | Glimmerdeep Kin | 24 | 13 | 11 | 783 | 1 won | 6 |
 | Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
@@ -190,6 +191,7 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
 - 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
 - 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
 - 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
@@ -199,4 +201,3 @@ Records from 621 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-02 21:51: The Thunder Gate School Take the Mirror Gate (revenge! · 5th win · 20 kills)
 - 2026-12-02 17:52: The Frostmere Clan Take the Battlefield (revenge! · 13th win · 51 kills)
 - 2026-12-02 13:42: The Emberroot Circle Take the Open Plains (10th win · 36 kills)
-- 2026-12-01 21:48: The Brightwater Tribe Take the Battlefield (6 wins in a row · 46 kills)
