@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-06 17:34 | The Smaller Army Did WHAT? 😳 | Blue wins | https://youtube.com/shorts/o9mthLERlu8 |
 | 2026-12-06 13:38 | 3 Armies, Only 1 SURVIVES 💀 | Magenta wins | https://youtube.com/shorts/25ry1CyqX3U |
 | 2026-12-05 21:31 | Golden Pirates vs Frost Pirates 🪞 | Denmark wins | https://youtube.com/shorts/cSaI53m7UsI |
 | 2026-12-05 17:49 | TIME Stopped Mid-Battle ⏸️ | Amber wins | https://youtube.com/shorts/RlN8HYrwVA8 |

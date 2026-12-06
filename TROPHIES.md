@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 626 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -75,7 +75,7 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - TANK SLAYER: 17
 - GLACIER BEHEMOTH SLAYER: 17
 - STAR EATER SLAYER: 18
-- COLOSSUS SLAYER: 23
+- COLOSSUS SLAYER: 24
 - SIEGE GOLEM SLAYER: 25
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
@@ -87,8 +87,8 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 43
-- GIANT SLAYER: 50
 - TITAN SLAYER: 50
+- GIANT SLAYER: 51
 
 ## Mutations (rarest first)
 
@@ -126,13 +126,13 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: rhino: 2
 - possess: mammoth: 2
 - copied: giant: 2
-- possess: phoenix: 2
 - extinct: LIME: 2
 - copied: trooper: 2
 - possess: stormemperor: 2
 - possess: giant: 2
 - possess: spiderqueen: 2
 - extinct: RED: 3
+- possess: phoenix: 3
 - extinct: PURPLE: 3
 - portal: hydra: 4
 - extinct: ORANGE: 4
@@ -142,8 +142,8 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: treant: 5
 - extinct: BLUE: 5
 - portal: cyclops: 9
-- portal: golem: 11
 - fusion: 12
+- portal: golem: 12
 - portal: wolfrider: 14
 - sudden: boss: 17
 - sudden: ring: 19
@@ -160,8 +160,8 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 |---|---|---|---|---|---|---|
 | Mossback Tribe | 31 | 20 | 11 | 1203 | 2 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
+| Frostwhisper Tribe | 32 | 15 | 17 | 1367 | 1 won | 4 |
 | Thornheart Circle | 20 | 15 | 5 | 976 | 2 lost | 6 |
-| Frostwhisper Tribe | 31 | 14 | 17 | 1328 | 6 lost | 4 |
 | Hollowbark Kin | 32 | 14 | 18 | 1154 | 1 won | 3 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
@@ -169,7 +169,7 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Frostmere Clan | 32 | 13 | 19 | 996 | 1 won | 3 |
 | Brightwater Tribe | 25 | 13 | 12 | 812 | 1 lost | 6 |
-| Glimmerdeep Kin | 24 | 13 | 11 | 783 | 1 won | 6 |
+| Glimmerdeep Kin | 25 | 13 | 12 | 808 | 1 lost | 6 |
 | Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
@@ -192,6 +192,7 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
 - 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
 - 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
 - 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
@@ -201,4 +202,3 @@ Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
 - 2026-12-03 21:51: The Kestrel Squadron Take the Battlefield (revenge! · 7th win · 18 kills)
 - 2026-12-03 17:54: The Highmoor Clan Take the Canyon Pass (10th win · 28 kills)
-- 2026-12-03 13:34: The Viper Company Take the Battlefield (revenge! · 4 wins in a row · 36 kills)
