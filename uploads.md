@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-06 13:38 | 3 Armies, Only 1 SURVIVES 💀 | Magenta wins | https://youtube.com/shorts/25ry1CyqX3U |
 | 2026-12-05 21:31 | Golden Pirates vs Frost Pirates 🪞 | Denmark wins | https://youtube.com/shorts/cSaI53m7UsI |
 | 2026-12-05 17:49 | TIME Stopped Mid-Battle ⏸️ | Amber wins | https://youtube.com/shorts/RlN8HYrwVA8 |
 | 2026-12-05 13:31 | Cowboys vs Space Army: Who Wins? 🚀 | Netherlands wins | https://youtube.com/shorts/6XnHUTQXx1I |

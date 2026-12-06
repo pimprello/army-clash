@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 624 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 625 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -52,18 +52,18 @@ Records from 624 battles with trophies (videos from 1 November 2026 on). Rebuilt
 ## Titles earned (rarest first)
 
 - BATTERING RAM SLAYER: 1
-- THRONE WALKER SLAYER: 2
 - BALLOON BOMBER SLAYER: 2
 - CATAPULT SLAYER: 3
+- THRONE WALKER SLAYER: 3
 - GRAVITY TYRANT SLAYER: 4
 - CATHEDRAL SLAYER: 5
 - HELICOPTER SLAYER: 5
 - WORLDROOT SLAYER: 5
 - THOUSAND-MAN SLAYER: 6
-- KNIGHT SLAYER: 7
 - MIRROR KING SLAYER: 8
 - IMMORTAL FRAUD SLAYER: 8
 - PHOENIX SLAYER: 8
+- KNIGHT SLAYER: 8
 - STORM EMPEROR SLAYER: 8
 - EXECUTIONER SLAYER: 8
 - UNMAKER SLAYER: 9
@@ -76,12 +76,12 @@ Records from 624 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - GLACIER BEHEMOTH SLAYER: 17
 - STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 23
-- SIEGE GOLEM SLAYER: 24
+- SIEGE GOLEM SLAYER: 25
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
 - HYDRA SLAYER: 28
-- STORM COLOSSUS SLAYER: 28
 - CYCLOPS SLAYER: 29
+- STORM COLOSSUS SLAYER: 29
 - IRONHORN SLAYER: 30
 - SPIDER QUEEN SLAYER: 36
 - ELEPHANT SLAYER: 38
@@ -96,7 +96,7 @@ Records from 624 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - wings: 44
 - spellward: 51
 - venom: 95
-- swift: 100
+- swift: 101
 - spikes: 118
 - regen: 124
 
@@ -192,6 +192,7 @@ Records from 624 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
 - 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
 - 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
 - 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
@@ -201,4 +202,3 @@ Records from 624 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-03 21:51: The Kestrel Squadron Take the Battlefield (revenge! · 7th win · 18 kills)
 - 2026-12-03 17:54: The Highmoor Clan Take the Canyon Pass (10th win · 28 kills)
 - 2026-12-03 13:34: The Viper Company Take the Battlefield (revenge! · 4 wins in a row · 36 kills)
-- 2026-12-02 21:51: The Thunder Gate School Take the Mirror Gate (revenge! · 5th win · 20 kills)
