@@ -1,5 +1,411 @@
 [
  {
+  "id": "25ry1CyqX3U",
+  "date": "2026-12-06 13:38",
+  "title": "3 Armies, Only 1 SURVIVES 💀",
+  "seed": 4277695562,
+  "slot": 1149,
+  "era": "wild",
+  "map": "canyon",
+  "teams": [
+   "LIME",
+   "SKY",
+   "MAGENTA"
+  ],
+  "armies": [
+   "SOLAR DOCTORS",
+   "EYE SANDMEN",
+   "OMEGA GHOSTS"
+  ],
+  "formations": [
+   "wedge",
+   "line"
+  ],
+  "troops": [],
+  "hook": "3 Armies, Only 1 SURVIVES 💀",
+  "winner": "MAGENTA WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "SOLAR DOCTORS",
+    "mix": {
+     "assassin": 0.61,
+     "plaguedoctor": 0.29,
+     "oracle": 0.1
+    },
+    "heavy": [
+     "unmaker",
+     "deathknight"
+    ],
+    "base": "assassin"
+   },
+   {
+    "name": "EYE SANDMEN",
+    "mix": {
+     "sandman": 0.58,
+     "bombrats": 0.31,
+     "traitor": 0.11
+    },
+    "heavy": [
+     "unmaker",
+     "thronewalker"
+    ],
+    "base": "sandman"
+   },
+   {
+    "name": "OMEGA GHOSTS",
+    "mix": {
+     "ghostknight": 0.57,
+     "hollow": 0.35,
+     "werewolf": 0.08
+    },
+    "heavy": [],
+    "base": "hollow"
+   }
+  ],
+  "cinematic": true,
+  "three": true,
+  "titleKind": "title",
+  "trophy": {
+   "mvp": {
+    "unit": "GLACIER BEHEMOTH",
+    "kills": 12
+   },
+   "fight": 60,
+   "left": 3,
+   "titles": [
+    "SIEGE GOLEM SLAYER",
+    "KNIGHT SLAYER",
+    "THRONE WALKER SLAYER",
+    "STORM COLOSSUS SLAYER"
+   ],
+   "mutations": [
+    "swift"
+   ],
+   "moments": []
+  },
+  "skins": [
+   "LAVA",
+   null,
+   "TOXIC"
+  ],
+  "combat": true,
+  "balance": [
+   0.549,
+   0.955,
+   1.496
+  ],
+  "tribes": [
+   {
+    "name": "THE SILENT MILE",
+    "team": 0,
+    "kills": 40,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "CIPHER COHORT",
+    "team": 1,
+    "kills": 12,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "CHERRY STORM SCHOOL",
+    "team": 2,
+    "kills": 37,
+    "wt": 3,
+    "at": 3
+   }
+  ],
+  "winTeam": 2,
+  "story": "stake",
+  "chron": [
+   "THE CHERRY STORM SCHOOL TAKE THE CANYON PASS",
+   "3RD WIN · 37 KILLS"
+  ],
+  "economy": {
+   "forges": 18,
+   "trades": 0,
+   "merchant": "VENOM CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "unmaker",
+   "deathknight",
+   "mammoth",
+   "glaciergiant",
+   "stormcolossus",
+   "assassin",
+   "goliath",
+   "minotaur",
+   "thronewalker",
+   "spiderqueen",
+   "livingfortress",
+   "treant",
+   "traitor",
+   "sandman",
+   "bombrat",
+   "magmacolossus",
+   "siegegolem",
+   "werewolf",
+   "ghostknight",
+   "yeti",
+   "hollow",
+   "stormcaller"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-06T13:39:06Z"
+ },
+ {
+  "id": "cSaI53m7UsI",
+  "date": "2026-12-05 21:31",
+  "title": "Golden Pirates vs Frost Pirates 🪞",
+  "seed": 2003385953,
+  "slot": 1148,
+  "era": "pirate",
+  "map": "jungle",
+  "teams": [
+   "SWEDEN",
+   "DENMARK"
+  ],
+  "armies": [
+   "BUCCANEERS",
+   "BUCCANEERS"
+  ],
+  "formations": [
+   "line",
+   "columns"
+  ],
+  "troops": [],
+  "hook": "Golden Pirates vs Frost Pirates 🪞",
+  "winner": "DENMARK WINS",
+  "cinematic": true,
+  "titleKind": "title",
+  "trophy": {
+   "mvp": {
+    "unit": "GLACIER BEHEMOTH",
+    "kills": 12
+   },
+   "fight": 60,
+   "left": 3,
+   "titles": [
+    "IRONHORN SLAYER",
+    "IRONHORN SLAYER"
+   ],
+   "mutations": [
+    "venom"
+   ],
+   "moments": []
+  },
+  "mode": "mirror",
+  "skins": [
+   "GOLDEN",
+   "FROST"
+  ],
+  "combat": true,
+  "balKey": "BUCCANEERS|BUCCANEERS|mirror",
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "CREW OF THE IRON ANCHOR",
+    "team": 0,
+    "kills": 25,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "REEFJAW CREW",
+    "team": 0,
+    "kills": 10,
+    "wt": 3,
+    "at": 1
+   },
+   {
+    "name": "CREW OF THE GOLDEN PARROT",
+    "team": 1,
+    "kills": 27,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "CREW OF THE SEA WOLF",
+    "team": 1,
+    "kills": 10,
+    "wt": 2,
+    "at": 1
+   }
+  ],
+  "winTeam": 1,
+  "story": "streak",
+  "chron": [
+   "THE CREW OF THE GOLDEN PARROT TAKE THE BATTLEFIELD",
+   "3 WINS IN A ROW · 27 KILLS"
+  ],
+  "economy": {
+   "forges": 16,
+   "trades": 5,
+   "merchant": "FROST CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "cannon",
+   "ironhorn",
+   "golem",
+   "glaciergiant",
+   "juggernaut",
+   "pirate",
+   "musketeer",
+   "treant",
+   "spearman",
+   "drummer",
+   "berserker",
+   "medicdrone"
+  ],
+  "views": 2,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-05T21:32:15Z"
+ },
+ {
+  "id": "RlN8HYrwVA8",
+  "date": "2026-12-05 17:49",
+  "title": "TIME Stopped Mid-Battle ⏸️",
+  "seed": 938957111,
+  "slot": 1147,
+  "era": "wild",
+  "map": "enchanted",
+  "teams": [
+   "AMBER",
+   "NAVY"
+  ],
+  "armies": [
+   "WILD MIRRORS",
+   "DREAD 3D CREW"
+  ],
+  "formations": [
+   "echelon",
+   "flanks"
+  ],
+  "troops": [],
+  "hook": "TIME Stopped Mid-Battle ⏸️",
+  "winner": "AMBER WINS",
+  "wild": true,
+  "clickbait": true,
+  "sides": [
+   {
+    "name": "WILD MIRRORS",
+    "mix": {
+     "mirrorknight": 0.62,
+     "oracle": 0.29,
+     "turtle": 0.09
+    },
+    "heavy": [],
+    "base": "oracle"
+   },
+   {
+    "name": "DREAD 3D CREW",
+    "mix": {
+     "mr3d": 0.6,
+     "plaguedoctor": 0.4
+    },
+    "heavy": [
+     "deathknight"
+    ],
+    "base": "plaguedoctor"
+   }
+  ],
+  "cinematic": true,
+  "titleKind": "clickbait",
+  "trophy": {
+   "mvp": {
+    "unit": "PLAGUE DOCTOR",
+    "kills": 2
+   },
+   "fight": 50.4,
+   "wipeout": true,
+   "left": 14,
+   "titles": [
+    "KNIGHT SLAYER"
+   ],
+   "moments": [
+    "extinct:AMBER"
+   ]
+  },
+  "mode": "heroes",
+  "heroes": 1,
+  "skins": [
+   "TOXIC",
+   null
+  ],
+  "combat": true,
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "CREW OF THE BONE COMPASS",
+    "team": 0,
+    "kills": 5,
+    "wt": 1,
+    "at": 2
+   },
+   {
+    "name": "HIGHMOOR CLAN",
+    "team": 0,
+    "kills": 4,
+    "wt": 2,
+    "at": 2
+   },
+   {
+    "name": "MOONFANG TRIBE",
+    "team": 1,
+    "kills": 7,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "STORMSAIL CREW",
+    "team": 1,
+    "kills": 5,
+    "wt": 1,
+    "at": 1
+   }
+  ],
+  "winTeam": 0,
+  "story": "streak",
+  "chron": [
+   "THE CREW OF THE BONE COMPASS TAKE THE CRYSTAL GROVE",
+   "4 WINS IN A ROW · 5 KILLS"
+  ],
+  "economy": {
+   "forges": 15,
+   "trades": 3
+  },
+  "seconds": 72.43,
+  "units": [
+   "elephant",
+   "bonecolossus",
+   "hydra",
+   "ironhorn",
+   "mirrorknight",
+   "turtle",
+   "rhino",
+   "troll",
+   "deathknight",
+   "mr3d",
+   "plaguedoctor",
+   "horsearcher"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-05T17:50:56Z"
+ },
+ {
   "id": "6XnHUTQXx1I",
   "date": "2026-12-05 13:31",
   "title": "Cowboys vs Space Army: Who Wins? 🚀",
@@ -137,7 +543,7 @@
    "trapmaster",
    "gravewitch"
   ],
-  "views": 0,
+  "views": 6,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -252,7 +658,7 @@
    "rhino",
    "goliath"
   ],
-  "views": 196,
+  "views": 171,
   "likes": 1,
   "comments": 0,
   "secs": 73,
@@ -1157,7 +1563,7 @@
    "gunslinger",
    "shadowninja"
   ],
-  "views": 6,
+  "views": 5,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -2461,7 +2867,7 @@
    "pikeman",
    "alchemist"
   ],
-  "views": 67,
+  "views": 68,
   "likes": 0,
   "comments": 0,
   "secs": 73,

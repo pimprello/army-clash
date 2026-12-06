@@ -1,16 +1,16 @@
 # View stats
 
-Updated 2026-12-05 13:44 UTC. 19 videos, 15 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-06 13:50 UTC. 22 videos, 19 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 667. Median views per video: 14.
+Total views: 650. Median views per video: 14.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 13:00 | 5 | 47 | 42 |
-| 17:00 | 5 | 14 | 24 |
-| 21:00 | 5 | 14 | 28 |
+| 13:00 | 7 | 12 | 31 |
+| 17:00 | 6 | 14 | 21 |
+| 21:00 | 6 | 15 | 52 |
 
 ### By weekday (UK time)
 
@@ -20,91 +20,98 @@ Total views: 667. Median views per video: 14.
 | Sun | 3 | 14 | 32 |
 | Thu | 3 | 13 | 14 |
 | Mon | 3 | 12 | 13 |
-| Wed | 3 | 9 | 21 |
+| Wed | 3 | 9 | 20 |
+| Fri | 3 | 4 | 58 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 15 | 14 | 31 |
+| 61-75 s | 19 | 14 | 34 |
 
 ### Posts per day
 
 | Day | Videos | Median views | Total views |
 | --- | --- | --- | --- |
-| 2026-11-29 | 3 | 14 | 95 |
+| 2026-11-29 | 3 | 14 | 96 |
 | 2026-11-30 | 3 | 12 | 39 |
 | 2026-12-01 | 3 | 73 | 229 |
-| 2026-12-02 | 3 | 9 | 62 |
+| 2026-12-02 | 3 | 9 | 61 |
 | 2026-12-03 | 3 | 13 | 42 |
+| 2026-12-04 | 3 | 4 | 175 |
+| 2026-12-05 | 1 | 6 | 6 |
 
 ### By era
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| wild | 12 | 19 | 36 |
+| wild | 15 | 15 | 41 |
 
 ### Creative (invented) vs list line-ups
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| creative | 10 | 19 | 34 |
-| list | 5 | 13 | 26 |
+| creative | 13 | 15 | 39 |
+| list | 6 | 13 | 23 |
 
 ### Cinematic camera
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| on | 15 | 14 | 31 |
+| on | 19 | 14 | 34 |
 
 ### Clickbait title
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| normal | 12 | 15 | 33 |
+| normal | 16 | 14 | 36 |
 | clickbait | 3 | 13 | 24 |
 
 ### By map
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
+| open | 3 | 47 | 77 |
+| jungle | 3 | 12 | 28 |
 
 ### By battle mode
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| three-way | 4 | 19 | 24 |
-| classic | 7 | 13 | 39 |
+| three-way | 5 | 19 | 53 |
+| classic | 8 | 13 | 35 |
+| hill | 3 | 12 | 11 |
 
 ### Skins
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| skinned | 11 | 19 | 39 |
-| no skin | 4 | 12 | 10 |
+| skinned | 12 | 19 | 36 |
+| no skin | 7 | 9 | 31 |
 
 ### Tribe story
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| stake | 4 | 19 | 24 |
-| streak | 3 | 14 | 38 |
-| revenge | 8 | 13 | 32 |
+| stake | 5 | 19 | 53 |
+| streak | 4 | 14 | 30 |
+| revenge | 10 | 12 | 26 |
 
 ### Merchant item bought
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | HOLY CORE | 3 | 73 | 57 |
-| VENOM CORE | 4 | 19 | 27 |
-| FLAME CORE | 3 | 15 | 33 |
-| FROST CORE | 3 | 13 | 11 |
+| FLAME CORE | 4 | 15 | 26 |
+| FROST CORE | 5 | 13 | 42 |
+| VENOM CORE | 5 | 12 | 22 |
 
 ### By team type
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| colours | 13 | 14 | 28 |
+| colours | 14 | 14 | 27 |
+| nations | 5 | 12 | 55 |
 
 ### By colour pair
 
@@ -125,25 +132,29 @@ Total views: 667. Median views per video: 14.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| special | 4 | 67 | 41 |
-| title | 8 | 15 | 29 |
+| title | 10 | 15 | 41 |
 | clickbait | 3 | 13 | 24 |
+| special | 6 | 12 | 28 |
 
 ### By formation (top side)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| wedge | 3 | 67 | 50 |
+| wedge | 3 | 68 | 50 |
+| crescent | 3 | 14 | 22 |
+| columns | 3 | 14 | 34 |
+| flanks | 3 | 12 | 63 |
+| block | 3 | 9 | 9 |
 
 ### Top 10 videos
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 196 | 1 | The Weapons Came ALIVE 🗡️ |
+| 171 | 1 | The Weapons Came ALIVE 🗡️ |
 | 87 | 0 | 🇧🇪 Belgium vs Netherlands 🇳🇱: The RIVALRY ⚔️ |
 | 73 | 0 | Orcs Storm The Elven Forest 🌲 |
 | 69 | 0 | 👑 Protect the KING: Storm Rats vs Ram Goblins |
-| 67 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
+| 68 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
 | 47 | 0 | The BIGGEST Comeback I've Seen 😱 |
 | 19 | 0 | Pick ONE: Wild Ghosts, Omega Rats, Ghost Drones 👇 |
 | 15 | 0 | 3 Armies, Only 1 SURVIVES 💀 |
