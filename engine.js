@@ -4329,6 +4329,19 @@ const RVB = (() => {
       // drifting clouds, warm sun on one side and cool shade on the other, dust in the light (atmos.js; looks only), over every
       // troop, shot and effect and under the world's words (bars, names, the hero tag)
       if (api.ATMOS) api.ATMOS.draw(ctx, AR, this.t, this.mod === 'night' || this.weather === 'eclipse' ? 0.3 : this.weather ? 0.6 : 1);
+      // (rules.life, 2026-12-06) the living world over the field (life.js; looks only): birds and their shadows, butterflies, leaves,
+      // embers, sand, seeds, motes, bats, fireflies... over the troops and under the world's words; the day's creatures give way to
+      // the night's as dusk falls (a night battle, an eclipse or a blood moon is night all through)
+      if (api.LIFE && !this.picOnly) {
+        if (this.lifeO === undefined) { try { this.lifeO = api.LIFE(this); } catch (e) { this.lifeO = null; } }
+        if (this.lifeO) this.lifeO.draw(ctx, AR, this.t, 1, { night: this.mod === 'night' || this.weather === 'eclipse' || this.weather === 'bloodmoon' ? 1 : this.pkNight ? this.pkNight() : 0 });
+      }
+      // (2026-12-06) the sun in the lens (atmos.js glare): a soft warm glare from the picture's top-left corner and two faint lens
+      // ghosts, in screen space (fixed to the picture, not the world), weaker at night and in rain or fog
+      if (api.ATMOS && api.ATMOS.glare && !this.picOnly) {
+        const nn = this.mod === 'night' || this.weather === 'eclipse' || this.weather === 'bloodmoon' ? 1 : this.pkNight ? this.pkNight() : 0, wet = this.weather === 'rain' || this.pkWx === 'rain' || this.weather === 'fog' || this.pkWx === 'fog' || this.weather === 'sandstorm';
+        ctx.save(); ctx.setTransform(api.RS || 1, 0, 0, api.RS || 1, 0, 0); api.ATMOS.glare(ctx, AR, this.t, (1 - 0.85 * nn) * (wet ? 0.35 : 1)); ctx.restore();
+      }
       this.drawMvp(ctx);
       // (2026-11-30, Rellz: "fix all layering issues based on visual logic") the world's UI goes on last, over every shot, spell
       // and effect: the health bars (and, while the UI fades, the status marks), then the troops' names, then the hero tag. A
@@ -4388,6 +4401,8 @@ const RVB = (() => {
         strokeText(ctx, this.tag.text, wx, ty - 26, COL.gold, COL.ink, 6);
         // with intelligent combat on, the followed fighter's type and speciality too
         if (this.cmb) { ctx.font = font(20, 800); strokeText(ctx, `${labelOf(u.type).replace(/^THE /, '')} · ${specOf(u.type)}`, wx, ty - 54, '#FFFFFF', COL.ink, 5); }
+        // (2026-12-06) the followed troop's kills so far (from 3), so a viewer sees why the camera picked it
+        if ((u.kills || 0) >= 3) { ctx.font = font(19, 800); strokeText(ctx, `${u.kills} KILLS`, wx, ty - (this.cmb ? 80 : 54), '#FFD23F', COL.ink, 5); }
         ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
       }
       if (this.wq) this.worldMid(ctx);
@@ -7158,6 +7173,18 @@ const RVB = (() => {
       }
       if (killer && !killer.dead) {
         const K = UNIT[killer.type];
+        // (2026-12-06, Rellz: "increase viewers retention") multi-kills: a troop that takes lives in quick succession (each within
+        // 1.6 s of the last) gets DOUBLE KILL, TRIPLE KILL, RAMPAGE or UNSTOPPABLE over its head, at most one every 4 s, with a
+        // sting (render.js). Looks and sound only: the battle never reads it
+        if (api.MULTIKILL !== false && !U.uncounted && killer.team < 3) {
+          const mk = killer.mk || (killer.mk = { n: 0, at: -9 });
+          mk.n = T - mk.at <= 1.6 ? mk.n + 1 : 1; mk.at = T;
+          if (mk.n >= 2 && T - (this.mkLast ?? -9) >= 4) {
+            const label = ['DOUBLE KILL!', 'TRIPLE KILL!', 'RAMPAGE!'][mk.n - 2] || 'UNSTOPPABLE!';
+            this.mkLast = T; this.float(killer.x, killer.y - (killer.r || 10) - 18, label, mk.n >= 4 ? '#FF5A4E' : '#FFD23F', mk.n >= 4 ? 44 : 38, 1.25);
+            this.sfx.push({ type: 'mk', n: mk.n });
+          }
+        }
         // the Thousand-Man takes the body in
         if (K.grow) {
           killer.r = Math.min(54, killer.r + 1.2); killer.m = killer.r * killer.r; killer.max += 8 * this.hpScale; killer.hp += 8 * this.hpScale; killer.dmgK = (killer.dmgK || 1) + 0.06;

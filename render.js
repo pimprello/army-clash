@@ -2,6 +2,10 @@
 // The battle is paced to end close to rules.video.fightSeconds, and the video ends rules.video.outroSeconds after it does.
 // Output: out/army-clash.mp4 and out/meta.json (title, description and tags for the upload).
 'use strict';
+// (2026-12-06) the long's big moments (broadcast.js lower thirds), for the crowd's roar under each (ambience.js)
+const BC_MOMENTS = [];
+// (2026-12-06) a heartbeat under the music while it's neck and neck late on (ambience.js heartbeat/tension; rules.tension)
+const HBR = [];
 const { createCanvas, registerFont } = require('canvas');
 const GRADE_VF = (() => { try { const g = (require('./rules.json').video || {}).grade || {}; const sat = g.saturation ?? 1.4, con = g.contrast ?? 1.06, gam = g.gamma ?? 0.97;
   return sat === 1 && con === 1 && gam === 1 ? '' : `,eq=saturation=${sat}:contrast=${con}:gamma=${gam}`; } catch (e) { return ''; } })();
@@ -115,6 +119,10 @@ const rules = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'ut
 RVB.BRAND = rules.brand && rules.brand.on !== false && process.env.BRAND !== '0' ? rules.brand : null;
 // (rules.atmos, 2026-12-01) the light over the battlefield: clouds' shadows, the sun, dust (atmos.js, the same in all three games)
 RVB.ATMOS = rules.atmos && rules.atmos.on !== false && process.env.ATMOS !== '0' ? require('./atmos.js').create(seed, rules.atmos) : null;
+// (rules.life, 2026-12-06) the living world over the battlefield: birds and their shadows, butterflies, leaves, embers, sand, bats,
+// fireflies, seeds, motes, mist, rain rings... (life.js, the same in all three games; looks only, its own dice), made for each
+// battle from its map the first time it is drawn (the picks' own snow isn't doubled; rain brings rings on the ground)
+RVB.LIFE = rules.life && rules.life.on !== false && process.env.LIFE !== '0' ? (L => game => L.create((seed ^ (game.seed >>> 0)) >>> 0, Object.assign({}, rules.life, { map: game.opts.map, wind: RVB.ATMOS && RVB.ATMOS.wind, drop: game.pkWx === 'snow' ? ['snow'] : [], add: game.pkWx === 'rain' || game.weather === 'rain' ? ['ripples'] : [] })))(require('./life.js')) : null;
 const pick = RVB.rng(seed ^ 0x5bd1e995);
 function weighted(list) {
   const total = list.reduce((t, x) => t + (x.weight ?? 1), 0);
@@ -482,7 +490,7 @@ async function main() {
   // (eggs.js, the same in all three games): the golden duck and a few more secrets hidden IN the map, drawn in the world pass
   // with the map's obstacles, under the troops (engine.js eggsDraw); the description lists only the ones really on screen
   const EGR = rules.eggs || {};
-  const EGG = EGR.on === false ? null : Eggs.create(Object.assign({ seed, self: 'army', n: LONG1 ? (EGR.long ?? 5) : (EGR.shorts ?? 3), holiday: HOL && HOL.key,
+  const EGG = EGR.on === false ? null : Eggs.create(Object.assign({ seed, self: 'army', n: LONG1 ? (EGR.long ?? 5) : (EGR.shorts ?? 3), holiday: HOL && HOL.key, map: game.opts.map, month: new Date().getUTCMonth(), night: game.mod === 'night' || !!game.pkDusk || ['graveyard', 'grave', 'haunted', 'swamp', 'shroom'].includes(game.opts.map),
     rainbow: EGR.rainbow, scale: EGR.scale ?? 1.15, T: SECS + 6, rs: RS, font: (sz, w = 800) => `${w} ${sz}px ${RVB.FONT || 'sans-serif'}`,
     // (where an egg counts as seen: the part of the frame every phone shows; in the long, the battlefield's window)
     area: LONG1 ? { x0: AR.x + 8, y0: AR.y - 90 + 8, x1: AR.x + AR.w - 8, y1: AR.y - 90 + AR.h - 8 } : undefined, column: !LONG1 }, armyEggPlaces(game)));
@@ -554,7 +562,7 @@ async function main() {
       if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`${LNAME(0)}: ${left[0]} LEFT · ${LNAME(1)}: ${left[1]} LEFT`, `${fallen[0] + fallen[1]} TROOPS HAVE FALLEN SO FAR`], col: '#7DD3FC', dur: 6 });
       if (t > BC_T * 0.8) st.callouts.push({ id: 'pick', title: 'LOCK IN YOUR PREDICTION', lines: ['THE LAST WAVES ARE IN', 'WHO WINS? COMMENT NOW'], col: '#FDA4AF', dur: 5 });
       st.onPhase = (pi, at) => { bcChapters.push({ name: bcPhases[pi].name, at }); bcStings.push([at, 'whoosh', 0.45], [at + 0.38, 'impact', 0.42]); };
-      st.onMoment = at => { bcStings.push([at, 'whoosh', 0.3]); };   // (2026-12-02: a big moment's lower third slides in)
+      st.onMoment = at => { BC_MOMENTS.push(at); bcStings.push([at, 'whoosh', 0.3]); };   // (2026-12-02: a big moment's lower third slides in)
       if (g.phase !== 'fight') {
         if (bcResultAt == null) { bcResultAt = vt + 1.9; bcChapters.push({ name: 'The result', at: vt }); bcStings.push([vt + 2, 'tada', 0.4]); }
         const w = g.winner, ok = w === 0 || w === 1;
@@ -767,6 +775,8 @@ async function main() {
     box: { x0: 130, y0: 460, x1: 950, y1: 1320 }, duck: { from: OFF + 8, to: OFF + Math.max(12, fEnd * 0.8) }, laneY: 1090 /* (2026-11-29: above the WHO WINS? poll, which sits at 1140-1300; at 1180 a prompt covered its top) */,
     guest: { self: 'army', from: OFF + 12, to: OFF + fEnd * 0.75, chance: process.env.FUN_GUEST === '1' ? 1 : undefined },   // (FUN_GUEST=1: always, for testing)
     prompts: [...(EGG && EGG.list.length ? [{ at: OFF + 1.2, dur: 3.2, text: 'SPOT THE HIDDEN EASTER EGGS', icon: 'egg' }] : []),
+      // (2026-12-06, retention) a nudge to watch again: how many of the hidden eggs did you find? (no number: not every egg is always on screen)
+      ...(EGG && EGG.list.length && !LONG1 ? [{ at: OFF + fEnd * 0.8, dur: 2.6, text: 'HOW MANY EGGS DID YOU FIND?', icon: 'egg', col: '#FDE68A' }] : []),
       { at: OFF + fEnd * 0.36, dur: 2.6, text: 'LIKE IF YOU\'RE ENJOYING THE BATTLE', icon: 'heart', col: '#FDA4AF' },
       { at: OFF + fEnd * 0.6, dur: 2.8, text: game.N === 3 ? 'STILL SURE WHO SURVIVES?' : 'STILL SURE ABOUT YOUR PICK?', col: '#7DD3FC' }] });
   let pkEndAt = null, landOutro = null;
@@ -889,11 +899,13 @@ async function main() {
       // the commentator's cues and the crowd's swells are kept for the mix after the battle (commentary.js)
       if (ev.type === 'pk_call') { pkCalls.push({ t: (i + 1) / FPS + off, kind: ev.kind }); continue; }
       if (ev.type === 'pk_crowd') { pkCrowd.push({ t: (i + 1) / FPS + off, k: ev.k || 1 }); continue; }
+      if (ev.type === 'mk') { if (typeof FUN !== 'undefined' && FUN) FUN.sting((i + 1) / FPS + off, ev.n >= 4 ? 'airhorn' : 'impact', ev.n >= 4 ? 0.2 : 0.26); continue; }   // (2026-12-06: a multi-kill's sting)
       synth.play(ev, (i + 1) / FPS + off);
     }
     if (landOutro == null && game.phase !== 'fight') landOutro = (i + 1) / FPS + off;   // (the long's landscape layout hands back here)
     if (PK && game.phase !== 'fight' && pkEndAt == null && game.fightT > 1) { pkEndAt = (i + 1) / FPS + off; pkCalls.push({ t: pkEndAt, kind: 'end' }); }
     if (mtr) mtr.frame((i + 1) / FPS + off, game);
+    if (i % 15 === 0 && game.phase === 'fight') HBR.push([(i + 1) / FPS + off, game.totals()]);
     game.sfx.length = 0;
     if ((i + 1) % (FPS * 6) === 0) console.log(`frame ${i + 1} (${((i + 1) / FPS).toFixed(0)} s of video) after ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   }
@@ -932,7 +944,13 @@ async function main() {
   const wav = path.join(OUT, 'sound.wav');
   // (2026-12-02, Rellz: "more realistic and better audio quality") the sound of the place under everything (ambience.js, the
   // same in all three games: sea, wind, forest, fire, night, space), quiet: about 13 dB under the music
-  { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35 }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
+  // (2026-12-06) the heartbeat: neck and neck late on (Army: the top two sides within a few troops; Tower: the base under 25%; Territory: the top two kingdoms within a land or two)
+  { const TN = rules.tension || {}; if (TN.heartbeat !== false && HBR.length > 8) { try {
+    const t0 = HBR[0][0], t1 = HBR[HBR.length - 1][0], smp = HBR.map(([t, v]) => [t, (c => { const q = c.slice().sort((a, b) => b - a), a = q[0] || 0, b = q[1] || 0; return a + b >= 4 && b > 0 && a - b <= Math.max(2, 0.12 * (a + b)); })(v)]);
+    const sp = Ambience.tension(smp, { after: t0 + (t1 - t0) * 0.6, before: t1 - 0.3, maxLen: TN.maxLen ?? 9 });
+    if (sp) { Ambience.heartbeat(mixed, SR, sp.from, sp.to, TN.db ?? -24); console.log(`Heartbeat: ${sp.from.toFixed(1)}-${sp.to.toFixed(1)} s`); }
+  } catch (e) { console.log('Heartbeat skipped:', e.message); } } }
+  { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
   writeWav(wav, mixed.L, mixed.R, frames);
 
   const final = path.join(OUT, 'army-clash.mp4');
@@ -1042,7 +1060,7 @@ async function main() {
     result: game.winner != null && game.winner >= 0 && ns[game.winner] ? `${ns[game.winner]} ${armyName(game.winner)} wins` : 'a draw',
     seconds: +DUR.toFixed(2),
     // (long-form, LONG_ONE=1) what long.js needs: the chapters (video seconds), the phases, the battle's length, the teaser's moment
-    long1: LONG1 ? { T: +BC_T.toFixed(1), phases: bcPhases.map(ph => ({ name: ph.name, t0: +ph.t0.toFixed(1) })), chapters: bcChapters.map(c => ({ name: c.name, at: +c.at.toFixed(2) })), peak: bcPeakVt != null ? +bcPeakVt.toFixed(2) : null, thumbAt: bcThumbVt != null ? +bcThumbVt.toFixed(2) : null,
+    long1: LONG1 ? { T: +BC_T.toFixed(1), moments: BC_MOMENTS.map(x => +x.toFixed(2)), phases: bcPhases.map(ph => ({ name: ph.name, t0: +ph.t0.toFixed(1) })), chapters: bcChapters.map(c => ({ name: c.name, at: +c.at.toFixed(2) })), peak: bcPeakVt != null ? +bcPeakVt.toFixed(2) : null, thumbAt: bcThumbVt != null ? +bcThumbVt.toFixed(2) : null,
       waves: bcWaves, sides: [0, 1].map(LARMY), teams: [0, 1].map(LNAME), cols: [0, 1].map(i => RVB.TEAMS[i].c), arn: BC ? BC.ARN : null, start: START0, winner: game.winner, map } : undefined,
     title: Holiday.title(HOL, title),
     description: [

@@ -46,6 +46,8 @@ If uploads are healthy, this whole step should cost one `gh api` call and a glan
 - Shift weights toward winners: `teamPairs` weights, `modes.shares`, and the position or repetition of line-ups in `matchups` (repeat a strong line-up at most twice in the list). Change any single weight by at most 25% a day. Never drop a group to zero. Keep at least a third of the weight on anything that isn't the current winner, so the channel keeps exploring.
 - Write the numbers you used into the changelog entry. If nothing crossed a threshold, say so in one line and move on — don't write up a non-finding at length.
 
+**The upgrade queue first** (Rellz, 2026-12-06: "i want at least 100 updates ... 300 bullet points then execute it"): `UPGRADES.md` (the same in all three repos) lists the 300 upgrades; the `[ ]` ones are still to do. Each run, take the next unticked items for this game from the top (as many as fit the run, each small and checked on stills), build them, tick them `[x]` in all three copies of the file, and log them; they count as today's new things.
+
 **B. Add three unique new things** (Rellz, 2026-11-15: "it should add 3 unique things each time to each game") — one combined brief, then build all three.
 
 **Step 1: Generate today's combined brief.**
