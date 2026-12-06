@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 626 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 627 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -81,8 +81,8 @@ Records from 626 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - ACID LEVIATHAN SLAYER: 26
 - HYDRA SLAYER: 28
 - CYCLOPS SLAYER: 29
-- STORM COLOSSUS SLAYER: 29
-- IRONHORN SLAYER: 30
+- STORM COLOSSUS SLAYER: 30
+- IRONHORN SLAYER: 31
 - SPIDER QUEEN SLAYER: 36
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
@@ -95,7 +95,7 @@ Records from 626 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - vampiric: 11
 - wings: 44
 - spellward: 51
-- venom: 95
+- venom: 96
 - swift: 101
 - spikes: 118
 - regen: 124
@@ -149,7 +149,7 @@ Records from 626 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - sudden: ring: 19
 - portal: demon: 21
 - portal: troll: 21
-- sudden: meteors: 26
+- sudden: meteors: 27
 - sudden: lava: 29
 
 ## The tribes' chronicle
@@ -192,6 +192,7 @@ Records from 626 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
 - 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
 - 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
 - 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
@@ -201,4 +202,3 @@ Records from 626 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
 - 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
 - 2026-12-03 21:51: The Kestrel Squadron Take the Battlefield (revenge! · 7th win · 18 kills)
-- 2026-12-03 17:54: The Highmoor Clan Take the Canyon Pass (10th win · 28 kills)
