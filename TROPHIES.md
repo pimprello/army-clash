@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 628 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -82,11 +82,11 @@ Records from 628 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - HYDRA SLAYER: 28
 - CYCLOPS SLAYER: 29
 - STORM COLOSSUS SLAYER: 30
-- IRONHORN SLAYER: 31
+- IRONHORN SLAYER: 32
 - SPIDER QUEEN SLAYER: 36
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
-- MAMMOTH SLAYER: 44
+- MAMMOTH SLAYER: 45
 - TITAN SLAYER: 50
 - GIANT SLAYER: 51
 
@@ -162,7 +162,7 @@ Records from 628 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Frostwhisper Tribe | 32 | 15 | 17 | 1367 | 1 won | 4 |
 | Thornheart Circle | 20 | 15 | 5 | 976 | 2 lost | 6 |
-| Hollowbark Kin | 32 | 14 | 18 | 1154 | 1 won | 3 |
+| Hollowbark Kin | 33 | 14 | 19 | 1171 | 1 lost | 3 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
@@ -192,6 +192,7 @@ Records from 628 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-07 21:45: The Solar Wing Take the Canyon Pass (5th win · 33 kills)
 - 2026-12-07 14:04: The Coven of Ash Take the Frozen End (streak ended · 6th win · 27 kills)
 - 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
 - 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
@@ -201,4 +202,3 @@ Records from 628 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
 - 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
 - 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
-- 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
