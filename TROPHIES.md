@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 627 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 628 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -86,7 +86,7 @@ Records from 627 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - SPIDER QUEEN SLAYER: 36
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
-- MAMMOTH SLAYER: 43
+- MAMMOTH SLAYER: 44
 - TITAN SLAYER: 50
 - GIANT SLAYER: 51
 
@@ -173,11 +173,11 @@ Records from 627 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
+| Highmoor Clan | 20 | 12 | 8 | 660 | 3 won | 7 |
 | Nightjar Company | 16 | 12 | 4 | 565 | 6 won | 6 |
 | Thornwood Company | 19 | 12 | 7 | 496 | 1 lost | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
-| Highmoor Clan | 19 | 11 | 8 | 643 | 2 won | 7 |
 
 ### Great rivalries
 
@@ -192,6 +192,7 @@ Records from 627 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-07 14:04: The Coven of Ash Take the Frozen End (streak ended · 6th win · 27 kills)
 - 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
 - 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
 - 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
@@ -201,4 +202,3 @@ Records from 627 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
 - 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
 - 2026-12-04 13:45: The Bilgewater Crew Take the Titan's Bones (revenge denied · 4th win · 30 kills)
-- 2026-12-03 21:51: The Kestrel Squadron Take the Battlefield (revenge! · 7th win · 18 kills)

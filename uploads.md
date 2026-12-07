@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-07 14:04 | The Wolf Pack Hunts Vampires Tonight 🐺 | Olive wins | https://youtube.com/shorts/N-fYT2VqqSY |
 | 2026-12-06 21:31 | DREAM TEAM Battle: Sand Sirens vs Holy Goblins | Magenta wins | https://youtube.com/shorts/6r8bXtR0aAY |
 | 2026-12-06 17:34 | The Smaller Army Did WHAT? 😳 | Blue wins | https://youtube.com/shorts/o9mthLERlu8 |
 | 2026-12-06 13:38 | 3 Armies, Only 1 SURVIVES 💀 | Magenta wins | https://youtube.com/shorts/25ry1CyqX3U |
