@@ -409,6 +409,9 @@ No film bars: the director's cinematic moments get a vignette, a warm/cool grade
 ## `life` (2026-12-06): the living world
 `life.js`, the same in all three games, looks only (its own dice; every creature's place comes from the clock alone): birds and their shadows, butterflies, fireflies, falling leaves, embers, rain rings, blowing sand, shooting stars, the wind over the grass, seeds, bats, magic motes, heat haze, ground mist, seagulls, dragonflies, and at sea (Territory) ships, fish and whitecaps. Each map's own kinds are in `KINDS` in life.js (Territory picks by island look in render.js). `on` (true), `density` (1: how many of each).
 
+## `logic` (2026-12-07): smarter fighting
+`fallback` (a troop under 20% health with a friendly healer within 260 falls back to it), `fire` (a troop standing in an enemy's fire steps out of it), `giant` (a shooter switches to an enemy titan in its range). Battle logic with no dice; `on: false` (or LOGIC=0) = old seeds unchanged.
+
 ## `tension` (2026-12-06): the heartbeat
 A low heartbeat under the music while it's neck and neck late on (`ambience.js` heartbeat and tension; Army the top two sides within a few troops in the last 40%, Tower the base under 25%, Territory the top two kingdoms within a land or two in the last 40%), at most `maxLen` (9) s, ending at the cliffhanger. `heartbeat` (true), `db` (-24).
 

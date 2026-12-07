@@ -94,6 +94,16 @@ const RVB = (() => {
   };
   const FONT = '"Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif';
   const TAU = Math.PI * 2;
+  // (2026-12-07) the notice icons
+  const noteIcon = t => { const u = String(t || '').toUpperCase(); return /FALLS|SLAIN|DOWN!|DIES|DEAD|WIPED|KILL/.test(u) ? 'skull' : /CHAMPION|KING|CROWN|MVP|TITAN/.test(u) ? 'crown' : /RAGE|STORM|LIGHTNING|STRIKE|METEOR|BOOM|EXPLO/.test(u) ? 'bolt' : /HEAL|SPELL|MERCHANT|BUYS|POTION|GROWTH|SHIELD/.test(u) ? 'potion' : null; };
+  function drawNoteIcon(ctx, k, x, y, r) {
+    ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0B0F1A'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+    if (k === 'skull') { ctx.beginPath(); ctx.arc(0, -3, r * 0.85, 0, Math.PI * 2); ctx.stroke(); ctx.fill(); ctx.strokeRect(-r * 0.45, r * 0.4, r * 0.9, r * 0.55); ctx.fillRect(-r * 0.45, r * 0.4, r * 0.9, r * 0.55); ctx.fillStyle = '#0B0F1A'; ctx.beginPath(); ctx.arc(-r * 0.33, -3, r * 0.22, 0, Math.PI * 2); ctx.arc(r * 0.33, -3, r * 0.22, 0, Math.PI * 2); ctx.fill(); }
+    else if (k === 'crown') { ctx.beginPath(); ctx.moveTo(-r, r * 0.6); ctx.lineTo(-r, -r * 0.5); ctx.lineTo(-r * 0.45, 0); ctx.lineTo(0, -r * 0.85); ctx.lineTo(r * 0.45, 0); ctx.lineTo(r, -r * 0.5); ctx.lineTo(r, r * 0.6); ctx.closePath(); ctx.stroke(); ctx.fillStyle = '#FFD23F'; ctx.fill(); }
+    else if (k === 'bolt') { ctx.beginPath(); ctx.moveTo(r * 0.2, -r); ctx.lineTo(-r * 0.6, r * 0.1); ctx.lineTo(-r * 0.05, r * 0.1); ctx.lineTo(-r * 0.3, r); ctx.lineTo(r * 0.6, -r * 0.15); ctx.lineTo(r * 0.05, -r * 0.15); ctx.closePath(); ctx.stroke(); ctx.fillStyle = '#FFE14D'; ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(0, r * 0.25, r * 0.7, 0, Math.PI * 2); ctx.rect(-r * 0.25, -r, r * 0.5, r * 0.7); ctx.stroke(); ctx.fillStyle = '#7CF0B0'; ctx.fill(); }
+    ctx.restore();
+  }
 
   // RS: render scale (rules.video.scale): 2 = drawn natively at 2160x3840 (4K). Everything is laid out in 1080x1920 units either way.
   const api = { VW, VH, AR, COL, TEAMS, PALETTES, FONT, colourGap, makeCanvas: null, RS: 1 };
@@ -452,7 +462,9 @@ const RVB = (() => {
       this.t += dt;
       this.frameNo++;
       if (this.heldB && this.t >= 4.4) { const h = this.heldB; this.heldB = null; for (const b of h) this.banner(b.text, b.color, b.life); }
-      for (const p of this.parts) { p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.grav * dt; const dr = p.drag ?? 2.2; p.vx *= 1 - dr * dt; p.vy *= 1 - dr * dt; }
+      // (2026-12-07, UPGRADES A040) slow, long-lived puffs (smoke, dust, ash) drift with the wind, the way the clouds' shadows go
+      const WND = api.ATMOS && api.ATMOS.wind;
+      for (const p of this.parts) { p.age += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += p.grav * dt; const dr = p.drag ?? 2.2; p.vx *= 1 - dr * dt; p.vy *= 1 - dr * dt; if (WND && !p.grav && !p.confetti && p.life > 0.5) { p.x += WND.x * 22 * dt; p.y += WND.y * 22 * dt; } }
       this.parts = this.parts.filter(p => p.age < p.life && (p.confetti || (p.x > AR.x - 60 && p.x < AR.x + AR.w + 60 && p.y > AR.y - 90 && p.y < AR.y + AR.h + 60)));
       for (const f of this.floats) f.age += dt;
       this.floats = this.floats.filter(f => f.age < f.life);
@@ -679,10 +691,13 @@ const RVB = (() => {
         // (2026-11-28) kept inside the arena, so a call near the edge ("TRIPLE KILL" by a tower on the rim) is never cut off
         // (2026-11-30) and, low on the screen, kept left of the like/comment column (right of x 860 from y 900 down: a test had MIMIC!
         // and SHIELD BROKEN! under the buttons)
-        if (sp) { const w = sp.w * sc, hh = sp.h * sc; x = Math.max(AR.x + 10 + w / 2, Math.min(AR.x + AR.w - 10 - w / 2, x)); if (fm.a > 0 && (fm.d * (y + hh / 2) + fm.f) / fRS > 900) x = Math.min(x, (860 * fRS - fm.e) / fm.a - w / 2); ctx.drawImage(sp.cv, x - w / 2, y - hh / 2, w, hh); continue; }
+        if (sp) { const w = sp.w * sc, hh = sp.h * sc; x = Math.max(AR.x + 10 + w / 2, Math.min(AR.x + AR.w - 10 - w / 2, x)); if (fm.a > 0 && (fm.d * (y + hh / 2) + fm.f) / fRS > 900) x = Math.min(x, (860 * fRS - fm.e) / fm.a - w / 2); ctx.shadowColor = 'rgba(0,0,0,0.42)'; ctx.shadowBlur = 6 * fRS; ctx.shadowOffsetY = 3 * fRS; ctx.drawImage(sp.cv, x - w / 2, y - hh / 2, w, hh); ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; continue; }
         ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
         ctx.font = font(f.size, 800);
+        // (2026-12-07, UPGRADES A035) a soft drop shadow, so numbers read on any ground
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
         strokeText(ctx, f.text, 0, 0, f.color, COL.ink, 9);
+        ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
         ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -700,7 +715,9 @@ const RVB = (() => {
         if (b.gone !== undefined) by -= 26 * easeOutCubic((b.age - b.gone) / 0.3);
         ctx.font = font(54, 800); spaced(ctx, 3);
         const ft = [0, 1].find(i => hasFlag(TEAMS[i]) && (b.text.startsWith(TEAMS[i].name + ' ') || b.text.startsWith(TEAMS[i].name + ':')));
-        const tw = ctx.measureText(b.text).width, fw = ft !== undefined ? 66 : 0, w = tw + 70 + fw, maxW = this.ui2 ? 900 : 1040;
+        // (2026-12-07, UPGRADES A036) a small icon by the words for the kind of notice: a skull, a crown, a bolt or a potion
+        const icK = ft !== undefined ? null : noteIcon(b.text);
+        const tw = ctx.measureText(b.text).width, fw = ft !== undefined ? 66 : icK ? 56 : 0, w = tw + 70 + fw, maxW = this.ui2 ? 900 : 1040;
         if (this.noteR) { const kk = Math.min(1, maxW / w); by += this.noteFit('banner', 'banner', VW / 2 - (w / 2 + 16) * kk, by - 40 * kk, (w + 32) * kk, 80 * kk); }
         ctx.translate(VW / 2, by);
         ctx.scale(0.6 + 0.4 * inK, 0.6 + 0.4 * inK);
@@ -711,7 +728,8 @@ const RVB = (() => {
         ctx.fillStyle = b.color; ctx.fill();
         ctx.lineWidth = 5; ctx.strokeStyle = COL.ink; ctx.stroke();
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        if (fw) drawFlag(ctx, TEAMS[ft].key, -w / 2 + 30, -21, 60, 40, 3);
+        if (fw && ft !== undefined) drawFlag(ctx, TEAMS[ft].key, -w / 2 + 30, -21, 60, 40, 3);
+        else if (icK) drawNoteIcon(ctx, icK, -w / 2 + 54, 2, 19);
         // (readable, Rellz 2026-11-15) on a light banner (a white, silver, yellow, cyan or lime team, a pale event) the words are dark;
         // otherwise they're white with a dark outline, so they never melt into the banner's colour
         if (b.color === COL.gold || lumOf(b.color) > 0.42) { ctx.fillStyle = COL.ink; ctx.fillText(b.text, fw / 2, 3); }
@@ -3524,7 +3542,11 @@ const RVB = (() => {
                 const tracer = u.type !== 'gunner' || u.shots % 3 === 0;
                 this.arrows.push({ tracer, team: u.team, x: u.x + (ax / al) * (u.r + 4), y: u.y + (ay / al) * (u.r + 4), vx: (ax / al) * v, vy: (ay / al) * v, life: (U.range / v) * 1.35, dmg: shotDmg, bolt: !!U.bolt, kind: U.laser ? 'laser' : U.bullet ? (U.pierce ? 'sniper' : 'bullet') : undefined, pierce: U.pierce || 0, from: u });
                 if (this.ext) this.tagShot(this.arrows[this.arrows.length - 1], u, U);
-                if (U.bullet) u.muzzle = 1;
+                if (U.bullet) {
+                  u.muzzle = 1;
+                  // (2026-12-07, UPGRADES A029) a spent casing spins out to the side and drops (looks dice)
+                  if (api.FEET !== false && this.parts.length < 1800) { const F = this.FX, sd = F.chance(0.5) ? 1 : -1, px = -Math.sin(u.face || 0) * sd, py = Math.cos(u.face || 0) * sd; this.parts.push({ x: u.x + px * u.r * 0.6, y: u.y + py * u.r * 0.6, vx: px * F.range(70, 120), vy: py * F.range(70, 120) - 60, life: 0.45, age: 0, size: 2.6, color: '#E2B44A', grav: 520 }); }
+                }
                 }
                 // a musket shot leaves a puff of smoke
                 if (u.type === 'musketeer') { const F = this.FX; for (let k = 0; k < (this.blood ? 1 : 3); k++) this.parts.push({ x: u.x + Math.cos(u.face) * (u.r + 20), y: u.y + Math.sin(u.face) * (u.r + 20), vx: Math.cos(u.face) * F.range(30, 70) + F.range(-20, 20), vy: Math.sin(u.face) * F.range(30, 70) + F.range(-20, 20), life: F.range(0.7, 1.1), age: 0, size: F.range(8, 12), color: '#C9CDD4', grav: 0, smoke: true }); }
@@ -3586,6 +3608,20 @@ const RVB = (() => {
             this.navDir(u, dr, cx / cd, cy / cd); dvx = this.ndx * sp; dvy = this.ndy * sp;
           }
         }
+        // (2026-12-07, UPGRADES A041/A042, rules.logic: off = old seeds unchanged; battle clock and positions only, no dice)
+        // a troop under 20% health with a friendly healer near falls back to it; a troop standing in an enemy's fire steps out of it
+        const LG = this.opts.logic;
+        if (LG && !U.healer && !u.flying) {
+          if (LG.fallback && u.hp < u.max * 0.2 && u.max >= 4) {
+            let hb = null, hd = 260 * 260;
+            for (const o of this.near(u.x, u.y, 260)) if (!o.dead && o !== u && o.team === u.team && UNIT[o.type].healer && UNIT[o.type].heal > 0) { const d = (o.x - u.x) ** 2 + (o.y - u.y) ** 2; if (d < hd) { hd = d; hb = o; } }
+            if (hb && hd > 70 * 70) { const dx = hb.x - u.x, dy = hb.y - u.y, dd = Math.hypot(dx, dy) || 1, sp = U.speed * this.speedMul * (u.pace || 1) * 0.9; dvx = dx / dd * sp; dvy = dy / dd * sp; u.fellBack = this.fightT; }
+          }
+          if (LG.fire && !U.fireproof && this.fires.length) for (const f of this.fires) {
+            if (f.team === u.team || f.end < this.fightT) continue; const dx = u.x - f.x, dy = u.y - f.y, dd = Math.hypot(dx, dy);
+            if (dd < f.r && dd > 0.1) { const sp = U.speed * this.speedMul * (u.pace || 1); dvx = dvx * 0.4 + dx / dd * sp * 0.8; dvy = dvy * 0.4 + dy / dd * sp * 0.8; break; }
+          }
+        }
         if (this.measure) u.wantSp = Math.hypot(dvx, dvy);
         if (this.navOn) { this.navMove(u, U, t, dvx, dvy); dvx = this.nvx; dvy = this.nvy; }
         if (this.obstacles.length && !u.flying && (dvx || dvy)) { this.steer(u, dvx, dvy); dvx = this.stx; dvy = this.sty; }
@@ -3626,6 +3662,11 @@ const RVB = (() => {
             a.t += h;
             const p = Math.min(1, a.t / a.T);
             a.x = a.sx + (a.tx - a.sx) * p; a.y = a.sy + (a.ty - a.sy) * p;
+            // (2026-12-07, UPGRADES T030, looks only: the looks dice) a smoke trail behind shells, cannonballs and grenades, embers behind fireballs
+            if (p < 1 && api.FEET !== false && this.parts.length < 900 && this.FX.chance(0.1)) {
+              const hg = a.kind === 'cannonball' ? 60 : a.kind === 'grenade' ? 38 : a.kind === 'fireball' ? 22 : 0, py = a.y - Math.sin(Math.PI * p) * hg, fb = a.kind === 'fireball';
+              this.parts.push({ x: a.x + this.FX.range(-2, 2), y: py + this.FX.range(-2, 2), vx: this.FX.range(-10, 10), vy: fb ? this.FX.range(-30, -10) : this.FX.range(-14, -4), life: fb ? 0.35 : 0.7, age: 0, size: fb ? 3 : this.FX.range(4, 7), color: fb ? '#FFB347' : 'rgba(205,205,210,0.55)', grav: 0 });
+            }
             if (p >= 1) this.explode(a); else keep.push(a);
             continue;
           }
@@ -3645,6 +3686,12 @@ const RVB = (() => {
             }
           }
           a.life -= h;
+          // (2026-12-07, UPGRADES A028) an arrow that misses stays stuck in the ground where it fell (painted into the stains; looks only)
+          if (!gone && a.life <= 0 && !a.tracer && !a.kind && this.stains && api.FEET !== false && a.x > AR.x && a.x < AR.x + AR.w && a.y > AR.y && a.y < AR.y + AR.h) {
+            const sg = this.stains.getContext('2d'), an = Math.atan2(a.vy || 0, a.vx || 1); sg.save(); sg.translate(a.x - AR.x, a.y - AR.y); sg.rotate(an);
+            sg.fillStyle = 'rgba(0,0,0,0.25)'; sg.beginPath(); sg.ellipse(3, 2, 5, 1.6, 0, 0, Math.PI * 2); sg.fill();
+            sg.strokeStyle = '#6B4A2A'; sg.lineWidth = 1.6; sg.beginPath(); sg.moveTo(-7, 0); sg.lineTo(1, 0); sg.stroke(); sg.fillStyle = '#EDE6D6'; sg.beginPath(); sg.moveTo(-7, 0); sg.lineTo(-10, -2.5); sg.lineTo(-8, 0); sg.lineTo(-10, 2.5); sg.closePath(); sg.fill(); sg.restore();
+          }
           if (gone || a.life <= 0) continue;
           if (hitU && UNIT[hitU.type].dodge && this.R.chance(UNIT[hitU.type].dodge)) {
             // a ninja side-steps the shot and it flies on past
@@ -3809,7 +3856,9 @@ const RVB = (() => {
         ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
         ctx.lineWidth = 3; ctx.strokeStyle = '#6B4423'; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + fx * (r + 10), sy + fy * (r + 10)); ctx.stroke();
         ctx.strokeStyle = '#9AA3B0'; ctx.beginPath(); ctx.moveTo(sx + fx * (r + 10), sy + fy * (r + 10)); ctx.lineTo(ex, ey); ctx.stroke();
-        if (u.muzzle > 0) { ctx.beginPath(); ctx.arc(ex + fx * 4, ey + fy * 4, 7 * u.muzzle, 0, TAU); ctx.fillStyle = `rgba(255,226,122,${u.muzzle})`; ctx.fill(); }
+        if (u.muzzle > 0) { ctx.beginPath(); ctx.arc(ex + fx * 4, ey + fy * 4, 7 * u.muzzle, 0, TAU); ctx.fillStyle = `rgba(255,226,122,${u.muzzle})`; ctx.fill();
+          // (2026-12-07, UPGRADES A030) the flash lights the ground round the shooter for a moment
+          if (u.muzzle > 0.35) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const lg = ctx.createRadialGradient(ex, ey + 6, 0, ex, ey + 6, 34); lg.addColorStop(0, `rgba(255,200,110,${(0.22 * u.muzzle).toFixed(3)})`); lg.addColorStop(1, 'rgba(255,200,110,0)'); ctx.fillStyle = lg; ctx.beginPath(); ctx.ellipse(ex, ey + 6, 34, 22, 0, 0, TAU); ctx.fill(); ctx.restore(); } }
         ctx.beginPath();
         for (let k = 0; k < 3; k++) { const a = u.face + k / 3 * TAU, hx = x + Math.cos(a) * r * 0.85, hy = y + Math.sin(a) * r * 0.85; k ? ctx.lineTo(hx, hy) : ctx.moveTo(hx, hy); }
         ctx.closePath(); ctx.fillStyle = '#2A2018'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = '#D4A63A'; ctx.stroke();
@@ -3986,6 +4035,8 @@ const RVB = (() => {
         this.parts.push({ x: d.x + F.range(-8, 8), y: d.y - 18, vx: F.range(-12, 12), vy: F.range(-70, -45), life: F.range(1.1, 1.7), age: 0, size: F.range(9, 15), color: '#4A4E58', grav: 0, smoke: true });
       }
       const a0 = this.alive[0] + this.reserve[0], a1 = this.alive[1] + this.reserve[1];
+      // (2026-12-07, UPGRADES A006) CLOSE ONE!: once a battle, when both sides are within 3 troops after the halfway (true, looks only)
+      if (this.N === 2 && this.phase === 'fight' && !this.closeCalled && !this.noUi && this.cap && this.fightT > this.cap * 0.5 && a0 >= 2 && a1 >= 2 && Math.abs(a0 - a1) <= 3 && !(this.finaleWin && this.finaleWin())) { this.closeCalled = true; this.banner('CLOSE ONE!', COL.gold, 1.5); }
       if (this.N === 3) {
         const tt = this.totals(), sum = tt[0] + tt[1] + tt[2] || 1;
         this.shares = this.shares || [1 / 3, 1 / 3, 1 / 3];
@@ -3994,6 +4045,23 @@ const RVB = (() => {
       }
       this.dispRatio += ((a0 + a1 ? a0 / (a0 + a1) : 0.5) - this.dispRatio) * Math.min(1, dt * 8);
       if (this.N === 2 && this.facts && this.phase === 'fight' && this.fightT > 5 && a0 + a1) { const s0 = a0 / (a0 + a1); this.facts.low[0] = Math.min(this.facts.low[0], s0); this.facts.low[1] = Math.min(this.facts.low[1], 1 - s0); }
+      // (2026-12-07, UPGRADES A026/A027) footprints in snow, sand and on the beach, and dust under runners on dry ground (looks only)
+      if (this.stains && this.phase === 'fight' && api.FEET !== false) {
+        this.feetT = (this.feetT || 0) + dt;
+        if (this.feetT >= 0.3) {
+          this.feetT = 0;
+          const m = String(this.opts.map || ''), soft = /^(snow|frozen|desert|dunes|beach|pyramid|canyon)$/.test(m), dry = soft || /^(open|ruins|rocks|bombed|trenches|city|castle|temple)$/.test(m);
+          if (dry) {
+            const fg = this.stains.getContext('2d'), snowy = /^(snow|frozen)$/.test(m), F = this.FX; let dusts = 0;
+            for (const u of this.units) {
+              if (u.dead || u.flying || !u.vx && !u.vy) continue; const v = Math.hypot(u.vx, u.vy); if (v < 25) continue;
+              const ang = Math.atan2(u.vy, u.vx), sd = (((u.id || 0) + Math.round(this.t * 3.3)) % 2) ? 1 : -1, sz = clamp((u.r || 8) / 9, 0.7, 2.2);
+              if (soft) { fg.save(); fg.translate(u.x - AR.x - Math.sin(ang) * 3 * sd * sz, u.y - AR.y + Math.cos(ang) * 3 * sd * sz); fg.rotate(ang); fg.fillStyle = snowy ? 'rgba(110,130,165,0.32)' : 'rgba(80,55,28,0.26)'; fg.beginPath(); fg.ellipse(0, 0, 3.4 * sz, 1.9 * sz, 0, 0, TAU); fg.fill(); fg.restore(); }
+              if (dusts < 12 && v > 60 && F.chance(0.3)) { dusts++; this.burst(u.x - u.vx * 0.04, u.y - u.vy * 0.04 + (u.r || 8) * 0.5, snowy ? '#F2F6FA' : '#C9B48E', 1, 18, 0.55, 7); }
+            }
+          }
+        }
+      }
       if (this.stains) {
         this.stainFade += dt;
         if (this.stainFade >= 0.5) {
@@ -4297,6 +4365,8 @@ const RVB = (() => {
             c.globalAlpha = a; pill(x - w / 2 - 2, by, w + 4, 8); c.fillStyle = COL.ink; c.fill();
             if (u._hpT > f + 0.004) { pill(x - w / 2, by + 2, Math.max(4, w * u._hpT), 4); c.fillStyle = 'rgba(255,255,255,0.88)'; c.fill(); }
             if (f > 0) { pill(x - w / 2, by + 2, Math.max(4, w * f), 4); c.fillStyle = tm.l; c.fill(); c.fillStyle = 'rgba(255,255,255,0.4)'; c.fillRect(x - w / 2 + 1.5, by + 2.4, Math.max(0, w * f - 3), 1.1); }
+            // (2026-12-07, UPGRADES A039) a titan's bar carries its name while it fights
+            if (typeof isTitan === 'function' && isTitan(u.type) && !this.noUi) { c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = font(15, 800); strokeText(c, labelOf(u.type).replace(/^THE /, ''), x, by - 4, '#FFE7A3', COL.ink, 4); }
             c.globalAlpha = k;
           };
           // (2026-11-30) always with the late world UI, after every shot, spell and effect, so nothing is drawn across a bar
@@ -6997,6 +7067,12 @@ const RVB = (() => {
       let best = null, bd = Infinity;
       // minds (rules.minds): a troop with a score to settle (vengeance, a grudge, a duel, a friend to protect) goes after that enemy
       if (this.minds && !conf) { const m = this.mindTarget(u); if (m) return m; }
+      // (2026-12-07, UPGRADES A044, rules.logic.giant) a shooter switches to an enemy titan within its range
+      if (this.opts.logic && this.opts.logic.giant && U.ranged && !conf) {
+        const R2 = U.range || 200; let tb = null, td = R2 * R2;
+        for (const o of this.near(u.x, u.y, R2)) if (!o.dead && !o.phased && !o.cloak && o.team !== u.team && o.team < 3 && isTitan(o.type)) { const d = (o.x - u.x) ** 2 + (o.y - u.y) ** 2; if (d < td) { td = d; tb = o; } }
+        if (tb) return tb;
+      }
       // tribe tactics: shooters focus one target, the chief's guards go for whoever threatens him, flankers hunt shooters and healers
       if (this.tribes && u.tribe && !conf) { const f = this.tribeTarget(u, U); if (f) return f; }
       const flank = this.tribes && u.tribe && u.tribe.tactic === 'flank';
@@ -16298,7 +16374,7 @@ const RVB = (() => {
       const T = this.fightT, t = this.t, INK = COL.ink, k = (rr || u.r) / 9.5, face = u.mface !== undefined && u.mface !== 0 ? u.face : u.face;
       const cs = Math.cos(face), sn = Math.sin(face), dir = cs >= 0 ? 1 : -1, away = sn < -0.6;
       const al = clamp(Math.atan2(sn, Math.abs(cs)), -1.25, 1.25);       // where it aims, in its own (right-facing) frame
-      const moving = !kit.seated && Math.hypot(u.vx || 0, u.vy || 0) > 8, ph = T * 10 + (u.gait || 0), st = moving ? Math.sin(ph) * 2.3 : 0, bob = moving ? Math.abs(Math.cos(ph)) * 0.6 : 0;
+      const moving = !kit.seated && Math.hypot(u.vx || 0, u.vy || 0) > 8, ph = T * 10 + (u.gait || 0), st = moving ? Math.sin(ph) * 2.3 : 0, bob = moving ? Math.abs(Math.cos(ph)) * 0.6 : 0.35 * (0.5 + 0.5 * Math.sin(t * 2.2 + (u.gait || 0) * 2));   // (2026-12-07, UPGRADES A032: standing troops breathe)
       const skin = kit.skin === 'h' ? SKIN[(u.uid || u.gait * 7 | 0) % 3] : SKIN_OF[kit.skin] || SKIN[0];
       const big = kit.weapon === 'greatsword' || kit.weapon === 'club' ? 1.1 : 1;
       // (rules.charge) before the battle the troops stand in their lines breathing, then hop on the spot as their army roars
@@ -16341,8 +16417,12 @@ const RVB = (() => {
       else if (body !== 'robe') { ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-4.2, 0.6, 8.4, 1.4); }
       else { ctx.fillStyle = tm.l; ctx.fillRect(-0.8, -5, 1.6, 12.4); }
       const hdY = -9.6, hdR = 4.6;
+      // (2026-12-07, UPGRADES A046, looks only) a troop that has just panicked glances back over its shoulder before it runs
+      const glance = u.panicT > T && u.panicT - T > 1.2 && !away;
+      if (glance) { ctx.save(); ctx.translate(0.6, 0); ctx.scale(-1, 1); ctx.translate(-0.6, 0); }
       dot(0.6, hdY, hdR, skin);
       this.humanHead(ctx, kit.head, 0.6, hdY, hdR, tm, skin, away, T);
+      if (glance) ctx.restore();
       // (Christmas, 24 to 26 December only: holiday.js) a Santa hat on every little person
       if (this.xmas) {
         ctx.beginPath(); ctx.moveTo(0.6 - hdR * 1.05, hdY - hdR * 0.35); ctx.quadraticCurveTo(0.6 + hdR * 0.2, hdY - hdR * 2.4, 0.6 + hdR * 1.7, hdY - hdR * 1.2);

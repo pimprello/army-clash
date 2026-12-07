@@ -350,7 +350,9 @@ async function main() {
     // the picks, with the holiday (Christmas snow) and which side defends a siege or is the boss (the mode's own dice)
     ...(PK ? { picks: Object.assign({}, PK, { on: true, holiday: HOL ? HOL.key : null }), pkSide: sideRoll < 0.5 ? 0 : 1 } : {}),
     // real-life damage (rules.realism, Rellz 2026-11-21): deadly guns, black holes that erase, limping wounded (battle logic, no dice)
-    ...(rules.realism && rules.realism.on && process.env.REALISM !== '0' ? { realism: rules.realism } : {}) });
+    ...(rules.realism && rules.realism.on && process.env.REALISM !== '0' ? { realism: rules.realism } : {}),
+    // (2026-12-07, UPGRADES A041/A042/A044) wounded fall back to healers, troops step out of enemy fire, shooters focus titans
+    ...(rules.logic && rules.logic.on !== false && process.env.LOGIC !== '0' ? { logic: rules.logic } : {}) });
   // a creative match-up is new, so balance it now with quick test battles on this map and these formations
   let wildMul = three ? bm.slice(0, 3) : 1, wildRate = null, tuned = null;
   // with intelligent combat on, every 1v1 battle is tuned on the spot with quick test battles (combat changes who is strong),
@@ -509,7 +511,7 @@ async function main() {
   // ----- (long-form, LONG_ONE=1) the broadcast (broadcast.js): one phase per wave of reinforcements (the headless run gave the
   // battle's length), and every frame the live state is read from the game (looks only: nothing here changes the battle) -----
   let BC = null, bcState = null, BC_T = LFIGHT, bcResultAt = null, bcPeakVt = null, bcWaves = 0;
-  const bcPhases = [], bcChapters = [], bcStings = [], bcEvQ = [], bcSeenT = {};
+  const bcPhases = [], bcChapters = [], bcStings = [], bcEvQ = [], bcSeenT = {}, bcSnap = [];
   const START0 = [0, 1].map(i => (game.alive[i] || 0) + (game.reserve[i] || 0)), STR0 = [0, 1].map(i => Math.max(1, game.strength(i)));
   const LNAME = i => (pair[i] === 'NEWZEALAND' ? 'NEW ZEALAND' : pair[i]), LARMY = i => String(RVB.docLabel(game.doc[i]) || '').toUpperCase();
   if (LONG1) {
@@ -559,7 +561,12 @@ async function main() {
       }
       st.callouts = [];
       if (t > 6) st.callouts.push({ id: 'stakes', title: `${START0[0] + START0[1]} TROOPS · ${bcPhases.length} PHASES`, lines: [`THEY COME IN WAVES: THE LAST ARMY STANDING WINS`, 'COMMENT YOUR PICK BEFORE THE END'], col: GOLDC, dur: 6 });
-      if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`${LNAME(0)}: ${left[0]} LEFT · ${LNAME(1)}: ${left[1]} LEFT`, `${fallen[0] + fallen[1]} TROOPS HAVE FALLEN SO FAR`], col: '#7DD3FC', dur: 6 });
+      if (t > BC_T * 0.5) st.callouts.push({ id: 'half', title: 'HALFWAY REPORT', lines: [`${LNAME(0)}: ${left[0]} LEFT · ${LNAME(1)}: ${left[1]} LEFT`, `${fallen[0] + fallen[1]} TROOPS HAVE FALLEN SO FAR`, `TITANS STILL STANDING: ${tit[0]} · ${tit[1]}`], col: '#7DD3FC', dur: 6.5 });
+      // (2026-12-07, UPGRADES A098) a recap card at each new chapter: what each army lost in the phase that just ended (true numbers)
+      { let pi = 0; bcPhases.forEach((p, i) => { if (t >= p.t0) pi = i; }); if (bcSnap[pi] === undefined) bcSnap[pi] = fallen.slice();
+        const a = bcSnap[pi - 1], b = bcSnap[pi];
+        if (pi >= 1 && a && g.phase === 'fight') { const d0 = Math.max(0, b[0] - a[0]), d1 = Math.max(0, b[1] - a[1]);
+          st.callouts.push({ id: 'recap' + pi, title: `PHASE ${pi} RECAP`, lines: [`${LNAME(0)} LOST ${d0} · ${LNAME(1)} LOST ${d1}`, d0 === d1 ? 'AN EVEN PHASE: NEITHER SIDE GAINED GROUND' : `${LNAME(d0 < d1 ? 0 : 1)} CAME OUT OF IT AHEAD`], col: '#C4B5FD', dur: 5 }); } }
       if (t > BC_T * 0.8) st.callouts.push({ id: 'pick', title: 'LOCK IN YOUR PREDICTION', lines: ['THE LAST WAVES ARE IN', 'WHO WINS? COMMENT NOW'], col: '#FDA4AF', dur: 5 });
       st.onPhase = (pi, at) => { bcChapters.push({ name: bcPhases[pi].name, at }); bcStings.push([at, 'whoosh', 0.45], [at + 0.38, 'impact', 0.42]); };
       st.onMoment = at => { BC_MOMENTS.push(at); bcStings.push([at, 'whoosh', 0.3]); };   // (2026-12-02: a big moment's lower third slides in)
