@@ -518,7 +518,7 @@ async function main() {
     const NAMES = LA1.names || ['THE VANGUARD', 'THE SECOND WAVE', 'THE THIRD WAVE', 'THE FOURTH WAVE', 'THE FIFTH WAVE', 'THE LAST WAVE', 'THE FINAL WAVE'];
     const cnt = at => [0, 1].map(tm => game.waves[tm].filter(w => Math.abs(w.at - at) < 1e-3).reduce((a, w) => a + w.list.length, 0));
     bcPhases.push({ name: NAMES[0], sub: `${game.alive[0]} ${LNAME(0)} VS ${game.alive[1]} ${LNAME(1)} · ${ats.length} WAVES OF REINFORCEMENTS TO COME`, t0: 0 });
-    ats.forEach((at, k) => { if (at >= BC_T - 3) return; const c = cnt(at); bcPhases.push({ name: k === ats.length - 1 ? NAMES[NAMES.length - 2] || 'THE LAST WAVE' : NAMES[Math.min(k + 1, NAMES.length - 3)], sub: `REINFORCEMENTS: +${c[0]} ${LNAME(0)} · +${c[1]} ${LNAME(1)}`, t0: at }); });
+    ats.forEach((at, k) => { if (at >= BC_T - 3) return; const c = cnt(at); bcPhases.push({ name: k === ats.length - 1 ? NAMES[NAMES.length - 2] || 'THE LAST WAVE' : NAMES[Math.min(k + 1, NAMES.length - 3)], sub: `REINFORCEMENTS: +${c[0]} ${LNAME(0)} · +${c[1]} ${LNAME(1)}`, kick: `WAVE ${k + 1} OF ${ats.length} INCOMING`, t0: at }); });
     if (game.pushAt && game.pushAt[0] < BC_T - 2 && game.pushAt[0] > (bcPhases[bcPhases.length - 1].t0 + 8)) bcPhases.push({ name: 'THE FINAL PUSH', sub: 'EVERY HIT COUNTS DOUBLE, THEN MORE', t0: game.pushAt[0] });
     bcPhases.forEach((ph, i) => { ph.t1 = i < bcPhases.length - 1 ? bcPhases[i + 1].t0 : BC_T; });
     bcWaves = bcPhases.filter(ph => /^REINFORCEMENTS/.test(ph.sub || '')).length;
@@ -883,7 +883,7 @@ async function main() {
     // (LONG=1: a battle for a long-form video, which plays to its real ending: no cliffhanger)
     if (CLR.on !== false && process.env.LONG !== '1' && game.phase === 'fight' && (outOfTime || (finale && game.fightT >= finale.t - (finale.how === 'kill' ? (CLR.lead ?? 0.5) : (CLR.leadTime ?? 1.5))))) {
       const still = createCanvas(W * RS, H * RS); still.getContext('2d').drawImage(canvas, 0, 0);
-      const C = new Cliff({ W, H, RS, fps: FPS, seed: bseed, seconds: CLR.seconds || 3.4, question: game.N === 3 ? 'WHO SURVIVES?!' : 'WHO WINS?!', cta: ['SUBSCRIBE', 'TO SEE THE ENDING'] });
+      const C = new Cliff({ W, H, RS, fps: FPS, seed: bseed, seconds: CLR.seconds || 3.4, question: game.N === 3 ? 'WHO SURVIVES?!' : 'WHO WINS?!', pick: pair.map(k => String(k).replace('NEWZEALAND', 'NEW ZEALAND').toUpperCase()).join(pair.length > 2 ? ', ' : ' OR ').replace(/, ([^,]*)$/, ' OR $1') + '?', cta: ['SUBSCRIBE', 'TO SEE THE ENDING'] });
       C.sounds(synth, (i + 1) / FPS + OFF);
       for (let j = 0; j < C.n; j++) { C.frame(ctx, j, still); const fr = canvas.toBuffer('raw'); if (!enc.p.stdin.write(fr)) await once(enc.p.stdin, 'drain'); nFrames++; }
       cliffed = true;
@@ -945,12 +945,14 @@ async function main() {
   // (2026-12-02, Rellz: "more realistic and better audio quality") the sound of the place under everything (ambience.js, the
   // same in all three games: sea, wind, forest, fire, night, space), quiet: about 13 dB under the music
   // (2026-12-06) the heartbeat: neck and neck late on (Army: the top two sides within a few troops; Tower: the base under 25%; Territory: the top two kingdoms within a land or two)
+  // (2026-12-06) the long's drum roll into the result card (ambience.js drumroll)
+  if (LONG1 && typeof bcResultAt === 'number' && bcResultAt > 3) { try { Ambience.drumroll(mixed, SR, bcResultAt - 2.1, bcResultAt, -22); console.log(`Drum roll: ${(bcResultAt - 2.1).toFixed(1)} s`); } catch (e) { console.log('Drum roll skipped:', e.message); } }
   { const TN = rules.tension || {}; if (TN.heartbeat !== false && HBR.length > 8) { try {
     const t0 = HBR[0][0], t1 = HBR[HBR.length - 1][0], smp = HBR.map(([t, v]) => [t, (c => { const q = c.slice().sort((a, b) => b - a), a = q[0] || 0, b = q[1] || 0; return a + b >= 4 && b > 0 && a - b <= Math.max(2, 0.12 * (a + b)); })(v)]);
     const sp = Ambience.tension(smp, { after: t0 + (t1 - t0) * 0.6, before: t1 - 0.3, maxLen: TN.maxLen ?? 9 });
     if (sp) { Ambience.heartbeat(mixed, SR, sp.from, sp.to, TN.db ?? -24); console.log(`Heartbeat: ${sp.from.toFixed(1)}-${sp.to.toFixed(1)} s`); }
   } catch (e) { console.log('Heartbeat skipped:', e.message); } } }
-  { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
+  { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd', 'murmur'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
   writeWav(wav, mixed.L, mixed.R, frames);
 
   const final = path.join(OUT, 'army-clash.mp4');

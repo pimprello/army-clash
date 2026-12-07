@@ -10745,7 +10745,11 @@ const RVB = (() => {
         ctx.textAlign = al;
         spaced(ctx, 3); ctx.font = font(32, 800); ctx.fillStyle = tm.c; ctx.fillText(tm.name, x, 224, 300);
         // (2026-12-02, the UI beautifier) the big count sits on a soft drop shadow, so it lifts off whatever is behind it
-        spaced(ctx, 0); ctx.font = font(104, 800); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillText(String(Math.round(this.hudN[i])), x + 4, 329); ctx.fillStyle = COL.white; ctx.fillText(String(Math.round(this.hudN[i])), x, 324);
+        // (2026-12-06, UPGRADES) a side that loses 3 or more troops within half a second: its count shakes and flushes red for 0.6 s
+        const real = i ? R : L, hp = (this.hudPrev = this.hudPrev || [[L, t], [R, t]]), hh = (this.hudHitAt = this.hudHitAt || [-9, -9]);
+        if (t - hp[i][1] >= 0.5 || t < hp[i][1]) { if (hp[i][0] - real >= 3 && t >= hp[i][1]) hh[i] = t; hp[i] = [real, t]; }
+        const he = clamp(1 - (t - hh[i]) / 0.6, 0, 1), sx = he > 0 ? Math.sin(t * 70) * 7 * he : 0;
+        spaced(ctx, 0); ctx.font = font(104, 800); ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.fillText(String(Math.round(this.hudN[i])), x + 4 + sx, 329); ctx.fillStyle = he > 0 ? `rgb(255,${Math.round(255 - 150 * he)},${Math.round(255 - 160 * he)})` : COL.white; ctx.fillText(String(Math.round(this.hudN[i])), x + sx, 324);
         const lab = `${this.skins ? this.skinName(i) : ''}${docLabel(this.doc[i])}`;
         spaced(ctx, 2); ctx.font = font(22, 700, false); ctx.fillStyle = COL.muted; ctx.fillText(lab, x, 358, 300); spaced(ctx, 0);
         if (hasFlag(tm)) drawFlag(ctx, tm.key, i ? VW - 96 - 160 - 84 : 96 + 160, 262, 84, 56, 3);
@@ -10768,6 +10772,13 @@ const RVB = (() => {
       ctx.fillStyle = 'rgba(255,255,255,0.2)'; ctx.fillRect(bx, by, bw, 4);
       ctx.restore();
       roundRect(ctx, bx, by, bw, bh, bh / 2); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(4,6,11,0.8)'; ctx.stroke();
+      // (2026-12-06, UPGRADES) the leading side's end of the bar glows and a white knob marks where the two meet
+      if (shares.length === 2 && Math.abs(shares[0] - 0.5) > 0.03) {
+        const lead = shares[0] > 0.5 ? 0 : 1, mx = bx + bw * clamp(shares[0], 0, 1), gl = ctx.createLinearGradient(lead ? mx : bx, 0, lead ? bx + bw : mx, 0);
+        gl.addColorStop(lead ? 0 : 1, 'rgba(255,255,255,0.35)'); gl.addColorStop(lead ? 1 : 0, 'rgba(255,255,255,0)');
+        ctx.save(); roundRect(ctx, bx, by, bw, bh, bh / 2); ctx.clip(); ctx.fillStyle = gl; ctx.fillRect(lead ? mx : bx, by, lead ? bx + bw - mx : mx - bx, bh); ctx.restore();
+        ctx.beginPath(); ctx.arc(mx, by + bh / 2, 11, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = TEAMS[lead].c; ctx.stroke();
+      }
       if (shares.length === 2) { const sx = bx + bw * clamp(shares[0], 0, 1); roundRect(ctx, sx - 3, by - 6, 6, bh + 12, 3); ctx.fillStyle = COL.white; ctx.fill(); }
     },
     drawHUD3v2(ctx) {
