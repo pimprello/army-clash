@@ -3407,6 +3407,10 @@ const RVB = (() => {
       if (u.hp <= 0 && !u.dead) {
         if (this.ext && this.cheatDeath(u, from)) return;
         u.dead = true;
+        // (2026-12-07, UPGRADES A104/T104, looks only) OVERKILL!: one blow worth four times the victim's full health (one every 6 s)
+        if (api.MULTIKILL !== false && from && from.team !== u.team && !this._dot && dmg >= u.max * 4 && u.hp + dmg > 0 && this.phase === 'fight' && this.fightT - (this.okLast ?? -9) >= 6 && this.fightT - (this.mkLast ?? -9) >= 1) {
+          this.okLast = this.fightT; this.float(u.x, u.y - (u.r || 10) - 12, 'OVERKILL!', '#FF8A3D', 34, 1.1);
+        }
         if (this.titansOn) this.titanFell(u);
         if (this.remainsOn) this.remainAdd(u);
         if (!UNIT[u.type].uncounted) this.alive[u.team]--;
@@ -4060,6 +4064,12 @@ const RVB = (() => {
               if (dusts < 12 && v > 60 && F.chance(0.3)) { dusts++; this.burst(u.x - u.vx * 0.04, u.y - u.vy * 0.04 + (u.r || 8) * 0.5, snowy ? '#F2F6FA' : '#C9B48E', 1, 18, 0.55, 7); }
             }
           }
+          // (2026-12-07, UPGRADES A103/T105, looks only) a badly wounded troop (under 30%) leaves a trail of drops as it walks
+          if (this.blood && this.bloodOf) { const fg = this.stains.getContext('2d');
+            for (const u of this.units) { if (u.dead || u.flying || u.hp >= u.max * 0.3 || u.max < 3 || (!u.vx && !u.vy)) continue; const B = this.bloodOf(u); if (!B || B.dust) continue;
+              const k = (u.id || 0) * 0.37 + this.t * 2.1; fg.fillStyle = B.d; fg.globalAlpha = 0.55;
+              for (let q = 0; q < 2; q++) { fg.beginPath(); fg.arc(u.x - AR.x + Math.sin(k * 3.1 + q * 2) * 4, u.y - AR.y + (u.r || 8) * 0.45 + Math.cos(k * 2.3 + q) * 3, 1.2 + Math.abs(Math.sin(k * 5 + q)) * 1.6, 0, TAU); fg.fill(); }
+              fg.globalAlpha = 1; } }
         }
       }
       if (this.stains) {
@@ -4266,6 +4276,23 @@ const RVB = (() => {
       if (this.skins) this.drawSkins(ctx, drawOrder, false);
       // art finish (rules.ui.art 2): a soft contact shadow under every troop on the ground, all in one pass so no shadow covers a neighbour
       const ART = this.opts.art >= 2;
+      // (2026-12-07, UPGRADES A105, looks only) trampled ground: the grass and earth darken a little under the armies every fifth of a
+      // second of the battle, on a layer of its own (half size) that never fades, so the field shows where the fighting was
+      if (!this.lanes && api.makeCanvas && api.FEET !== false && this.opts.trample !== false) {
+        if (this.phase === 'fight') {
+          if (!this.trampleCv) { this.trampleCv = api.makeCanvas(Math.ceil(AR.w / 2), Math.ceil(AR.h / 2)); this.trampleT = this.fightT; }
+          if (this.fightT - this.trampleT >= 0.2) { this.trampleT = this.fightT; const g2 = this.trampleCv.getContext('2d'), snowy = /^(snow|frozen)$/.test(String(this.opts.map || ''));
+            g2.fillStyle = snowy ? 'rgba(90,110,150,0.03)' : 'rgba(30,22,10,0.022)';
+            for (const u of this.units) if (!u.dead && !u.flying && (u.vx || u.vy) && u.team < 3) { const r = (u.r || 8); g2.beginPath(); g2.ellipse((u.x - AR.x) / 2, (u.y - AR.y + r * 0.4) / 2, r * 0.55, r * 0.34, 0, 0, TAU); g2.fill(); } }
+        }
+        if (this.trampleCv) ctx.drawImage(this.trampleCv, AR.x, AR.y, AR.w, AR.h);
+      }
+      // (2026-12-07, UPGRADES A102, looks only) a walking titan's steps send tremor rings across the ground under it
+      if (!this.lanes && this.titansOn && api.FEET !== false) for (const u of this.units) {
+        if (u.dead || u.flying || !isTitan(u.type) || Math.abs(u.vx || 0) + Math.abs(u.vy || 0) < 8) continue;
+        for (let i = 0; i < 2; i++) { const ph = (this.t * 1.5 + i * 0.5 + (u.id || 0) * 0.13) % 1, R = (u.r || 30) * (1 + ph * 1.5);
+          ctx.beginPath(); ctx.ellipse(u.x, u.y + (u.r || 30) * 0.35, R, R * 0.62, 0, 0, TAU); ctx.lineWidth = 3 * (1 - ph) + 0.5; ctx.strokeStyle = `rgba(40,28,18,${(0.28 * (1 - ph)).toFixed(3)})`; ctx.stroke(); }
+      }
       if (ART) this.drawGround2(ctx);
       if (this.cls) this.drawClassFx(ctx, drawOrder, false);
       if (this.c4on) this.drawCast4Ground(ctx);
@@ -7247,6 +7274,10 @@ const RVB = (() => {
         if (U.commander === 2) { this.panic[u.team] = T + 3; this.banner(`${TEAMS[u.team].name} GENERAL HAS FALLEN!`, this.foeCol(u, from), 2); if (this.camEv) this.camEv.push({ type: 'spot', x: u.x, y: u.y, prio: 79, dur: 2, z: 2, slow: true }); }
         else for (const o of this.near(u.x, u.y, 170)) if (o.team === u.team && !(o.crownT > T)) o.panicT = T + 1.8;
       }
+      // (2026-12-07, UPGRADES A101/T101, looks and sound only) FIRST BLOOD over the battle's first fallen troop, with a sting
+      if (killer && api.MULTIKILL !== false && !this.firstBlood && this.phase === 'fight' && !U.uncounted && u.team < 3 && killer.team < 3) {
+        this.firstBlood = true; this.mkLast = T; this.float(u.x, u.y - (u.r || 10) - 14, 'FIRST BLOOD!', '#FF4D4D', 40, 1.3); this.sfx.push({ type: 'mk', n: 2 });
+      }
       if (killer && !killer.dead) {
         const K = UNIT[killer.type];
         // (2026-12-06, Rellz: "increase viewers retention") multi-kills: a troop that takes lives in quick succession (each within
@@ -7254,7 +7285,7 @@ const RVB = (() => {
         // sting (render.js). Looks and sound only: the battle never reads it
         if (api.MULTIKILL !== false && !U.uncounted && killer.team < 3) {
           const mk = killer.mk || (killer.mk = { n: 0, at: -9 });
-          mk.n = T - mk.at <= 1.6 ? mk.n + 1 : 1; mk.at = T;
+          mk.n = T - mk.at <= 1.6 ? mk.n + 1 : 1; mk.at = T; this.mkBest = Math.max(this.mkBest || 0, mk.n);
           if (mk.n >= 2 && T - (this.mkLast ?? -9) >= 4) {
             const label = ['DOUBLE KILL!', 'TRIPLE KILL!', 'RAMPAGE!'][mk.n - 2] || 'UNSTOPPABLE!';
             this.mkLast = T; this.float(killer.x, killer.y - (killer.r || 10) - 18, label, mk.n >= 4 ? '#FF5A4E' : '#FFD23F', mk.n >= 4 ? 44 : 38, 1.25);

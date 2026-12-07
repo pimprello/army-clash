@@ -574,7 +574,8 @@ async function main() {
         if (bcResultAt == null) { bcResultAt = vt + 1.9; bcChapters.push({ name: 'The result', at: vt }); bcStings.push([vt + 2, 'tada', 0.4]); }
         const w = g.winner, ok = w === 0 || w === 1;
         st.result = { at: bcResultAt, kicker: `AFTER ${mm(BC_T)} OF WAR`, text: ok ? `${LNAME(w)} WINS!` : 'IT\'S A DRAW!', sub: ok ? `THE ${LARMY(w).replace(/^THE /, '')} OUTLAST THE ${LARMY(1 - w).replace(/^THE /, '')}` : 'NEITHER ARMY HAS ANYONE LEFT', col: ok ? RVB.TEAMS[w].c : GOLDC,
-          lines: [`${fallen[0] + fallen[1]} TROOPS FELL IN ${bcPhases.length} PHASES`, ok ? `${LNAME(w)} FINISHED WITH ${left[w]} TROOP${left[w] === 1 ? '' : 'S'} LEFT` : ''].filter(Boolean) };
+          // (2026-12-07, UPGRADES A106) the totals as FINAL STATS tiles under the card
+          stats: [['TROOPS FELL', fallen[0] + fallen[1]], ['PHASES', bcPhases.length], ...(ok ? [[`${LNAME(w)} LEFT`, left[w]]] : []), ['BEST MULTI-KILL', g.mkBest >= 2 ? `x${g.mkBest}` : 'NONE']] };
       }
       return st;
     };
