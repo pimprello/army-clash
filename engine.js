@@ -168,6 +168,27 @@ const RVB = (() => {
     return { d: Math.hypot(p1x - p2x, p1y - p2y), x: (p1x + p2x) / 2, y: (p1y + p2y) / 2 };
   }
 
+  // (2026-12-08, render time) node-canvas stretches the whole destination of a scaled picture, even the part that falls off the
+  // canvas, so a full-field layer drawn through a zoomed camera cost ~0.4 s a frame at 4K. visImg draws only the part that can land
+  // on the canvas (the canvas's corners mapped back through the transform), with a little spare round the cut so the filtering at
+  // the cut stays off-screen: the same pixels, a fraction of the time
+  function visImg(ctx, img, dx, dy, dw, dh, sx, sy, sw, sh) {
+    if (sx === undefined) { sx = 0; sy = 0; sw = img.width; sh = img.height; }
+    const m = ctx.getTransform(), cv = ctx.canvas, det = m.a * m.d - m.b * m.c;
+    if (!cv || !det || !(dw > 0) || !(dh > 0) || !(sw > 0) || !(sh > 0)) { ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); return; }
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const px of [0, cv.width]) for (const py of [0, cv.height]) {
+      const qx = px - m.e, qy = py - m.f, ux = (m.d * qx - m.c * qy) / det, uy = (m.a * qy - m.b * qx) / det;
+      if (ux < x0) x0 = ux; if (ux > x1) x1 = ux; if (uy < y0) y0 = uy; if (uy > y1) y1 = uy;
+    }
+    const ex = 2 * dw / sw + 2 / Math.hypot(m.a, m.b), ey = 2 * dh / sh + 2 / Math.hypot(m.c, m.d);
+    const ix0 = Math.max(dx, x0 - ex), iy0 = Math.max(dy, y0 - ey), ix1 = Math.min(dx + dw, x1 + ex), iy1 = Math.min(dy + dh, y1 + ey);
+    if (!(ix1 > ix0 && iy1 > iy0)) return;
+    if (ix0 <= dx && iy0 <= dy && ix1 >= dx + dw && iy1 >= dy + dh) { ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh); return; }
+    const kx = sw / dw, ky = sh / dh;
+    ctx.drawImage(img, sx + (ix0 - dx) * kx, sy + (iy0 - dy) * ky, (ix1 - ix0) * kx, (iy1 - iy0) * ky, ix0, iy0, ix1 - ix0, iy1 - iy0);
+  }
+  api.visImg = visImg;
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -562,8 +583,30 @@ const RVB = (() => {
       // (the whole frame: the battlefield is drawn over it wherever it sits, and nothing old is ever left showing round it; 'low'
       // smoothing is the fast bilinear one: the default made this one stretch cost a tenth of a second a frame at 4K)
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low';
-      ctx.drawImage(this._bdImg, cx - side / 2, cy - side / 2, side, side);
-      ctx.globalAlpha = BD.brand ?? 0.62; ctx.drawImage(bg, 0, 0, VW, VH); ctx.globalAlpha = 1;
+      // (2026-12-08, render time) node-canvas scales the whole destination of a stretched picture, even where it falls off the canvas,
+      // so stretching the 96 px picture over the 2496-unit square every frame cost ~0.4 s a frame at 4K (Tower's 13:00 render took
+      // 71 min instead of ~40). Now the square is stretched once, onto a canvas the size of the frame plus the drift's reach, and
+      // each frame that canvas is laid down 1:1 a whole pixel at a time (a 1 px step on a picture this soft can't be seen); the
+      // channel's frame goes over it 1:1 too. ~20 ms a frame at 4K, the same picture, still drifting
+      const m = ctx.getTransform();
+      if (!m.b && !m.c && m.a > 0 && m.d > 0) {
+        const MX = 56, MY = 76, sx = m.a, sy = m.d, key = `${sx.toFixed(3)},${sy.toFixed(3)}`, C = this._bdC || (this._bdC = new Map());
+        let c = C.get(key);
+        if (!c) {
+          if (C.size >= 4) C.clear();
+          const S = Math.max(VW, VH) * 1.3, X0 = VW / 2 - S / 2, Y0 = VH / 2 - S / 2, k = this._bdImg.width / S;
+          c = api.makeCanvas(Math.ceil((VW + 2 * MX) * sx) + 2, Math.ceil((VH + 2 * MY) * sy) + 2);
+          const g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'low'; g.setTransform(sx, 0, 0, sy, MX * sx, MY * sy);
+          const ix0 = Math.max(X0, -MX), iy0 = Math.max(Y0, -MY), ix1 = Math.min(X0 + S, VW + MX + 1), iy1 = Math.min(Y0 + S, VH + MY + 1);
+          g.drawImage(this._bdImg, (ix0 - X0) * k, (iy0 - Y0) * k, (ix1 - ix0) * k, (iy1 - iy0) * k, ix0, iy0, ix1 - ix0, iy1 - iy0);
+          C.set(key, c);
+        }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.drawImage(c, Math.round(m.e + (cx - VW / 2 - MX) * sx), Math.round(m.f + (cy - VH / 2 - MY) * sy));
+        if (Math.abs(bg.width - VW * sx) < 1 && Math.abs(bg.height - VH * sy) < 1) { ctx.globalAlpha = BD.brand ?? 0.62; ctx.drawImage(bg, Math.round(m.e), Math.round(m.f)); ctx.globalAlpha = 1; bg = null; }
+        ctx.setTransform(m);
+      } else ctx.drawImage(this._bdImg, cx - side / 2, cy - side / 2, side, side);
+      if (bg) { ctx.globalAlpha = BD.brand ?? 0.62; ctx.drawImage(bg, 0, 0, VW, VH); ctx.globalAlpha = 1; }
       // soft lights drifting up, slower the further back (three depths), from fixed hashes: the same every run
       ctx.globalCompositeOperation = 'lighter';
       for (let i = 0; i < (BD.lights ?? 16); i++) {
@@ -4348,7 +4391,7 @@ const RVB = (() => {
       if (this.market2) this.drawMarketFx(ctx, false);
       // (logic) nothing on the ground covers a tree, a rock or a wall: acid, lava and frost pools, blood, bones, spell areas
       // and marks all lie under the obstacles, so the map's obstacles go back on top of them
-      if (this.obstacles.length && api.makeCanvas) { const ob = this.obsLayer(); ctx.drawImage(ob, AR.x, AR.y, AR.w, AR.h); }
+      if (this.obstacles.length && api.makeCanvas) { const ob = this.obsLayer(); visImg(ctx, ob, AR.x, AR.y, AR.w, AR.h); }
       if (this.liveDecor && this.liveDecorTop) this.drawLiveDecor(ctx);   // (a game whose standing things are drawn live, like Tower Clash's towers, puts them here: above the ground effects)
       // (2026-12-02) the Easter eggs (eggs.js, set by render.js): the golden duck and other little secrets hidden in the map, standing
       // on the ground with the map's own things, under the troops; never in a picture-only draw
