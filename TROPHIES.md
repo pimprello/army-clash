@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **VEXA THE LUCKY** (WAR RHINO), 17 kills · 2026-12-08 17:47
 - **SABRE-6** (GUNSLINGER), 12 kills · 2026-12-05 13:31
 - **DRAVEN THE LUCKY** (DEMON), 15 kills · 2026-12-04 13:45
 - **DRAVEN THE MAD** (TROLL), 12 kills · 2026-11-30 17:41
@@ -47,7 +48,6 @@ Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **ASHKA IRONHIDE** (BOAR RIDER), 21 kills · 2026-11-14 10:33
 - **ORLOK THE WALL** (JUGGERNAUT), 11 kills · 2026-11-14 08:53
 - **SIRA THE BOLD** (SUN KING), 18 kills · 2026-11-14 01:09
-- **VEXA STORMBORN** (MINOTAUR), 15 kills · 2026-11-13 22:34
 
 ## Titles earned (rarest first)
 
@@ -79,24 +79,24 @@ Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
 - SIEGE GOLEM SLAYER: 26
-- HYDRA SLAYER: 28
+- HYDRA SLAYER: 29
 - CYCLOPS SLAYER: 29
-- STORM COLOSSUS SLAYER: 30
+- STORM COLOSSUS SLAYER: 31
 - IRONHORN SLAYER: 32
 - SPIDER QUEEN SLAYER: 37
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
-- MAMMOTH SLAYER: 47
-- TITAN SLAYER: 50
+- MAMMOTH SLAYER: 48
 - GIANT SLAYER: 51
+- TITAN SLAYER: 51
 
 ## Mutations (rarest first)
 
 - vampiric: 11
-- wings: 44
+- wings: 45
 - spellward: 51
 - venom: 96
-- swift: 101
+- swift: 102
 - spikes: 119
 - regen: 124
 
@@ -145,7 +145,7 @@ Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - fusion: 12
 - portal: golem: 12
 - portal: wolfrider: 14
-- sudden: boss: 17
+- sudden: boss: 18
 - sudden: ring: 20
 - portal: demon: 21
 - portal: troll: 21
@@ -192,6 +192,7 @@ Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-08 17:47: The Driftwood Crew Take the Battlefield (3rd win · 37 kills)
 - 2026-12-08 13:53: The Hollow Bell Take the Reactor (revenge denied · 3 wins in a row · 37 kills)
 - 2026-12-07 21:45: The Solar Wing Take the Canyon Pass (5th win · 33 kills)
 - 2026-12-07 14:04: The Coven of Ash Take the Frozen End (streak ended · 6th win · 27 kills)
@@ -201,4 +202,3 @@ Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
 - 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
 - 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
-- 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
