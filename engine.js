@@ -537,8 +537,44 @@ const RVB = (() => {
     // ----- shared drawing -----
     drawBG(ctx) {
       const bg = background(); // same background on every map
+      // (2026-12-08, Rellz: "make the backgrounds for all 3 game look visually better ... maybe blur it a bit and make it move")
+      // a living backdrop round the battlefield: the map's own ground, blurred right down and drifting slowly behind the frame (so
+      // a snow map has a cold glow round it, a lava map a warm one), the channel's colours over it (still its look), then a few soft
+      // lights floating up. Looks only; rules.video.backdrop false = the old still frame
+      if (bg && this.opts.backdrop && api.makeCanvas && this.ground) { this.drawBackdrop(ctx, bg); return; }
       if (bg) ctx.drawImage(bg, 0, 0, VW, VH);
       else { ctx.fillStyle = COL.bg1; ctx.fillRect(0, 0, VW, VH); }
+    }
+    drawBackdrop(ctx, bg) {
+      const BD = this.opts.backdrop || {};
+      if (!this._bdImg) {
+        // blurred by shrinking in halves (each step averages four pixels, so nothing shimmers), then grown back a little
+        let src = this.ground, w = AR.w, h = AR.h;
+        const ob = this.obstacles && this.obstacles.length ? this.obsLayer() : null;
+        const c0 = api.makeCanvas(256, 256), g0 = c0.getContext('2d'); g0.imageSmoothingEnabled = true; g0.drawImage(src, 0, 0, w, h, 0, 0, 256, 256); if (ob) g0.drawImage(ob, 0, 0, 256, 256);
+        src = c0; let n = 256;
+        while (n > 16) { const c = api.makeCanvas(n / 2, n / 2), g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.drawImage(src, 0, 0, n / 2, n / 2); src = c; n /= 2; }
+        const up = api.makeCanvas(96, 96), gu = up.getContext('2d'); gu.imageSmoothingEnabled = true; gu.imageSmoothingQuality = 'high'; gu.drawImage(src, 0, 0, 96, 96);
+        this._bdImg = up;
+      }
+      const t = this.t, side = Math.max(VW, VH) * (1.3 + 0.05 * Math.sin(t * 0.07)), cx = VW / 2 + 50 * Math.sin(t * 0.05), cy = VH / 2 + 70 * Math.cos(t * 0.041);
+      ctx.save();
+      // (the whole frame: the battlefield is drawn over it wherever it sits, and nothing old is ever left showing round it; 'low'
+      // smoothing is the fast bilinear one: the default made this one stretch cost a tenth of a second a frame at 4K)
+      ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'low';
+      ctx.drawImage(this._bdImg, cx - side / 2, cy - side / 2, side, side);
+      ctx.globalAlpha = BD.brand ?? 0.62; ctx.drawImage(bg, 0, 0, VW, VH); ctx.globalAlpha = 1;
+      // soft lights drifting up, slower the further back (three depths), from fixed hashes: the same every run
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < (BD.lights ?? 16); i++) {
+        const h1 = Math.imul(i + 7, 2654435761) >>> 0, depth = 1 + (h1 % 3), sp = 9 + depth * 8, r = 10 + depth * 9 + (h1 >>> 5) % 12;
+        const x = ((h1 >>> 3) % VW) + Math.sin(t * 0.3 + i) * 18, y = VH - (((h1 >>> 9) % VH) + t * sp) % (VH + 80) + 40;
+        if (y > AR.y - r && y < AR.y + AR.h + r && x > AR.x - r && x < AR.x + AR.w + r) continue;
+        const a = (0.05 + 0.025 * depth) * (0.6 + 0.4 * Math.sin(t * 0.8 + i * 1.7));
+        const rg = ctx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, `rgba(255,255,255,${a.toFixed(3)})`); rg.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+      ctx.restore();
     }
     drawHUD(ctx, h) {
       ctx.textBaseline = 'alphabetic';
@@ -695,9 +731,9 @@ const RVB = (() => {
         ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
         ctx.font = font(f.size, 800);
         // (2026-12-07, UPGRADES A035) a soft drop shadow, so numbers read on any ground
-        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+        // (2026-12-08: an offset dark copy instead of a blurred canvas shadow: the same look for a fraction of the cost at 4K)
+        { const ga = ctx.globalAlpha; ctx.globalAlpha = ga * 0.35; ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = '#000'; ctx.strokeText(f.text, 2, 4); ctx.globalAlpha = ga; }
         strokeText(ctx, f.text, 0, 0, f.color, COL.ink, 9);
-        ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
         ctx.restore();
       }
       ctx.globalAlpha = 1;
@@ -3397,6 +3433,12 @@ const RVB = (() => {
       if (this.buffs) { if (from && this.buffOn(from.team, 'rage')) dmg *= 1.5; if (this.buffOn(u.team, 'shield')) dmg *= 0.5; }
       if (this.ext) { dmg = this.dmgMod(u, dmg, from); if (!(dmg > 0)) return; }
       if (this.pk) { dmg = this.pkDmg(u, dmg, from); if (!(dmg > 0)) return; }
+      { const DG = this.duel; if (DG && DG.guard && !DG.done && (u === DG.a || u === DG.b)) {
+        if (!from || !from.duelist) return;
+        // (the health can't drop faster than an even fall to zero over minSecs: a heavy hitter wins the duel, but not in a second)
+        const fl = u.max * Math.max(0, 1 - this.fightT / DG.guard);
+        if (u.hp - dmg < fl) { dmg = Math.max(0, u.hp - fl); if (!(dmg > 0)) return; }
+      } }
       u.hp -= dmg; u.flash = 1;
       if (this.slashes && from && from.team !== u.team && !this._dot && kind0 !== 'blast') this.addSlash(u, from);
       if (this.minds && from && from.team !== u.team && !u.dead && u.hp > 0 && !this._dot) this.mindHit(u, from, dmg);
@@ -4277,15 +4319,14 @@ const RVB = (() => {
       // art finish (rules.ui.art 2): a soft contact shadow under every troop on the ground, all in one pass so no shadow covers a neighbour
       const ART = this.opts.art >= 2;
       // (2026-12-07, UPGRADES A105, looks only) trampled ground: the grass and earth darken a little under the armies every fifth of a
-      // second of the battle, on a layer of its own (half size) that never fades, so the field shows where the fighting was
-      if (!this.lanes && api.makeCanvas && api.FEET !== false && this.opts.trample !== false) {
-        if (this.phase === 'fight') {
-          if (!this.trampleCv) { this.trampleCv = api.makeCanvas(Math.ceil(AR.w / 2), Math.ceil(AR.h / 2)); this.trampleT = this.fightT; }
-          if (this.fightT - this.trampleT >= 0.2) { this.trampleT = this.fightT; const g2 = this.trampleCv.getContext('2d'), snowy = /^(snow|frozen)$/.test(String(this.opts.map || ''));
-            g2.fillStyle = snowy ? 'rgba(90,110,150,0.03)' : 'rgba(30,22,10,0.022)';
-            for (const u of this.units) if (!u.dead && !u.flying && (u.vx || u.vy) && u.team < 3) { const r = (u.r || 8); g2.beginPath(); g2.ellipse((u.x - AR.x) / 2, (u.y - AR.y + r * 0.4) / 2, r * 0.55, r * 0.34, 0, 0, TAU); g2.fill(); } }
-        }
-        if (this.trampleCv) ctx.drawImage(this.trampleCv, AR.x, AR.y, AR.w, AR.h);
+      // second of the battle. (2026-12-08: painted into the stains layer, which is drawn anyway, instead of a layer of its own: that
+      // extra full-field blit cost a fifth of every frame's drawing time at 4K and made the renders run long; trampled ground now
+      // recovers slowly like the other marks where nobody walks any more)
+      if (!this.lanes && this.stains && api.FEET !== false && this.opts.trample !== false && this.phase === 'fight') {
+        if (this.trampleT === undefined) this.trampleT = this.fightT;
+        if (this.fightT - this.trampleT >= 0.2) { this.trampleT = this.fightT; const g2 = this.stains.getContext('2d'), snowy = /^(snow|frozen)$/.test(String(this.opts.map || ''));
+          g2.fillStyle = snowy ? 'rgba(90,110,150,0.03)' : 'rgba(30,22,10,0.024)';
+          for (const u of this.units) if (!u.dead && !u.flying && (u.vx || u.vy) && u.team < 3) { const r = (u.r || 8); g2.beginPath(); g2.ellipse(u.x - AR.x, u.y - AR.y + r * 0.4, r * 1.1, r * 0.68, 0, 0, TAU); g2.fill(); } }
       }
       // (2026-12-07, UPGRADES A102, looks only) a walking titan's steps send tremor rings across the ground under it
       if (!this.lanes && this.titansOn && api.FEET !== false) for (const u of this.units) {
@@ -4339,7 +4380,7 @@ const RVB = (() => {
         let lx = Math.cos(u.face) * u.lunge * 6, ly = Math.sin(u.face) * u.lunge * 6;
         const swordy = UNIT[u.type].sword;
         if (swordy && !(u.swing > 0) && Math.hypot(u.vx, u.vy) > 18) {
-          const sway = Math.sin(this.fightT * 11 + u.gait) * 2.2;
+          const sway = Math.sin(this.gph(u)) * 2.2;
           lx = -Math.sin(u.face) * sway; ly = Math.cos(u.face) * sway;
         } else if (swordy) {
           const p = 1 - (u.swing || 0), on = u.swing > 0;
@@ -4349,7 +4390,7 @@ const RVB = (() => {
           ly = Math.sin(u.face) * fwd + Math.cos(u.face) * side;
         }
         // (rules.ui.anim: every walking troop sways a little, not just the sword fighters)
-        if (this.anim && !swordy && !(u.lunge > 0.05) && !u.flying && Math.hypot(u.vx, u.vy) > 18) { const sway = Math.sin(this.fightT * 11 + u.gait) * 1.8; lx += -Math.sin(u.face) * sway; ly += Math.cos(u.face) * sway; }
+        if (this.anim && !swordy && !(u.lunge > 0.05) && !u.flying && Math.hypot(u.vx, u.vy) > 18) { const sway = Math.sin(this.gph(u)) * 1.8; lx += -Math.sin(u.face) * sway; ly += Math.cos(u.face) * sway; }
         const hop = u.team === cheer ? -Math.abs(Math.sin(this.outroT * 9 + u.x * 0.05)) * 6 : 0;
         // a ninja that dodged a shot: a quick side-step, with a fading ghost where it was
         if (u.dodgeFx > 0) {
@@ -4487,6 +4528,7 @@ const RVB = (() => {
       // a game's own words in the world (Tower Clash: the base's damage numbers, the merchant's badges, the boss's taunt) go over
       // the bars and names
       if (this.drawWorldUi) this.drawWorldUi(ctx);
+      this._worldM = ctx.getTransform();   // (2026-12-08: for the speech bubbles, drawn again on top after the flying effects)
       if (tagU) {
         // the director's hero tag: a team-coloured marker and a kill count above one troop
         const u = tagU, tx = tagX, ty = tagY;
@@ -4519,6 +4561,9 @@ const RVB = (() => {
       }
       this.drawArenaFrame(ctx);
       this.drawFX(ctx);
+      // (2026-12-08, Rellz: "fix layering") the speech bubbles (titans.js) go over everything that flies or explodes in the world
+      // (sparks, embers, explosions were drawn over a boss's line in a test), in the world's own place, under the screen's UI
+      if (this.drawWorldTop && this._worldM) { ctx.save(); ctx.setTransform(this._worldM); this.drawWorldTop(ctx); ctx.restore(); }
       if (U2) this.noteBegin();
       this.uiLayer(ctx, c => {
         c.save(); if (U2) c.setTransform(ctx.getTransform());
@@ -4601,7 +4646,7 @@ const RVB = (() => {
           ctx.restore();
         } else if (u.type === 'mech') {
           // walking mech from above: two stomping feet, a armoured body with a cockpit, rocket pods on each side
-          const r = u.r, moving = Math.hypot(u.vx, u.vy) > 8, ph = this.fightT * 5 + u.gait, stride = moving ? Math.sin(ph) * r * 0.42 : 0;
+          const r = u.r, moving = Math.hypot(u.vx, u.vy) > 8, ph = this.gph(u), stride = moving ? Math.sin(ph) * r * 0.42 : 0;
           ctx.save(); ctx.translate(x, y); ctx.rotate(u.face);
           ctx.lineJoin = 'round'; ctx.lineWidth = 3; ctx.strokeStyle = COL.ink;
           for (const sd of [-1, 1]) { roundRect(ctx, -r * 0.35 + stride * sd, sd * r * 0.62 - r * 0.2, r * 0.75, r * 0.4, 6); ctx.fillStyle = '#3A404C'; ctx.fill(); ctx.stroke(); }
@@ -5256,6 +5301,16 @@ const RVB = (() => {
       // (smooth UI, Rellz 2026-11-15: nothing on screen may jump) the camera's aim is eased first, then the camera eases to the
       // eased aim, so a new shot starts moving from rest instead of setting off at full speed in one frame (camera only)
       if (this.aimT !== g.cam || this.aimZ === undefined) { this.aimT = g.cam; this.aimZ = this.lz; this.aimX = cam.x; this.aimY = cam.y; }
+      // (2026-12-08, Rellz: "fix/improve camera movement"; camera only) a new shot no longer hands the camera its full speed in one
+      // frame (a killcam's fast follow after a slow wide drift gave a visible jolt): the follow speeds themselves glide to the new
+      // shot's over about a third of a second, so every move starts and stops softly
+      if (g.opts.softCam !== false) {
+        if (this.spdS === undefined) { this.spdS = spd; this.zspdS = zspd; }
+        // (every change of shot starts from a gentle speed and builds up, so a cut to a new target never lurches)
+        if (this.shotRef !== sh) { this.shotRef = sh; if (!(sh && sh.kind === 'finale')) { this.spdS = Math.min(this.spdS, 1); this.zspdS = Math.min(this.zspdS, 0.8); } }
+        const rk = 1 - Math.exp(-(spd > this.spdS ? 3.2 : 6) * dt); this.spdS += (spd - this.spdS) * rk; this.zspdS += (zspd - this.zspdS) * (1 - Math.exp(-(zspd > this.zspdS ? 3.2 : 6) * dt));
+        spd = this.spdS; zspd = this.zspdS;
+      }
       this.aimZ += (Math.log(tz) - this.aimZ) * (1 - Math.exp(-zspd * 2.2 * dt));
       this.lz += (this.aimZ - this.lz) * (1 - Math.exp(-zspd * 2.2 * dt));
       cam.z = Math.exp(this.lz); if (cam.z < 1.0015) cam.z = 1;
@@ -5306,9 +5361,18 @@ const RVB = (() => {
 
   const ARMY_DRAW = {
     // a riding animal seen from above, under its rider. It faces the way it's moving (u.mface); the rider faces the target.
+    // (2026-12-08, looks only) a stride phase that follows the ground a troop actually covers (one cycle per 2.6 of its radii), on
+    // the battle clock, so legs, gallops, sways and riders' bobs match the speed and slow down in slow motion with everything else
+    gph(u) {
+      const T = this.fightT; if (u.fake) return T * 10 + (u.gait || 0);
+      if (u._gT === undefined) { u._gT = T; u._gPh = (u.gait || 0) * 3; }
+      const dt = Math.min(0.1, Math.max(0, T - u._gT)); u._gT = T;
+      u._gPh += dt * Math.min(26, Math.hypot(u.vx || 0, u.vy || 0) / (2.6 * Math.max(6, u.r || 10)) * TAU);
+      return u._gPh;
+    },
     drawMount(ctx, u, x, y, kind, tm) {
       if (kind === 'mammoth') { this.drawMammoth(ctx, u, x, y, tm); return; }
-      const r = u.r, a = u.mface !== undefined ? u.mface : u.face, mv = Math.hypot(u.vx, u.vy) > 12, ph = this.t * 12 + u.gait, gal = mv ? Math.sin(ph) : 0, INK = COL.ink;
+      const r = u.r, a = u.mface !== undefined ? u.mface : u.face, mv = Math.hypot(u.vx, u.vy) > 12, ph = this.gph(u), gal = mv ? Math.sin(ph) : 0, INK = COL.ink;
       if (kind === 'griffin') ell(ctx, x + 12, y + 30, r * 1.1, r * 0.6, a, 'rgba(0,0,0,0.25)', 0);
       ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       if (kind === 'elephant') {
@@ -9444,7 +9508,12 @@ const RVB = (() => {
           a.face = Math.PI / 2; b.face = -Math.PI / 2;
           // duel damage is scaled so the stronger champion would win in about nine seconds of fighting (no endless stand-offs)
           const ttk = (x, o) => o.max / Math.max(0.05, UNIT[x.type].dmg * (x.dmgK || 1) * (UNIT[o.type].armor ?? 1) / Math.max(0.2, UNIT[x.type].cd || 1));
-          this.duel = DA ? { a, b, end: DA.cap ?? 10, k: clamp(Math.min(ttk(a, b), ttk(b, a)) / (DA.secs ?? 6), 1, 25) } : { a, b, end: 14, k: clamp(Math.min(ttk(a, b), ttk(b, a)) / 9, 1, 25) };
+          this.duel = DA ? { a, b, end: DA.cap ?? 10, k: clamp(Math.min(ttk(a, b), ttk(b, a)) / (DA.secs ?? 6), DA.minSecs ? 0.04 : 1, 25) } : { a, b, end: 14, k: clamp(Math.min(ttk(a, b), ttk(b, a)) / 9, 1, 25) };
+          // (2026-12-08, Rellz: "in army clash we didn't get to see a cool 1v1 at the start because he died straight away";
+          // rules.combat.duelStart.minSecs) the opening duel always lasts: a hard hitter's blows are scaled down as well as a weak
+          // one's up (above), only the other champion can hurt a duelist while it lasts (no stray shot, airdrop or meteor), and
+          // a champion's health can't fall faster than evenly to zero over minSecs seconds
+          if (DA && DA.minSecs) { this.duel.guard = DA.minSecs; this.duel.end = Math.max(this.duel.end, DA.minSecs + 2); }
           this.bannerQ.push({ at: 1.2, text: `${labelOf(a.type)} VS ${labelOf(b.type)}`, col: COL.gold });
         }
       }
@@ -9492,7 +9561,7 @@ const RVB = (() => {
           if (this.camEv) this.camEv.push({ type: 'spot', x: H.x, y: H.y, prio: 70, dur: 1.4, z: 1.7 });
         }
       }
-      if (d && !d.cam && this.camEv) { d.cam = true; this.camEv.push({ type: 'spot', follow: d.a, x: AR.x + AR.w / 2, y: AR.y + AR.h / 2, prio: 92, dur: 4.5, z: 2.1 }); }
+      if (d && !d.cam && this.camEv) { d.cam = true; this.camEv.push({ type: 'spot', follow: d.a, x: AR.x + AR.w / 2, y: AR.y + AR.h / 2, prio: 92, dur: d.guard ? Math.min(8, d.guard + 2.5) : 4.5, z: 2.1 }); }
       if (d && !d.done && (d.a.dead || d.b.dead || T > d.end)) {
         d.done = true;
         const w = d.a.dead && !d.b.dead ? d.b : d.b.dead && !d.a.dead ? d.a : null;
@@ -16311,7 +16380,7 @@ const RVB = (() => {
     },
     // a rider sitting up on its mount, bobbing with the mount's stride
     drawRider(ctx, u, x, y, tm) {
-      const bob = Math.hypot(u.vx || 0, u.vy || 0) > 8 ? Math.abs(Math.sin(this.fightT * 9 + (u.gait || 0))) * 1.5 : 0, big = UNIT[u.type].r >= 24;
+      const bob = Math.hypot(u.vx || 0, u.vy || 0) > 8 ? Math.abs(Math.sin(this.gph(u))) * 1.5 : 0, big = UNIT[u.type].r >= 24;
       this.drawHuman(ctx, u, x, y - u.r * (big ? 0.55 : 0.12) - bob, tm, RIDER[u.type], big ? u.r * 0.62 : u.r * 0.8);
     },
     labLater(ctx, ...a) { if (this._labQ) this._labQ.push({ f: ctx.font, a }); else strokeText(ctx, ...a); },
@@ -16405,7 +16474,19 @@ const RVB = (() => {
       const T = this.fightT, t = this.t, INK = COL.ink, k = (rr || u.r) / 9.5, face = u.mface !== undefined && u.mface !== 0 ? u.face : u.face;
       const cs = Math.cos(face), sn = Math.sin(face), dir = cs >= 0 ? 1 : -1, away = sn < -0.6;
       const al = clamp(Math.atan2(sn, Math.abs(cs)), -1.25, 1.25);       // where it aims, in its own (right-facing) frame
-      const moving = !kit.seated && Math.hypot(u.vx || 0, u.vy || 0) > 8, ph = T * 10 + (u.gait || 0), st = moving ? Math.sin(ph) * 2.3 : 0, bob = moving ? Math.abs(Math.cos(ph)) * 0.6 : 0.35 * (0.5 + 0.5 * Math.sin(t * 2.2 + (u.gait || 0) * 2));   // (2026-12-07, UPGRADES A032: standing troops breathe)
+      // (2026-12-08, Rellz: "fix all animations especially walking and running"; looks only, draw-side state on the troop) the stride
+      // follows the ground actually covered (no more legs pedalling at one speed while the body glides), the legs ease in and out
+      // of a stride instead of snapping straight when a troop stops, the lifted foot comes off the ground, the free arm swings
+      // against the legs, and a running troop leans into it with a longer stride and more bounce
+      const spd = Math.hypot(u.vx || 0, u.vy || 0), moving = !kit.seated && spd > 8;
+      if (!u.fake) { if (u._wT === undefined) { u._wT = T; u._wPh = (u.gait || 0) * 3; u._wA = moving ? 1 : 0; }
+        const dtw = Math.min(0.1, Math.max(0, T - u._wT)); u._wT = T;
+        u._wPh += dtw * Math.min(24, Math.max(moving ? 5 : 0, spd / (26 * k) * TAU));
+        u._wA += ((moving ? 1 : 0) - u._wA) * Math.min(1, dtw * 9); }
+      const wA = u.fake ? (moving ? 1 : 0) : u._wA, runK = Math.min(1, Math.max(0, (spd - 55) / 70)) * wA;
+      const ph = u.fake ? T * 10 + (u.gait || 0) : u._wPh, st = Math.sin(ph) * (2.3 + 1.1 * runK) * wA;
+      const liftA = Math.max(0, Math.sin(ph)) * (0.9 + 1.1 * runK) * wA, liftB = Math.max(0, -Math.sin(ph)) * (0.9 + 1.1 * runK) * wA;
+      const bob = wA > 0.02 ? Math.abs(Math.cos(ph)) * (0.6 + 0.7 * runK) * wA + (1 - wA) * 0.35 * (0.5 + 0.5 * Math.sin(t * 2.2 + (u.gait || 0) * 2)) : 0.35 * (0.5 + 0.5 * Math.sin(t * 2.2 + (u.gait || 0) * 2));   // (2026-12-07, UPGRADES A032: standing troops breathe)
       const skin = kit.skin === 'h' ? SKIN[(u.uid || u.gait * 7 | 0) % 3] : SKIN_OF[kit.skin] || SKIN[0];
       const big = kit.weapon === 'greatsword' || kit.weapon === 'club' ? 1.1 : 1;
       // (rules.charge) before the battle the troops stand in their lines breathing, then hop on the spot as their army roars
@@ -16426,7 +16507,9 @@ const RVB = (() => {
       if (fly) ctx.translate(0, -8 - Math.sin(T * 4 + (u.gait || 0)) * 1.4);
       const pants = kit.body === 'armor' ? '#8E99A8' : kit.body === 'suit' || kit.body === 'suitb' ? '#E8EDF3' : tm.d;
       if (kit.seated) { line(-1.8, 2.5, -4.6, 5.6, 2.6, pants); line(1.8, 2.5, 4.6, 5.6, 2.6, pants); }
-      else if (kit.body !== 'robe') { if (fly) { line(-1.6, 2.5, -3.2, 6.8, 2.6, pants); line(1.6, 2.5, -0.4, 7.2, 2.6, pants); } else { line(-1.6, 2.5, -2.2 + st, 7.4, 2.6, pants); line(1.6, 2.5, 2.2 - st, 7.4, 2.6, pants); } }
+      else if (kit.body !== 'robe') { if (fly) { line(-1.6, 2.5, -3.2, 6.8, 2.6, pants); line(1.6, 2.5, -0.4, 7.2, 2.6, pants); } else { line(-1.6, 2.5, -2.2 + st, 7.4 - liftA, 2.6, pants); line(1.6, 2.5, 2.2 - st, 7.4 - liftB, 2.6, pants); } }
+      // (a runner leans forward from the feet)
+      if (runK > 0.01 && !fly) { ctx.translate(0, 7.4); ctx.rotate(0.16 * runK); ctx.translate(0, -7.4); }
       ctx.translate(0, -bob);
       // the weapon arm's pose: swinging, thrusting, drawn or recoiling
       const sw = u.swing > 0 ? u.swing : 0, lunge = u.lunge || 0, rec = (u.muzzle || 0) * 1.6;
@@ -16437,7 +16520,7 @@ const RVB = (() => {
       else { hx -= rec; wa = al; }
       // back arm, body, head
       const body = kit.body, bc = body === 'armor' ? '#C9D1DB' : body === 'metal' ? '#9AA6B4' : body === 'suit' ? '#EEF2F6' : body === 'suitb' ? '#23262E' : body === 'dark' ? '#23262E' : body === 'fur' ? '#7A5A3A' : body === 'rags' ? '#8C7B62' : tm.c;
-      line(-2.6, -3, -3.4, 0.8, 2.3, body === 'armor' || body === 'metal' ? '#AEB8C5' : bc);
+      line(-2.6, -3, -3.4 - st * 0.45, 0.8 - Math.abs(st) * 0.12, 2.3, body === 'armor' || body === 'metal' ? '#AEB8C5' : bc);
       if (body === 'robe') { ctx.beginPath(); ctx.moveTo(-4.3, -5.2); ctx.lineTo(4.3, -5.2); ctx.lineTo(5.6, 7.6); ctx.quadraticCurveTo(0, 8.6, -5.6, 7.6); ctx.closePath(); }
       else roundRect(ctx, -4.3, -5.4, 8.6, 8.6, 2.6);
       ctx.fillStyle = bc; ctx.fill(); ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.stroke();

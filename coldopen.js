@@ -167,6 +167,9 @@ class ColdOpen {
     ctx.globalCompositeOperation = 'source-over';
   }
   bars(f) {
+    // (2026-12-08, Rellz: "remove black bars that come in the intro"; as Territory Clash did on 2026-11-21) no letterbox bars:
+    // the slow motion keeps its grade and its blue cast instead
+    if (!this.o.bars) return;
     const { ctx, W, H } = this, k = sm((f - 0.30) / 0.1) * (1 - sm((f - AFTER) / 0.06)), h = H * 0.075 * k;
     if (h < 0.5) return;
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, h); ctx.fillRect(0, H - h, W, h);
@@ -209,8 +212,9 @@ class ColdOpen {
     ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.5; ctx.fillStyle = '#4A7FB0'; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     this.split(Math.round((5 + 6 * u) * (W / 1080)));
-    // tape tracking: bright noisy bands rolling up the screen, and the bottom edge torn
-    for (let b = 0; b < 2; b++) {
+    // tape tracking: bright noisy bands rolling up the screen, and the bottom edge torn (2026-12-08: off unless o.tape: the dark
+    // bands, the torn edge and the scanlines read as black bars over the intro)
+    if (this.o.tape) for (let b = 0; b < 2; b++) {
       const by = ((1 - ((f * (3 + b * 2.3) + b * 0.37) % 1)) * (H * 1.2)) - H * 0.1, bh = H * (0.018 + 0.02 * b);
       ctx.globalAlpha = 0.5; ctx.drawImage(this.grain, (j * 37) % 128, 0, 128, 16, 0, by, W, bh);
       ctx.globalAlpha = 0.25; ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, by + bh * 0.4, W, bh * 0.15);
@@ -219,10 +223,10 @@ class ColdOpen {
       const sh = (hash(j, b + 11) - 0.5) * 30 * (W / 1080), y0 = Math.max(0, Math.round(by - bh)), y1 = Math.min(H, Math.round(by + bh));
       if (y1 - y0 > 2) { const t = this.tmp.getContext('2d'); t.setTransform(1, 0, 0, 1, 0, 0); t.globalCompositeOperation = 'source-over'; t.globalAlpha = 1; t.clearRect(0, y0, W, y1 - y0); t.drawImage(ctx.canvas, 0, y0, W, y1 - y0, 0, y0, W, y1 - y0); ctx.drawImage(this.tmp, 0, y0, W, y1 - y0, sh, y0, W, y1 - y0); }
     }
-    { const th = H * 0.03; ctx.globalAlpha = 0.6; ctx.drawImage(this.grain, (j * 53) % 128, 128, 128, 20, -20, H - th, W + 40, th); ctx.globalAlpha = 1; }
-    // scanlines
-    ctx.fillStyle = 'rgba(0,0,0,0.16)'; const step = Math.max(3, Math.round(H / 480));
-    for (let y = (j % 2) * step / 2; y < H; y += step) ctx.fillRect(0, y, W, step / 2);
+    if (this.o.tape) { const th = H * 0.03; ctx.globalAlpha = 0.6; ctx.drawImage(this.grain, (j * 53) % 128, 128, 128, 20, -20, H - th, W + 40, th); ctx.globalAlpha = 1;
+      // scanlines
+      ctx.fillStyle = 'rgba(0,0,0,0.16)'; const step = Math.max(3, Math.round(H / 480));
+      for (let y = (j % 2) * step / 2; y < H; y += step) ctx.fillRect(0, y, W, step / 2); }
     if (f > EXIT) this.exit(f, j);
   }
   // the way out: the picture rushes away into a zoom tunnel, lightning cracks down, a white flash into the face-off

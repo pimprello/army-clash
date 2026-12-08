@@ -30,6 +30,7 @@ const NOTCH = !!(require('./rules.json').ui || {}).notch;
 const chronicle = require('./chronicle.js');
 const Music = require('./music.js');
 const Commentary = require('./commentary.js');
+const Titans = require('./titans.js');
 const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, prompts (looks and sound only)
 const Ambience = require('./ambience.js');   // (2026-12-02) the quiet sound of the place under the music: sea, wind, forest, fire...
 const Master = require('./master.js');   // (2026-12-02) the finishing pass for the sound: -14 LUFS, true peak, AAC 384k
@@ -324,7 +325,7 @@ async function main() {
   const CALM = VID.calmCam && VID.calmCam.on ? { slow: VID.calmCam.slow ?? 0.5, focus: !!VID.calmCam.focus } : null;
   // (the long battle: the pacing may hold the fighting back harder, down to rules.long.one.army.paceSlowest of its speed instead of
   // 15%, so a war of several minutes isn't over in two)
-  const pacing = Object.assign(OUTRO ? { outroSecs: OUTRO, pace: VID.pace !== false && (LONG1 ? { slowest: LA1.paceSlowest ?? 0.05, gain: LA1.paceGain ?? 3 } : true) } : {}, VID.smooth ? { smooth: true } : {}, CALM ? { calmCam: CALM } : {}, VID.steadyCam && VID.steadyCam.on ? { steadyCam: true } : {} /* (2026-11-29: engine.js Director) */, (rules.ui || {}).tidy ? { tidy: true } : {}, (JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).ui || {}).inside ? { inside: true } : {});
+  const pacing = Object.assign(OUTRO ? { outroSecs: OUTRO, pace: VID.pace !== false && (LONG1 ? { slowest: LA1.paceSlowest ?? 0.05, gain: LA1.paceGain ?? 3 } : true) } : {}, VID.smooth ? { smooth: true } : {}, CALM ? { calmCam: CALM } : {}, VID.steadyCam && VID.steadyCam.on ? { steadyCam: true } : {} /* (2026-11-29: engine.js Director) */, (rules.ui || {}).tidy ? { tidy: true } : {}, (JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).ui || {}).inside ? { inside: true } : {}, VID.backdrop && VID.backdrop.on !== false ? { backdrop: VID.backdrop } : {} /* (2026-12-08: the living backdrop, engine.js drawBackdrop) */);
   const UIL = (rules.ui && rules.ui.layout) || 1; // 2 = the Shorts-safe layout (scoreboard on top, tribes strip above YouTube's title)
   // (the long battle) both armies, about three times a Short's, come in waves (engine.js longWaves)
   let LTOPK = 1;   // (the long battle's sizing: the top army's share, so the two sizes meet in the middle and the total stays the same)
@@ -773,6 +774,33 @@ async function main() {
   }
   const OFF = PRE + CH_S;
   const pkCalls = [], pkCrowd = [];
+  // (2026-12-08, Rellz: "create a sound profile for all titans ... in army clash ... they can talk") the titans talk: a speech bubble
+  // over the titan and its own voice (titans.js, sfx/titans/): the first titan to strike taunts, one that has crushed three boasts,
+  // one at half health shrugs it off, a falling one has its last words. At most rules.titanVoices.max lines a video, gap seconds
+  // apart, one character at a time; the narrator makes way. Looks and sound only.
+  const TVR = rules.titanVoices || {}, talkList = [];
+  const TT = TVR.on === false ? null : Titans.talker({ font: (sz, w = 800) => `${w} ${sz}px ${RVB.FONT || 'sans-serif'}`, max: LONG1 ? (TVR.longMax ?? 10) : (TVR.max ?? 3), gap: LONG1 ? (TVR.longGap ?? 18) : (TVR.gap ?? 7), from: TVR.from ?? 1.5 });
+  // (the titans' speech bubbles: the world's own words, over the bars and names, under the screen's UI; in the long too)
+  game.drawWorldTop = c => { if (TT) TT.draw(c, game.fightT, u => ({ x: u.x, y: u.y - (u.r || 20) * 0.95, r: u.r || 20 }), RS); };
+  const tSaid = { taunt: 0, kill: 0, hurt: 0, fall: 0 }, tCap = { taunt: 1, kill: 1, hurt: 1, fall: 2 }, tDead = new Set(), CLRq = rules.cliffhanger || {};
+  const titanTalk = (i) => {
+    if (!TT || game.phase !== 'fight') return;
+    const T = game.fightT, q = finale ? finale.t - (CLRq.lead ?? 0.5) : null, cap = m => LONG1 ? 99 : tCap[m];
+    const sayIt = (u, m, who = u.type) => {
+      if (tSaid[m] >= cap(m)) return false;
+      const r = TT.say(u, who, m, T, (u.uid || 0) * 7 + (bseed % 97), LONG1 ? null : q); if (!r) return false;
+      tSaid[m]++; console.log(`Titan: ${who} ${m} at ${T.toFixed(1)} s: ${r.text}`); talkList.push({ t: (i + 1) / FPS + OFF, file: r.file, len: r.len, pan: (u.x - (AR.x + AR.w / 2)) / 700 });
+      return true;
+    };
+    for (const u of game.units) {
+      if (u.team > 2 || !RVB.isTitan(u.type) || !Titans.has(u.type)) continue;
+      if (u.dead) { if (!tDead.has(u)) { tDead.add(u); sayIt({ x: u.x, y: u.y, r: u.r, uid: u.uid, dead: true }, 'fall', u.type); } continue; }
+      if (TT.busy(T)) return;
+      if (!u._tk && (u.swing > 0 || (u.muzzle || 0) > 0.3 || (u.lunge || 0) > 0.1)) { u._tk = 1; if (sayIt(u, 'taunt')) return; }
+      if ((u.kills || 0) >= 3 && !u._kk) { u._kk = 1; if (sayIt(u, 'kill')) return; }
+      if (u.hp < u.max * 0.5 && !u._hk) { u._hk = 1; if (sayIt(u, 'hurt')) return; }
+    }
+  };
   // (2026-11-28, Rellz: "make the videos funnier ... prompts with context ... viewer retention") the fun layer (fun.js, the same in
   // all three games): comic captions with cartoon stings on big moments, reaction faces, a hidden golden duck to spot, and two
   // context prompts (find the duck; still sure about your pick?). Looks and sound only.
@@ -910,6 +938,7 @@ async function main() {
       if (ev.type === 'mk') { if (typeof FUN !== 'undefined' && FUN) FUN.sting((i + 1) / FPS + off, ev.n >= 4 ? 'airhorn' : 'impact', ev.n >= 4 ? 0.2 : 0.26); continue; }   // (2026-12-06: a multi-kill's sting)
       synth.play(ev, (i + 1) / FPS + off);
     }
+    titanTalk(i);
     if (landOutro == null && game.phase !== 'fight') landOutro = (i + 1) / FPS + off;   // (the long's landscape layout hands back here)
     if (PK && game.phase !== 'fight' && pkEndAt == null && game.fightT > 1) { pkEndAt = (i + 1) / FPS + off; pkCalls.push({ t: pkEndAt, kind: 'end' }); }
     if (mtr) mtr.frame((i + 1) / FPS + off, game);
@@ -932,7 +961,7 @@ async function main() {
   if (FUN) for (const [st0, nm, gn] of bcStings) FUN.sting(st0, nm, gn);   // (the long battle's chapter and result stings)
   if (PK && (PK.commentator !== false || PK.crowd !== false)) {
     const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: OFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5),
-      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: LONG1 ? (LG1.calls ?? 7) : PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6,
+      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: LONG1 ? (LG1.calls ?? 7) : PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6, talk: talkList, talkGain: TVR.gain ?? 1,
       ...(GEN ? { lines: 'general', bus: vBus, fade: GEN.fade || [0.04, 0.25], wet: GEN.wet ?? 0.22, soft: !!GEN.soft, beat: mp && GEN.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
     if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
     console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);

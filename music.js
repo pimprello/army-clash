@@ -13,6 +13,8 @@
 'use strict';
 
 const TAU = Math.PI * 2;
+// PolyBLEP: the correction that takes the click out of a waveform's jump (t: phase 0..1, dt: phase step per sample)
+function blep(t, dt) { if (dt <= 0) return 0; if (t < dt) { t /= dt; return t + t - t * t - 1; } if (t > 1 - dt) { t = (t - 1) / dt; return t * t + t + t + 1; } return 0; }
 
 // (human) a fixed hash of two numbers to 0..1: the little timing and loudness wobbles of a real player, without using the dice
 function hash2(a, b) { let h = (Math.floor(a * 9973) * 374761393 + Math.floor(b * 7919) * 668265263) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
@@ -152,8 +154,10 @@ class Bus {
       let x = 0;
       for (let v = 0; v < V; v++) {
         ph[v] += inc[v] * vb; if (ph[v] >= 1) ph[v] -= 1;
-        const p1 = ph[v];
-        x += w === 'saw' ? 2 * p1 - 1 : w === 'sq' ? (p1 < 0.5 ? 1 : -1) : w === 'tri' ? 1 - 4 * Math.abs(p1 - 0.5)
+        const p1 = ph[v], dt = inc[v] * vb;
+        // (2026-12-08, Rellz: "improve music quality") the saw and the square are band-limited (PolyBLEP): no more fizzing, aliased
+        // overtones folding back down, which is what made the old leads and pads sound cheap and harsh
+        x += w === 'saw' ? 2 * p1 - 1 - blep(p1, dt) : w === 'sq' ? (p1 < 0.5 ? 1 : -1) + blep(p1, dt) - blep((p1 + 0.5) % 1, dt) : w === 'tri' ? 1 - 4 * Math.abs(p1 - 0.5)
           : w === 'organ' ? (Math.sin(TAU * p1) + 0.5 * Math.sin(TAU * 2 * p1) + 0.3 * Math.sin(TAU * 3 * p1) + 0.15 * Math.sin(TAU * 4 * p1)) * 0.6
           : w === 'soft' ? Math.sin(TAU * p1) + 0.18 * Math.sin(TAU * 3 * p1) + 0.06 * Math.sin(TAU * 5 * p1) : Math.sin(TAU * p1);
       }
@@ -422,11 +426,34 @@ function render(p, { sr, dur, cues }) {
     if (k < 3) B.taiko(t, 0.2, r, 66);
   });
   B.fx(beat, HU ? 1.15 : 1);
+  polish(B.L, B.R, sr);
   // level: the same loudness whatever the style (about the old soundtrack's), then soft-limited
   let ss = 0, nn = 0; for (let i = Math.floor(drop * sr); i < Math.min(len, Math.floor(fin * sr)); i += 4) { ss += B.L[i] * B.L[i] + B.R[i] * B.R[i]; nn += 2; }
   const g = nn ? Math.min(4, 0.11 / Math.max(1e-4, Math.sqrt(ss / nn))) : 1;
   for (let i = 0; i < len; i++) { B.L[i] = Math.tanh(B.L[i] * g * 1.2) / 1.2; B.R[i] = Math.tanh(B.R[i] * g * 1.2) / 1.2; }
   return { L: B.L, R: B.R, drop, fin };
+}
+
+// (2026-12-08, Rellz: "improve music quality") the soundtrack's own finishing: the rumble below 32 Hz out, the low end kept in the
+// middle (below 140 Hz the two sides are made one, so the bass is solid on phones), a little more width above it, a gentle glue
+// compressor so the parts sit together, a soft top (a shelf above 9 kHz takes the edge off the synths) and tape-like warmth
+function polish(L, R, sr) {
+  const n = L.length, hp = Math.exp(-TAU * 32 / sr), lo = 1 - Math.exp(-TAU * 140 / sr), hi = 1 - Math.exp(-TAU * 9000 / sr);
+  let hl = 0, hr = 0, yl = 0, yr = 0, ll = 0, lr = 0, tl = 0, tr2 = 0, env = 0;
+  const atk = 1 - Math.exp(-1 / (0.01 * sr)), rel = 1 - Math.exp(-1 / (0.25 * sr));
+  let pk = 0; for (let i = 0; i < n; i += 8) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
+  const thr = Math.max(1e-4, pk * 0.4);
+  for (let i = 0; i < n; i++) {
+    let l = L[i], r = R[i];
+    yl = hp * (yl + l - hl); hl = l; l = yl; yr = hp * (yr + r - hr); hr = r; r = yr;          // high-pass 32 Hz
+    ll += (l - ll) * lo; lr += (r - lr) * lo;                                                  // the low band, each side
+    const lowM = (ll + lr) / 2, sl = l - ll, sr2 = r - lr, m = (sl + sr2) / 2, d = (sl - sr2) / 2 * 1.15;
+    l = lowM + m + d; r = lowM + m - d;                                                        // mono lows, a touch wider above
+    tl += (l - tl) * hi; tr2 += (r - tr2) * hi; l = tl * 0.35 + l * 0.65; r = tr2 * 0.35 + r * 0.65;   // a soft top
+    const a = Math.max(Math.abs(l), Math.abs(r)); env += (a - env) * (a > env ? atk : rel);
+    const g = env > thr ? Math.pow(thr / env, 1 - 1 / 2.2) : 1;                                // 2.2:1 glue
+    L[i] = Math.tanh(l * g * 1.15) / 1.15; R[i] = Math.tanh(r * g * 1.15) / 1.15;
+  }
 }
 
 // the beat punches for the camera: how much to zoom in at this moment of the video (render.js turns it on for the climax)

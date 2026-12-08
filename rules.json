@@ -1,4 +1,5 @@
 {
+  "titanVoices": {"on": true, "max": 3, "gap": 7, "gain": 1, "longMax": 10, "longGap": 18},
   "brand": {"on": true, "top": "#1E5A9E", "mid": "#123E70", "bottom": "#081A33", "rays": 0.045},
   "teamPairs": [
     {
@@ -2149,8 +2150,9 @@
     "duelStart": {
       "on": true,
       "hp": 2,
-      "secs": 6,
-      "cap": 10
+      "secs": 7,
+      "cap": 11,
+      "minSecs": 7
     }
   },
   "modes": {
@@ -2268,6 +2270,7 @@
     "grain": 3
   },
   "video": {
+    "backdrop": {"on": true, "brand": 0.62, "lights": 16},
     "fightSeconds": 60,
     "outroSeconds": 3,
     "pace": true,
