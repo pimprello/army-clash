@@ -123,6 +123,8 @@ RVB.ATMOS = rules.atmos && rules.atmos.on !== false && process.env.ATMOS !== '0'
 // (rules.life, 2026-12-06) the living world over the battlefield: birds and their shadows, butterflies, leaves, embers, sand, bats,
 // fireflies, seeds, motes, mist, rain rings... (life.js, the same in all three games; looks only, its own dice), made for each
 // battle from its map the first time it is drawn (the picks' own snow isn't doubled; rain brings rings on the ground)
+// (2026-12-08) lava that looks real (lava.js, the same file as Tower Clash's): engine.js drawLavaField / drawLavaOver; rules.video.lava false = the old flat look
+RVB.LAVA = (rules.video || {}).lava !== false ? require('./lava.js') : null;
 RVB.LIFE = rules.life && rules.life.on !== false && process.env.LIFE !== '0' ? (L => game => L.create((seed ^ (game.seed >>> 0)) >>> 0, Object.assign({}, rules.life, { map: game.opts.map, wind: RVB.ATMOS && RVB.ATMOS.wind, drop: game.pkWx === 'snow' ? ['snow'] : [], add: game.pkWx === 'rain' || game.weather === 'rain' ? ['ripples'] : [] })))(require('./life.js')) : null;
 const pick = RVB.rng(seed ^ 0x5bd1e995);
 function weighted(list) {
@@ -497,7 +499,7 @@ async function main() {
     rainbow: EGR.rainbow, scale: EGR.scale ?? 1.15, T: SECS + 6, rs: RS, font: (sz, w = 800) => `${w} ${sz}px ${RVB.FONT || 'sans-serif'}`,
     // (where an egg counts as seen: the part of the frame every phone shows; in the long, the battlefield's window)
     area: LONG1 ? { x0: AR.x + 8, y0: AR.y - 90 + 8, x1: AR.x + AR.w - 8, y1: AR.y - 90 + AR.h - 8 } : undefined, column: !LONG1 }, armyEggPlaces(game)));
-  if (EGG) game.eggsDraw = c => EGG.draw(c, game.eggT || 0);
+  if (EGG) game.eggsDraw = c => EGG.draw(c, game.eggT || 0, { hide: (x, y) => game.underLava(x, y) });
   // every troop type in this battle (saved in videos.jsonl, so freshness can pick the troops seen least)
   const unitsAtStart = [...new Set(game.units.filter(u => !RVB.UNIT[u.type].uncounted).map(u => u.type).concat(...(game.waves || []).flat().map(w => w.list || [])))];
   const director = cinematic ? new RVB.Director(game, { seed: bseed, finale }) : null;
@@ -635,7 +637,7 @@ async function main() {
     if (peakT != null) {
       const CT = CO.make({ fps: FPS, seconds: CO_R.seconds || 3.4, rewind: CO_R.rewind !== false });
       const g3 = new RVB.Army(bseed, optsFor(wildMul)); g3.noLate = true; g3.fixedTicks = true; g3.tickAcc = 0; g3.camEv = [];
-      if (EGG) g3.eggsDraw = c => EGG.draw(c, (g3.fightT || 0) + 6, { track: false });   // (the eggs are in the flash-forward too, but it doesn't count as seeing them)
+      if (EGG) g3.eggsDraw = c => EGG.draw(c, (g3.fightT || 0) + 6, { track: false, hide: (x, y) => g3.underLava(x, y) });   // (the eggs are in the flash-forward too, but it doesn't count as seeing them)
       const t0 = Math.max(4, peakT - CT.lead);
       let q = 0; while (g3.phase === 'fight' && g3.fightT < t0 && q < MAXFRAMES * 3) { g3.frame(1 / FPS); g3.sfx.length = 0; q++; }
       // where the action is at the peak (another copy run up to it), so the camera is already heading there

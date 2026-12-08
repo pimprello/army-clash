@@ -6236,12 +6236,19 @@ const RVB = (() => {
         disc(ctx, p.x, p.y, 40 * k, 'rgba(20,6,40,0.8)', 0);
         for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(p.x, p.y, Math.max(1, (34 + i * 10) * k), Math.max(1, (26 + i * 8) * k), t * (2 + i * 0.5), i, i + 4.4); ctx.lineWidth = 5 - i; ctx.strokeStyle = i % 2 ? '#C084FC' : '#7C3AED'; ctx.stroke(); }
       }
-      if (this.ring && this.ring.r) {
+      // (2026-12-08, Rellz: "can you fix this for all not just lava so that it more realistic") sudden death's lava, from both sides
+      // or closing in round the fight as the arena shrinks, drawn like the real thing (lava.js, api.LAVA from render.js): on the
+      // ground under the troops, crusted, glowing at its seams and its front, the ground ahead lit by its heat, troops wading in it;
+      // its smoke, embers and glow go over them (drawLavaOver). Looks only. Without api.LAVA, the old flat look
+      const LV = this.lavaFx();
+      if (LV && ((this.ring && this.ring.r) || (this.lava && this.lava.w > 1))) this.drawLavaField(ctx, LV);
+      else {
+        if (this.ring && this.ring.r) {
         const r = this.ring.r;
         ctx.beginPath(); ctx.rect(AR.x, AR.y, AR.w, AR.h); ctx.arc(cx0, cy0, r, 0, TAU, true); ctx.fillStyle = 'rgba(120,20,10,0.35)'; ctx.fill();
         ctx.beginPath(); ctx.arc(cx0, cy0, r, 0, TAU); ctx.lineWidth = 12; ctx.strokeStyle = '#FF6B3D'; ctx.stroke(); ctx.lineWidth = 4; ctx.strokeStyle = '#FFE27A'; ctx.stroke();
       }
-      if (this.lava && this.lava.w > 1) {
+        if (this.lava && this.lava.w > 1) {
         const w = this.lava.w;
         for (const [x0, sgn] of [[AR.x, 1], [AR.x + AR.w, -1]]) {
           ctx.fillStyle = '#C2410C'; ctx.fillRect(sgn > 0 ? x0 : x0 - w, AR.y, w, AR.h);
@@ -6250,12 +6257,85 @@ const RVB = (() => {
           for (let k = 0; k < 8; k++) { const yy = AR.y + ((k * 131 + t * 40) % AR.h), xx = x0 + sgn * w * (0.3 + 0.4 * ((k * 7) % 5) / 5); disc(ctx, xx, yy, 4 + 2 * Math.sin(t * 5 + k), '#FDE68A', 0); }
         }
       }
+      }
       if (this.mapMech) this.drawMapDyn(ctx);
       this.drawField2(ctx);
+    },
+    lavaFx() { return api.LAVA ? (this._lavaFx || (this._lavaFx = api.LAVA.make((((this.seed >>> 0) || 7) ^ 0x1A7A) >>> 0))) : null; },
+    // the lava's fronts this frame (sudden death): from both sides (lava.w) or round the shrinking arena (ring.r)
+    lavaFronts() {
+      const T = this.fightT, key = `${T}|${this.lava ? this.lava.w : 0}|${this.ring ? this.ring.r : 0}`;
+      if (this._alf && this._alf.key === key) return this._alf;
+      const LV = this.lavaFx(), LA = api.LAVA, o = { key };
+      if (this.lava && this.lava.w > 1) {
+        const w = this.lava.w, amp = clamp(w / 50, 0, 1);
+        o.fL = y => AR.x + w + LV.wobble(y, T, amp); o.fR = y => AR.x + AR.w - w - LV.wobble(y + 977, T + 23, amp);
+        o.L = []; o.R = []; for (let y = AR.y - 24; y <= AR.y + AR.h + 24; y += 8) { o.L.push([o.fL(y), y]); o.R.push([o.fR(y), y]); }
+        o.w = w;
+      }
+      if (this.ring && this.ring.r) {
+        const r = this.ring.r, cx = AR.x + AR.w / 2, cy = AR.y + AR.h / 2;
+        o.ring = { r, cx, cy, pts: LA.frontC(LV, cx, cy, r, T, 1, 8), rAt: a => r + LV.wobbleA(a, T, 1) };
+      }
+      this._alf = o; return o;
+    },
+    drawLavaField(ctx, LV) {
+      const T = this.fightT, F = this.lavaFronts();
+      if (F.ring) {
+        const { r, cx, cy, pts, rAt } = F.ring;
+        const hg = ctx.createRadialGradient(cx, cy, Math.max(0, r - 110), cx, cy, r + 10); hg.addColorStop(0, 'rgba(255,110,30,0)'); hg.addColorStop(1, 'rgba(255,112,32,0.42)');
+        ctx.beginPath(); ctx.arc(cx, cy, r + 10, 0, TAU); ctx.fillStyle = hg; ctx.fill();
+        LV.body(ctx, c => { c.rect(AR.x - 80, AR.y - 80, AR.w + 160, AR.h + 160); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); },
+          { radial: true, x0: cx, y0: cy, r0: Math.max(0, r - 16), r1: r + 420, t: T, fx: 4, fy: 4, rule: 'evenodd', stops: [[0, '#FFA235'], [0.12, '#F26A16'], [0.45, '#C8400E'], [1, '#7A1A06']] });
+        LV.edge(ctx, pts, { closed: true, t: T, k: 1, heat: false });
+        LV.bubbles(ctx, [AR.x, AR.y, AR.w, AR.h], (x, y) => Math.hypot(x - cx, y - cy) > rAt(Math.atan2(y - cy, x - cx)) + 14, { t: T, n: 18 });
+        for (const u of this.units) if (!u.dead && !u.flying) { const d = Math.hypot(u.x - cx, u.y - cy); if (d > rAt(Math.atan2(u.y - cy, u.x - cx)) - 3) LV.wade(ctx, u.x, u.y + (u.r || 10) * 0.32, (u.r || 10) * 0.85, T); }
+      }
+      if (F.L) {
+        for (const [pts, sg] of [[F.L, 1], [F.R, -1]]) {
+          const xw = sg > 0 ? AR.x - 60 : AR.x + AR.w + 60;
+          LV.body(ctx, c => { c.moveTo(xw, AR.y - 60); pts.forEach(p => c.lineTo(p[0], p[1])); c.lineTo(xw, AR.y + AR.h + 60); c.closePath(); },
+            { x0: xw, y0: 0, x1: (sg > 0 ? AR.x + F.w : AR.x + AR.w - F.w) + sg * 16, y1: 0, t: T, fx: 11 * sg, fy: 2, px: sg > 0 ? 0 : 211 });
+          LV.edge(ctx, pts, { nx: sg, ny: 0, t: T, k: 1, id: sg > 0 ? 1 : 2 });
+          LV.bubbles(ctx, sg > 0 ? [AR.x, AR.y, F.w, AR.h] : [AR.x + AR.w - F.w, AR.y, F.w, AR.h], sg > 0 ? (x, y) => x < F.fL(y) - 14 : (x, y) => x > F.fR(y) + 14, { t: T, n: Math.round(4 + 8 * clamp(F.w / 250, 0, 1)), id: sg > 0 ? 1 : 2 });
+        }
+        for (const u of this.units) if (!u.dead && !u.flying && (u.x < F.fL(u.y) + 3 || u.x > F.fR(u.y) - 3)) LV.wade(ctx, u.x, u.y + (u.r || 10) * 0.32, (u.r || 10) * 0.85, T);
+      }
+    },
+    // is this spot of ground under the lava? (the Easter eggs there are hidden: eggs.js hide)
+    underLava(x, y) {
+      if (!this.lavaFx() || !((this.ring && this.ring.r) || (this.lava && this.lava.w > 1))) return false;
+      const F = this.lavaFronts();
+      if (F.ring && Math.hypot(x - F.ring.cx, y - F.ring.cy) > F.ring.rAt(Math.atan2(y - F.ring.cy, x - F.ring.cx)) + 4) return true;
+      return !!(F.L && (x < F.fL(y) - 4 || x > F.fR(y) + 4));
+    },
+    // over the troops: the lava's glow on whatever is near it, its smoke and embers
+    drawLavaOver(ctx) {
+      const LV = this.lavaFx(); if (!LV || !((this.ring && this.ring.r) || (this.lava && this.lava.w > 1))) return;
+      const T = this.fightT, F = this.lavaFronts();
+      ctx.save();
+      if (F.ring) {
+        const { r, cx, cy, pts, rAt } = F.ring;
+        const lg = ctx.createRadialGradient(cx, cy, Math.max(0, r - 110), cx, cy, r + 60); lg.addColorStop(0, 'rgba(255,110,30,0)'); lg.addColorStop(0.65, 'rgba(255,120,40,0.13)'); lg.addColorStop(1, 'rgba(255,110,30,0)');
+        ctx.fillStyle = lg; ctx.fillRect(AR.x, AR.y, AR.w, AR.h);
+        LV.smoke(ctx, pts, { t: T, n: 10 });
+        LV.embers(ctx, [AR.x, AR.y, AR.w, AR.h], (x, y) => Math.hypot(x - cx, y - cy) > rAt(Math.atan2(y - cy, x - cx)), { t: T, n: 26 });
+      }
+      if (F.L) {
+        for (const [pts, sg] of [[F.L, 1], [F.R, -1]]) {
+          const xm = sg > 0 ? AR.x + F.w : AR.x + AR.w - F.w, lg = ctx.createLinearGradient(xm - sg * 90, 0, xm + sg * 110, 0);
+          lg.addColorStop(0, 'rgba(255,110,30,0)'); lg.addColorStop(0.45, 'rgba(255,120,40,0.13)'); lg.addColorStop(1, 'rgba(255,110,30,0)');
+          ctx.fillStyle = lg; ctx.fillRect(Math.min(xm - sg * 90, xm + sg * 110), AR.y, 200, AR.h);
+          LV.smoke(ctx, pts, { t: T, n: 6, k: clamp(F.w / 80, 0, 1), id: sg > 0 ? 1 : 2 });
+          LV.embers(ctx, sg > 0 ? [AR.x, AR.y, F.w, AR.h] : [AR.x + AR.w - F.w, AR.y, F.w, AR.h], sg > 0 ? (x, y) => x < F.fL(y) : (x, y) => x > F.fR(y), { t: T, n: 14, id: sg > 0 ? 1 : 2 });
+        }
+      }
+      ctx.restore();
     },
     // effects over the troops: beams, freeze, weather, night, glitches
     drawOver(ctx) {
       const T = this.fightT, t = this.t;
+      this.drawLavaOver(ctx);   // (2026-12-08: sudden death's lava: its glow, smoke and embers over the troops)
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       for (const b of this.beams) {
         if (T < b.t0) continue;

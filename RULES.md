@@ -5,6 +5,10 @@ Every new video reads `rules.json` when it is made, so a change here applies to 
 ## `titanVoices` (2026-12-08): titans and champions talk
 `on`, `max` (lines a Short, 3), `gap` (seconds between, 7; Tower `tdGap` 4: its boss's lines), `gain` (1), `longMax`/`longGap` (the long battle). The lines and voices are in titans.js; the sounds in sfx/titans/ (sfx/make_titans.py). Looks and sound only.
 
+## `video.lava` (2026-12-08, Army and Tower)
+
+Lava that looks like the real thing (`lava.js`, the same file in both games): crusted plates with glowing seams and open pools of melt drifting with the flow, an incandescent creeping front, the ground ahead lit by its heat, bubbles, troops wading in it, smoke and embers over them. Used for Tower Clash's sudden-death flood, lava river and vents, and Army Clash's sudden-death lava and shrinking arena. On unless `"lava": false`; false brings back the old flat look. Looks only.
+
 ## `video.backdrop` (2026-12-08, Army and Tower) / `video.tilt` (Territory)
 `backdrop`: `on`, `brand` (how much of the channel's own frame lies over the blurred, drifting map, 0.62), `lights` (16 soft lights floating up). `tilt`: [where the top band ends, where the bottom band starts] in frame units ([430, 1470]), or false. Looks only.
 
