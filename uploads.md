@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-08 21:45 | Hold the HILL to Win? Storm Emperor vs Dragon Army 🚩 | White wins | https://youtube.com/shorts/Nr3Jjt735ug |
 | 2026-12-08 17:47 | Can Knights Stop A Tank? 🛡️ | Norway wins | https://youtube.com/shorts/EX_UzkAHQ5E |
 | 2026-12-08 13:53 | Can Undead Legion Survive WALKING CATHEDRAL? ⛪ | Red wins | https://youtube.com/shorts/xkvXG9oLsjY |
 | 2026-12-07 21:45 | The CASTLE Was Alive 😱 | Red wins | https://youtube.com/shorts/wrjRgH_V2C4 |

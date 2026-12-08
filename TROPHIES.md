@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 632 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **KORRIN SKULLTAKER** (DEMON), 15 kills · 2026-12-08 21:45
 - **VEXA THE LUCKY** (WAR RHINO), 17 kills · 2026-12-08 17:47
 - **SABRE-6** (GUNSLINGER), 12 kills · 2026-12-05 13:31
 - **DRAVEN THE LUCKY** (DEMON), 15 kills · 2026-12-04 13:45
@@ -47,7 +48,6 @@ Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **BRAMBLE THE SWIFT** (MINOTAUR), 25 kills · 2026-11-14 18:52
 - **ASHKA IRONHIDE** (BOAR RIDER), 21 kills · 2026-11-14 10:33
 - **ORLOK THE WALL** (JUGGERNAUT), 11 kills · 2026-11-14 08:53
-- **SIRA THE BOLD** (SUN KING), 18 kills · 2026-11-14 01:09
 
 ## Titles earned (rarest first)
 
@@ -77,8 +77,8 @@ Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
-- ACID LEVIATHAN SLAYER: 26
 - SIEGE GOLEM SLAYER: 26
+- ACID LEVIATHAN SLAYER: 27
 - HYDRA SLAYER: 29
 - CYCLOPS SLAYER: 29
 - STORM COLOSSUS SLAYER: 31
@@ -94,7 +94,7 @@ Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 - vampiric: 11
 - wings: 45
-- spellward: 51
+- spellward: 52
 - venom: 96
 - swift: 102
 - spikes: 119
@@ -158,11 +158,11 @@ Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 | Tribe | Battles | Wins | Losses | Kills | Streak | Best streak |
 |---|---|---|---|---|---|---|
-| Mossback Tribe | 31 | 20 | 11 | 1203 | 2 won | 7 |
+| Mossback Tribe | 32 | 20 | 12 | 1206 | 1 lost | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
-| Frostwhisper Tribe | 32 | 15 | 17 | 1367 | 1 won | 4 |
+| Frostwhisper Tribe | 33 | 16 | 17 | 1409 | 2 won | 4 |
+| Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
 | Thornheart Circle | 20 | 15 | 5 | 976 | 2 lost | 6 |
-| Hollowbark Kin | 33 | 14 | 19 | 1171 | 1 lost | 3 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
 | Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
@@ -184,14 +184,15 @@ Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **Frostmere Clan vs Greyfang Clan**: met 7 times, last won by Greyfang Clan
 - **Greyfang Clan vs Order of the Silver Stag**: met 5 times, last won by Greyfang Clan
 - **Glimmerdeep Kin vs Mossback Tribe**: met 5 times, last won by Mossback Tribe
+- **Ashmantle Kin vs Hollowbark Kin**: met 5 times, last won by Hollowbark Kin
 - **Duskwing Tribe vs Hollowbark Kin**: met 5 times, last won by Duskwing Tribe
 - **Silverbough Circle vs Starweave Circle**: met 5 times, last won by Starweave Circle
 - **Frostmere Clan vs Wildbrook Clan**: met 5 times, last won by Wildbrook Clan
 - **Duskwing Tribe vs Frostwhisper Tribe**: met 4 times
-- **Red Hawk Company vs Wildbrook Clan**: met 4 times, last won by Wildbrook Clan
 
 ### Latest from the battlefield
 
+- 2026-12-08 21:45: The Frostwhisper Tribe Take the Ruined Fort (revenge denied · 16th win · 42 kills)
 - 2026-12-08 17:47: The Driftwood Crew Take the Battlefield (3rd win · 37 kills)
 - 2026-12-08 13:53: The Hollow Bell Take the Reactor (revenge denied · 3 wins in a row · 37 kills)
 - 2026-12-07 21:45: The Solar Wing Take the Canyon Pass (5th win · 33 kills)
@@ -201,4 +202,3 @@ Records from 631 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
 - 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
 - 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
-- 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
