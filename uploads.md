@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-08 13:53 | Can Undead Legion Survive WALKING CATHEDRAL? ⛪ | Red wins | https://youtube.com/shorts/xkvXG9oLsjY |
 | 2026-12-07 21:45 | The CASTLE Was Alive 😱 | Red wins | https://youtube.com/shorts/wrjRgH_V2C4 |
 | 2026-12-07 14:04 | The Wolf Pack Hunts Vampires Tonight 🐺 | Olive wins | https://youtube.com/shorts/N-fYT2VqqSY |
 | 2026-12-06 21:31 | DREAM TEAM Battle: Sand Sirens vs Holy Goblins | Magenta wins | https://youtube.com/shorts/6r8bXtR0aAY |

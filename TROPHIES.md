@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 630 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -76,17 +76,17 @@ Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - GLACIER BEHEMOTH SLAYER: 17
 - STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 24
-- SIEGE GOLEM SLAYER: 25
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 26
+- SIEGE GOLEM SLAYER: 26
 - HYDRA SLAYER: 28
 - CYCLOPS SLAYER: 29
 - STORM COLOSSUS SLAYER: 30
 - IRONHORN SLAYER: 32
-- SPIDER QUEEN SLAYER: 36
+- SPIDER QUEEN SLAYER: 37
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
-- MAMMOTH SLAYER: 45
+- MAMMOTH SLAYER: 47
 - TITAN SLAYER: 50
 - GIANT SLAYER: 51
 
@@ -97,7 +97,7 @@ Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - spellward: 51
 - venom: 96
 - swift: 101
-- spikes: 118
+- spikes: 119
 - regen: 124
 
 ## Big moments
@@ -146,7 +146,7 @@ Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - portal: golem: 12
 - portal: wolfrider: 14
 - sudden: boss: 17
-- sudden: ring: 19
+- sudden: ring: 20
 - portal: demon: 21
 - portal: troll: 21
 - sudden: meteors: 27
@@ -174,8 +174,8 @@ Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
 | Highmoor Clan | 20 | 12 | 8 | 660 | 3 won | 7 |
+| Thornwood Company | 20 | 12 | 8 | 590 | 2 lost | 9 |
 | Nightjar Company | 16 | 12 | 4 | 565 | 6 won | 6 |
-| Thornwood Company | 19 | 12 | 7 | 496 | 1 lost | 9 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
 
@@ -192,6 +192,7 @@ Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-08 13:53: The Hollow Bell Take the Reactor (revenge denied · 3 wins in a row · 37 kills)
 - 2026-12-07 21:45: The Solar Wing Take the Canyon Pass (5th win · 33 kills)
 - 2026-12-07 14:04: The Coven of Ash Take the Frozen End (streak ended · 6th win · 27 kills)
 - 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
@@ -201,4 +202,3 @@ Records from 629 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
 - 2026-12-05 13:31: The House of the Gold Dragonfly Take the Battlefield (streak ended · 3rd win · 40 kills)
 - 2026-12-04 21:37: The Stormhorn Tribe Take the Open Plains (12th win · 45 kills)
-- 2026-12-04 17:43: The Mustang Battalion Take the Battlefield (revenge denied · 7th win · 31 kills)
