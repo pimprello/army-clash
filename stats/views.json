@@ -1,5 +1,248 @@
 [
  {
+  "id": "xkvXG9oLsjY",
+  "date": "2026-12-08 13:53",
+  "title": "Can Undead Legion Survive WALKING CATHEDRAL? ⛪",
+  "seed": 3264992734,
+  "slot": 1154,
+  "era": "wild",
+  "map": "moon",
+  "teams": [
+   "MINT",
+   "RED"
+  ],
+  "armies": [
+   "CATHEDRAL",
+   "LEGION"
+  ],
+  "formations": [
+   "echelon",
+   "flanks"
+  ],
+  "troops": [],
+  "hook": "Can Undead Legion Survive WALKING CATHEDRAL? ⛪",
+  "winner": "RED WINS",
+  "cinematic": true,
+  "titleKind": "title",
+  "trophy": {
+   "mvp": {
+    "unit": "LIVING FORTRESS",
+    "kills": 16
+   },
+   "fight": 59.9,
+   "wipeout": true,
+   "left": 0,
+   "titles": [
+    "MAMMOTH SLAYER",
+    "SPIDER QUEEN SLAYER",
+    "MAMMOTH SLAYER",
+    "SIEGE GOLEM SLAYER"
+   ],
+   "mutations": [
+    "spikes"
+   ],
+   "moments": [
+    "sudden:ring"
+   ]
+  },
+  "combat": true,
+  "balKey": "CATHEDRAL|LEGION|classic",
+  "balance": 1.035,
+  "tribes": [
+   {
+    "name": "THORNWOOD COMPANY",
+    "team": 0,
+    "kills": 94,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "STORM TOWER ORDER",
+    "team": 0,
+    "kills": 40,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "THE HOLLOW BELL",
+    "team": 1,
+    "kills": 37,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "THE ROTTING CHOIR",
+    "team": 1,
+    "kills": 29,
+    "wt": 3,
+    "at": 2
+   }
+  ],
+  "winTeam": 1,
+  "story": "revenge",
+  "chron": [
+   "THE HOLLOW BELL TAKE THE REACTOR",
+   "REVENGE DENIED · 3 WINS IN A ROW · 37 KILLS"
+  ],
+  "economy": {
+   "forges": 22,
+   "trades": 3,
+   "merchant": "FLAME CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "cathedral",
+   "giant",
+   "mammoth",
+   "knight",
+   "ogre",
+   "yeti",
+   "soldier",
+   "archer",
+   "healer",
+   "siegegolem",
+   "livingfortress",
+   "spiderqueen",
+   "hydra",
+   "minotaur",
+   "skeleton",
+   "zombie",
+   "drummer",
+   "bastion",
+   "lich",
+   "swordsman",
+   "firearcher",
+   "pikeman",
+   "zerog"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-08T13:54:56Z"
+ },
+ {
+  "id": "wrjRgH_V2C4",
+  "date": "2026-12-07 21:45",
+  "title": "The CASTLE Was Alive 😱",
+  "seed": 2379151011,
+  "slot": 1153,
+  "era": "wild",
+  "map": "canyon",
+  "teams": [
+   "BLUE",
+   "GREEN",
+   "RED"
+  ],
+  "armies": [
+   "KNIGHTS",
+   "ORCS",
+   "ROBOTS"
+  ],
+  "formations": [
+   "block",
+   "echelon"
+  ],
+  "troops": [],
+  "hook": "The CASTLE Was Alive 😱",
+  "winner": "RED WINS",
+  "wild": true,
+  "sides": [
+   "KNIGHTS",
+   "ORCS",
+   "ROBOTS"
+  ],
+  "cinematic": true,
+  "three": true,
+  "titleKind": "title",
+  "trophy": {
+   "mvp": {
+    "unit": "LIVING FORTRESS",
+    "kills": 19
+   },
+   "fight": 51.3,
+   "wipeout": true,
+   "left": 8,
+   "titles": [
+    "MAMMOTH SLAYER",
+    "IRONHORN SLAYER"
+   ],
+   "moments": []
+  },
+  "skins": [
+   null,
+   null,
+   "NEON"
+  ],
+  "combat": true,
+  "balance": [
+   1.107,
+   1.14,
+   0.753
+  ],
+  "tribes": [
+   {
+    "name": "ASH WOLF CLAN",
+    "team": 0,
+    "kills": 9,
+    "wt": 2,
+    "at": 3
+   },
+   {
+    "name": "HOLLOWBARK KIN",
+    "team": 1,
+    "kills": 17,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "SOLAR WING",
+    "team": 2,
+    "kills": 33,
+    "wt": 4,
+    "at": 4
+   }
+  ],
+  "winTeam": 2,
+  "story": "stake",
+  "chron": [
+   "THE SOLAR WING TAKE THE CANYON PASS",
+   "5TH WIN · 33 KILLS"
+  ],
+  "economy": {
+   "forges": 16,
+   "trades": 0,
+   "merchant": "FLAME CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "golem",
+   "ironhorn",
+   "cyclops",
+   "knight",
+   "yeti",
+   "glaciergiant",
+   "stareater",
+   "mammoth",
+   "orc",
+   "demon",
+   "rhino",
+   "livingfortress",
+   "elephant",
+   "robot",
+   "troll",
+   "horsearcher",
+   "lancer",
+   "swordsman",
+   "musketeer"
+  ],
+  "views": 7,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-07T21:45:59Z"
+ },
+ {
   "id": "N-fYT2VqqSY",
   "date": "2026-12-07 14:04",
   "title": "The Wolf Pack Hunts Vampires Tonight 🐺",
@@ -127,818 +370,11 @@
    "hollow",
    "siegegunner"
   ],
-  "views": 0,
-  "likes": 0,
+  "views": 215,
+  "likes": 2,
   "comments": 0,
   "secs": 73,
   "published": "2026-12-07T14:05:36Z"
- },
- {
-  "id": "6r8bXtR0aAY",
-  "date": "2026-12-06 21:31",
-  "title": "DREAM TEAM Battle: Sand Sirens vs Holy Goblins",
-  "seed": 1932013231,
-  "slot": 1151,
-  "era": "wild",
-  "map": "trenches",
-  "teams": [
-   "MAGENTA",
-   "GOLD"
-  ],
-  "armies": [
-   "SAND SIRENS",
-   "HOLY GOBLINS"
-  ],
-  "formations": [
-   "crescent",
-   "crescent"
-  ],
-  "troops": [],
-  "hook": "DREAM TEAM Battle: Sand Sirens vs Holy Goblins",
-  "winner": "MAGENTA WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "SAND SIRENS",
-    "mix": {
-     "blinkblade": 0.55,
-     "siren": 0.33,
-     "traitor": 0.12
-    },
-    "heavy": [
-     "hourglass"
-    ],
-    "base": "siren"
-   },
-   {
-    "name": "HOLY GOBLINS",
-    "mix": {
-     "engineer": 0.64,
-     "royalguard": 0.36
-    },
-    "heavy": [
-     "cathedral"
-    ],
-    "base": "engineer"
-   }
-  ],
-  "cinematic": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "SIEGE GOLEM",
-    "kills": 29
-   },
-   "fight": 60,
-   "left": 3,
-   "titles": [
-    "STORM COLOSSUS SLAYER",
-    "IRONHORN SLAYER"
-   ],
-   "mutations": [
-    "venom"
-   ],
-   "moments": [
-    "sudden:meteors"
-   ]
-  },
-  "combat": true,
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "HOUSE OF THE MOON FOX",
-    "team": 0,
-    "kills": 68,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "GRAVE LANTERN COVEN",
-    "team": 0,
-    "kills": 8,
-    "wt": 2,
-    "at": 2
-   },
-   {
-    "name": "CREW OF THE RED KRAKEN",
-    "team": 1,
-    "kills": 1,
-    "wt": 1,
-    "at": 2
-   },
-   {
-    "name": "MIRE WITCH COVEN",
-    "team": 1,
-    "kills": 9,
-    "wt": 2,
-    "at": 3
-   }
-  ],
-  "winTeam": 0,
-  "story": "revenge",
-  "chron": [
-   "THE HOUSE OF THE MOON FOX TAKE THE TRENCH LINE",
-   "2ND WIN · 68 KILLS"
-  ],
-  "economy": {
-   "forges": 15,
-   "trades": 3,
-   "merchant": "FROST CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "hourglass",
-   "ironhorn",
-   "siegegolem",
-   "mammoth",
-   "yeti",
-   "blinkblade",
-   "traitor",
-   "cathedral",
-   "spiderqueen",
-   "bonecolossus",
-   "stormcolossus",
-   "royalguard",
-   "minotaur",
-   "ogre",
-   "pyro"
-  ],
-  "views": 7,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-06T21:32:53Z"
- },
- {
-  "id": "o9mthLERlu8",
-  "date": "2026-12-06 17:34",
-  "title": "The Smaller Army Did WHAT? 😳",
-  "seed": 2243238,
-  "slot": 1150,
-  "era": "fantasy",
-  "map": "beach",
-  "teams": [
-   "BLUE",
-   "RED"
-  ],
-  "armies": [
-   "STAREATER",
-   "PHOENIX"
-  ],
-  "formations": [
-   "columns",
-   "block"
-  ],
-  "troops": [],
-  "hook": "The Smaller Army Did WHAT? 😳",
-  "winner": "BLUE WINS",
-  "cinematic": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "PHOENIX",
-    "kills": 18
-   },
-   "fight": 46.7,
-   "wipeout": true,
-   "left": 13,
-   "titles": [
-    "COLOSSUS SLAYER",
-    "GIANT SLAYER"
-   ],
-   "moments": [
-    "possess:phoenix",
-    "portal:golem"
-   ]
-  },
-  "mode": "hill",
-  "combat": true,
-  "balKey": "STAREATER|PHOENIX|hill",
-  "balance": 2.162,
-  "tribes": [
-   {
-    "name": "GLOOMCAP CIRCLE",
-    "team": 0,
-    "kills": 28,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "FROSTWHISPER TRIBE",
-    "team": 0,
-    "kills": 39,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "GLIMMERDEEP KIN",
-    "team": 1,
-    "kills": 25,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "ASHMANTLE KIN",
-    "team": 1,
-    "kills": 30,
-    "wt": 3,
-    "at": 3
-   }
-  ],
-  "winTeam": 0,
-  "story": "revenge",
-  "chron": [
-   "THE FROSTWHISPER TRIBE TAKE THE TREASURE COVE",
-   "REVENGE DENIED · 15TH WIN · 39 KILLS"
-  ],
-  "economy": {
-   "forges": 22,
-   "trades": 3,
-   "merchant": "STORM CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "stareater",
-   "siegegolem",
-   "acidwyrm",
-   "yeti",
-   "ogre",
-   "imp",
-   "skeleton",
-   "warlock",
-   "phoenix",
-   "glaciergiant",
-   "giant",
-   "bonecolossus",
-   "minotaur",
-   "wizard",
-   "elf",
-   "frostwitch",
-   "pulsar",
-   "assassin",
-   "ninja",
-   "vampire",
-   "gunslinger",
-   "shaman",
-   "bomber",
-   "necromancer",
-   "valkyrie"
-  ],
-  "views": 4,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-06T17:35:32Z"
- },
- {
-  "id": "25ry1CyqX3U",
-  "date": "2026-12-06 13:38",
-  "title": "3 Armies, Only 1 SURVIVES 💀",
-  "seed": 4277695562,
-  "slot": 1149,
-  "era": "wild",
-  "map": "canyon",
-  "teams": [
-   "LIME",
-   "SKY",
-   "MAGENTA"
-  ],
-  "armies": [
-   "SOLAR DOCTORS",
-   "EYE SANDMEN",
-   "OMEGA GHOSTS"
-  ],
-  "formations": [
-   "wedge",
-   "line"
-  ],
-  "troops": [],
-  "hook": "3 Armies, Only 1 SURVIVES 💀",
-  "winner": "MAGENTA WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "SOLAR DOCTORS",
-    "mix": {
-     "assassin": 0.61,
-     "plaguedoctor": 0.29,
-     "oracle": 0.1
-    },
-    "heavy": [
-     "unmaker",
-     "deathknight"
-    ],
-    "base": "assassin"
-   },
-   {
-    "name": "EYE SANDMEN",
-    "mix": {
-     "sandman": 0.58,
-     "bombrats": 0.31,
-     "traitor": 0.11
-    },
-    "heavy": [
-     "unmaker",
-     "thronewalker"
-    ],
-    "base": "sandman"
-   },
-   {
-    "name": "OMEGA GHOSTS",
-    "mix": {
-     "ghostknight": 0.57,
-     "hollow": 0.35,
-     "werewolf": 0.08
-    },
-    "heavy": [],
-    "base": "hollow"
-   }
-  ],
-  "cinematic": true,
-  "three": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "GLACIER BEHEMOTH",
-    "kills": 12
-   },
-   "fight": 60,
-   "left": 3,
-   "titles": [
-    "SIEGE GOLEM SLAYER",
-    "KNIGHT SLAYER",
-    "THRONE WALKER SLAYER",
-    "STORM COLOSSUS SLAYER"
-   ],
-   "mutations": [
-    "swift"
-   ],
-   "moments": []
-  },
-  "skins": [
-   "LAVA",
-   null,
-   "TOXIC"
-  ],
-  "combat": true,
-  "balance": [
-   0.549,
-   0.955,
-   1.496
-  ],
-  "tribes": [
-   {
-    "name": "THE SILENT MILE",
-    "team": 0,
-    "kills": 40,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "CIPHER COHORT",
-    "team": 1,
-    "kills": 12,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "CHERRY STORM SCHOOL",
-    "team": 2,
-    "kills": 37,
-    "wt": 3,
-    "at": 3
-   }
-  ],
-  "winTeam": 2,
-  "story": "stake",
-  "chron": [
-   "THE CHERRY STORM SCHOOL TAKE THE CANYON PASS",
-   "3RD WIN · 37 KILLS"
-  ],
-  "economy": {
-   "forges": 18,
-   "trades": 0,
-   "merchant": "VENOM CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "unmaker",
-   "deathknight",
-   "mammoth",
-   "glaciergiant",
-   "stormcolossus",
-   "assassin",
-   "goliath",
-   "minotaur",
-   "thronewalker",
-   "spiderqueen",
-   "livingfortress",
-   "treant",
-   "traitor",
-   "sandman",
-   "bombrat",
-   "magmacolossus",
-   "siegegolem",
-   "werewolf",
-   "ghostknight",
-   "yeti",
-   "hollow",
-   "stormcaller"
-  ],
-  "views": 13,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-06T13:39:06Z"
- },
- {
-  "id": "cSaI53m7UsI",
-  "date": "2026-12-05 21:31",
-  "title": "Golden Pirates vs Frost Pirates 🪞",
-  "seed": 2003385953,
-  "slot": 1148,
-  "era": "pirate",
-  "map": "jungle",
-  "teams": [
-   "SWEDEN",
-   "DENMARK"
-  ],
-  "armies": [
-   "BUCCANEERS",
-   "BUCCANEERS"
-  ],
-  "formations": [
-   "line",
-   "columns"
-  ],
-  "troops": [],
-  "hook": "Golden Pirates vs Frost Pirates 🪞",
-  "winner": "DENMARK WINS",
-  "cinematic": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "GLACIER BEHEMOTH",
-    "kills": 12
-   },
-   "fight": 60,
-   "left": 3,
-   "titles": [
-    "IRONHORN SLAYER",
-    "IRONHORN SLAYER"
-   ],
-   "mutations": [
-    "venom"
-   ],
-   "moments": []
-  },
-  "mode": "mirror",
-  "skins": [
-   "GOLDEN",
-   "FROST"
-  ],
-  "combat": true,
-  "balKey": "BUCCANEERS|BUCCANEERS|mirror",
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "CREW OF THE IRON ANCHOR",
-    "team": 0,
-    "kills": 25,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "REEFJAW CREW",
-    "team": 0,
-    "kills": 10,
-    "wt": 3,
-    "at": 1
-   },
-   {
-    "name": "CREW OF THE GOLDEN PARROT",
-    "team": 1,
-    "kills": 27,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "CREW OF THE SEA WOLF",
-    "team": 1,
-    "kills": 10,
-    "wt": 2,
-    "at": 1
-   }
-  ],
-  "winTeam": 1,
-  "story": "streak",
-  "chron": [
-   "THE CREW OF THE GOLDEN PARROT TAKE THE BATTLEFIELD",
-   "3 WINS IN A ROW · 27 KILLS"
-  ],
-  "economy": {
-   "forges": 16,
-   "trades": 5,
-   "merchant": "FROST CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "cannon",
-   "ironhorn",
-   "golem",
-   "glaciergiant",
-   "juggernaut",
-   "pirate",
-   "musketeer",
-   "treant",
-   "spearman",
-   "drummer",
-   "berserker",
-   "medicdrone"
-  ],
-  "views": 4,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-05T21:32:15Z"
- },
- {
-  "id": "RlN8HYrwVA8",
-  "date": "2026-12-05 17:49",
-  "title": "TIME Stopped Mid-Battle ⏸️",
-  "seed": 938957111,
-  "slot": 1147,
-  "era": "wild",
-  "map": "enchanted",
-  "teams": [
-   "AMBER",
-   "NAVY"
-  ],
-  "armies": [
-   "WILD MIRRORS",
-   "DREAD 3D CREW"
-  ],
-  "formations": [
-   "echelon",
-   "flanks"
-  ],
-  "troops": [],
-  "hook": "TIME Stopped Mid-Battle ⏸️",
-  "winner": "AMBER WINS",
-  "wild": true,
-  "clickbait": true,
-  "sides": [
-   {
-    "name": "WILD MIRRORS",
-    "mix": {
-     "mirrorknight": 0.62,
-     "oracle": 0.29,
-     "turtle": 0.09
-    },
-    "heavy": [],
-    "base": "oracle"
-   },
-   {
-    "name": "DREAD 3D CREW",
-    "mix": {
-     "mr3d": 0.6,
-     "plaguedoctor": 0.4
-    },
-    "heavy": [
-     "deathknight"
-    ],
-    "base": "plaguedoctor"
-   }
-  ],
-  "cinematic": true,
-  "titleKind": "clickbait",
-  "trophy": {
-   "mvp": {
-    "unit": "PLAGUE DOCTOR",
-    "kills": 2
-   },
-   "fight": 50.4,
-   "wipeout": true,
-   "left": 14,
-   "titles": [
-    "KNIGHT SLAYER"
-   ],
-   "moments": [
-    "extinct:AMBER"
-   ]
-  },
-  "mode": "heroes",
-  "heroes": 1,
-  "skins": [
-   "TOXIC",
-   null
-  ],
-  "combat": true,
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "CREW OF THE BONE COMPASS",
-    "team": 0,
-    "kills": 5,
-    "wt": 1,
-    "at": 2
-   },
-   {
-    "name": "HIGHMOOR CLAN",
-    "team": 0,
-    "kills": 4,
-    "wt": 2,
-    "at": 2
-   },
-   {
-    "name": "MOONFANG TRIBE",
-    "team": 1,
-    "kills": 7,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "STORMSAIL CREW",
-    "team": 1,
-    "kills": 5,
-    "wt": 1,
-    "at": 1
-   }
-  ],
-  "winTeam": 0,
-  "story": "streak",
-  "chron": [
-   "THE CREW OF THE BONE COMPASS TAKE THE CRYSTAL GROVE",
-   "4 WINS IN A ROW · 5 KILLS"
-  ],
-  "economy": {
-   "forges": 15,
-   "trades": 3
-  },
-  "seconds": 72.43,
-  "units": [
-   "elephant",
-   "bonecolossus",
-   "hydra",
-   "ironhorn",
-   "mirrorknight",
-   "turtle",
-   "rhino",
-   "troll",
-   "deathknight",
-   "mr3d",
-   "plaguedoctor",
-   "horsearcher"
-  ],
-  "views": 1,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-05T17:50:56Z"
- },
- {
-  "id": "6XnHUTQXx1I",
-  "date": "2026-12-05 13:31",
-  "title": "Cowboys vs Space Army: Who Wins? 🚀",
-  "seed": 2097477770,
-  "slot": 1146,
-  "era": "wild",
-  "map": "galaxy",
-  "teams": [
-   "NETHERLANDS",
-   "BELGIUM"
-  ],
-  "armies": [
-   "OUTLAW GANG",
-   "SPACE TROOPS"
-  ],
-  "formations": [
-   "block",
-   "echelon"
-  ],
-  "troops": [],
-  "hook": "Cowboys vs Space Army: Who Wins? 🚀",
-  "winner": "NETHERLANDS WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "OUTLAW GANG",
-    "mix": {
-     "gunslinger": 0.7,
-     "rifleman": 0.3
-    },
-    "heavy": [],
-    "base": "gunslinger"
-   },
-   {
-    "name": "SPACE TROOPS",
-    "mix": {
-     "trooper": 0.7,
-     "drone": 0.3
-    },
-    "heavy": [],
-    "base": "trooper"
-   }
-  ],
-  "cinematic": true,
-  "titleKind": "special",
-  "trophy": {
-   "mvp": {
-    "unit": "GUNSLINGER",
-    "kills": 12,
-    "name": "SABRE-6",
-    "title": "HYDRA SLAYER"
-   },
-   "fight": 49.4,
-   "wipeout": true,
-   "left": 19,
-   "titles": [
-    "ELEPHANT SLAYER",
-    "GLACIER BEHEMOTH SLAYER",
-    "HYDRA SLAYER",
-    "TITAN SLAYER",
-    "HYDRA SLAYER"
-   ],
-   "mutations": [
-    "swift"
-   ],
-   "moments": [
-    "extinct:NETHERLANDS"
-   ]
-  },
-  "mode": "hill",
-  "skins": [
-   null,
-   "FROST"
-  ],
-  "combat": true,
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "RUM BARREL CREW",
-    "team": 0,
-    "kills": 12,
-    "wt": 3,
-    "at": 2
-   },
-   {
-    "name": "HOUSE OF THE GOLD DRAGONFLY",
-    "team": 0,
-    "kills": 40,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "PULSAR WING",
-    "team": 1,
-    "kills": 4,
-    "wt": 2,
-    "at": 2
-   },
-   {
-    "name": "BRIGHTWATER TRIBE",
-    "team": 1,
-    "kills": 3,
-    "wt": 0,
-    "at": 2
-   }
-  ],
-  "winTeam": 0,
-  "story": "streak",
-  "chron": [
-   "THE HOUSE OF THE GOLD DRAGONFLY TAKE THE BATTLEFIELD",
-   "STREAK ENDED · 3RD WIN · 40 KILLS"
-  ],
-  "economy": {
-   "forges": 16,
-   "trades": 4,
-   "merchant": "FROST CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "siegegolem",
-   "glaciergiant",
-   "bonecolossus",
-   "ogre",
-   "troll",
-   "gunslinger",
-   "rifleman",
-   "hydra",
-   "elephant",
-   "yeti",
-   "drone",
-   "trooper",
-   "jetpack",
-   "stormcaller",
-   "mimic",
-   "trapmaster",
-   "gravewitch"
-  ],
-  "views": 7,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-05T13:32:56Z"
  },
  {
   "id": "m9jASLw6yc0",
@@ -1049,916 +485,11 @@
    "rhino",
    "goliath"
   ],
-  "views": 171,
+  "views": 172,
   "likes": 1,
   "comments": 0,
   "secs": 73,
   "published": "2026-12-04T21:39:25Z"
- },
- {
-  "id": "SqDDh4Ny6nY",
-  "date": "2026-12-04 17:43",
-  "title": "Helicopter Army vs SOLDIERS 🪖",
-  "seed": 3427814359,
-  "slot": 1144,
-  "era": "modern",
-  "map": "jungle",
-  "teams": [
-   "YELLOW",
-   "PURPLE"
-  ],
-  "armies": [
-   "AIRBORNE",
-   "INFANTRY"
-  ],
-  "formations": [
-   "crescent",
-   "crescent"
-  ],
-  "troops": [],
-  "hook": "Helicopter Army vs SOLDIERS 🪖",
-  "winner": "YELLOW WINS",
-  "cinematic": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "ACID LEVIATHAN",
-    "kills": 18
-   },
-   "fight": 45.9,
-   "wipeout": true,
-   "left": 24,
-   "titles": [
-    "GLACIER BEHEMOTH SLAYER",
-    "HYDRA SLAYER"
-   ],
-   "mutations": [
-    "wings"
-   ],
-   "moments": [
-    "extinct:YELLOW"
-   ]
-  },
-  "combat": true,
-  "balKey": "AIRBORNE|INFANTRY|classic",
-  "balance": 1.107,
-  "tribes": [
-   {
-    "name": "HAMMER PLATOON",
-    "team": 0,
-    "kills": 27,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "MUSTANG BATTALION",
-    "team": 0,
-    "kills": 31,
-    "wt": 5,
-    "at": 4
-   },
-   {
-    "name": "THUNDER PLATOON",
-    "team": 1,
-    "kills": 1,
-    "wt": 1,
-    "at": 3
-   },
-   {
-    "name": "IRONSIDE COMPANY",
-    "team": 1,
-    "kills": 4,
-    "wt": 2,
-    "at": 1
-   }
-  ],
-  "winTeam": 0,
-  "story": "revenge",
-  "chron": [
-   "THE MUSTANG BATTALION TAKE THE BATTLEFIELD",
-   "REVENGE DENIED · 7TH WIN · 31 KILLS"
-  ],
-  "economy": {
-   "forges": 18,
-   "trades": 2,
-   "merchant": "FLAME CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "helicopter",
-   "glaciergiant",
-   "bonecolossus",
-   "cyclops",
-   "acidwyrm",
-   "minotaur",
-   "gunner",
-   "grenadier",
-   "rifleman",
-   "hydra",
-   "mammoth",
-   "demon",
-   "siegegunner",
-   "troll",
-   "gravewitch",
-   "samurai"
-  ],
-  "views": 4,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-04T17:44:54Z"
- },
- {
-  "id": "a-i5LYmhqi0",
-  "date": "2026-12-04 13:45",
-  "title": "Can Archers Shoot Down A Dragon? 🏹🐉",
-  "seed": 1534034560,
-  "slot": 1143,
-  "era": "wild",
-  "map": "grave",
-  "teams": [
-   "FINLAND",
-   "SWEDEN"
-  ],
-  "armies": [
-   "DRAGON CULT",
-   "ARCHER HOST"
-  ],
-  "formations": [
-   "columns",
-   "block"
-  ],
-  "troops": [],
-  "hook": "Can Archers Shoot Down A Dragon? 🏹🐉",
-  "winner": "FINLAND WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "DRAGON CULT",
-    "mix": {
-     "imp": 0.7,
-     "demon": 0.3
-    },
-    "heavy": [
-     "dragon"
-    ],
-    "base": "imp"
-   },
-   {
-    "name": "ARCHER HOST",
-    "mix": {
-     "archer": 0.55,
-     "crossbowman": 0.45
-    },
-    "heavy": [],
-    "base": "archer"
-   }
-  ],
-  "cinematic": true,
-  "titleKind": "special",
-  "trophy": {
-   "mvp": {
-    "unit": "DEMON",
-    "kills": 15,
-    "name": "DRAVEN THE LUCKY",
-    "title": "STORM COLOSSUS SLAYER"
-   },
-   "fight": 52,
-   "wipeout": true,
-   "left": 10,
-   "titles": [
-    "STAR EATER SLAYER",
-    "CYCLOPS SLAYER",
-    "STORM COLOSSUS SLAYER"
-   ],
-   "mutations": [
-    "swift"
-   ],
-   "moments": [
-    "possess:demon"
-   ]
-  },
-  "mode": "king",
-  "combat": true,
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "RAVEN HILL CLAN",
-    "team": 0,
-    "kills": 15,
-    "wt": 3,
-    "at": 2
-   },
-   {
-    "name": "BILGEWATER CREW",
-    "team": 0,
-    "kills": 30,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "THE SILENT MILE",
-    "team": 1,
-    "kills": 4,
-    "wt": 1,
-    "at": 3
-   },
-   {
-    "name": "COPPERHEAD BATTALION",
-    "team": 1,
-    "kills": 2,
-    "wt": 1,
-    "at": 3
-   }
-  ],
-  "winTeam": 0,
-  "story": "revenge",
-  "chron": [
-   "THE BILGEWATER CREW TAKE THE TITAN'S BONES",
-   "REVENGE DENIED · 4TH WIN · 30 KILLS"
-  ],
-  "economy": {
-   "forges": 17,
-   "trades": 3,
-   "merchant": "VENOM CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "dragon",
-   "elephant",
-   "giant",
-   "acidwyrm",
-   "demon",
-   "treant",
-   "golem",
-   "cyclops",
-   "stareater",
-   "stormcolossus",
-   "goliath",
-   "crossbowman",
-   "archer",
-   "king",
-   "trapmaster",
-   "warlock",
-   "healer",
-   "shaman"
-  ],
-  "views": 0,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-04T13:46:52Z"
- },
- {
-  "id": "ejsTA2v8lEg",
-  "date": "2026-12-03 21:51",
-  "title": "The Storm Colossus Went DOWN 💀",
-  "seed": 2523948909,
-  "slot": 1142,
-  "era": "modern",
-  "map": "pyramid",
-  "teams": [
-   "NAVY",
-   "YELLOW"
-  ],
-  "armies": [
-   "DRONES",
-   "ARMORED"
-  ],
-  "formations": [
-   "wedge",
-   "line"
-  ],
-  "troops": [],
-  "hook": "The Storm Colossus Went DOWN 💀",
-  "winner": "YELLOW WINS",
-  "clickbait": true,
-  "cinematic": true,
-  "titleKind": "clickbait",
-  "trophy": {
-   "mvp": {
-    "unit": "MAGMA COLOSSUS",
-    "kills": 11
-   },
-   "fight": 54.5,
-   "wipeout": true,
-   "left": 3,
-   "titles": [
-    "STORM COLOSSUS SLAYER",
-    "GIANT SLAYER"
-   ],
-   "moments": []
-  },
-  "skins": [
-   "GHOST",
-   null
-  ],
-  "combat": true,
-  "balKey": "DRONES|ARMORED|classic",
-  "balance": 0.437,
-  "tribes": [
-   {
-    "name": "IRONSIDE COMPANY",
-    "team": 0,
-    "kills": 27,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "WOLVERINE COMPANY",
-    "team": 0,
-    "kills": 1,
-    "wt": 1,
-    "at": 2
-   },
-   {
-    "name": "KESTREL SQUADRON",
-    "team": 1,
-    "kills": 18,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "NIGHTJAR COMPANY",
-    "team": 1,
-    "kills": 13,
-    "wt": 3,
-    "at": 2
-   }
-  ],
-  "winTeam": 1,
-  "story": "revenge",
-  "chron": [
-   "THE KESTREL SQUADRON TAKE THE BATTLEFIELD",
-   "REVENGE! · 7TH WIN · 18 KILLS"
-  ],
-  "economy": {
-   "forges": 19,
-   "trades": 5,
-   "merchant": "FROST CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "stormcolossus",
-   "hydra",
-   "glaciergiant",
-   "siegegolem",
-   "yeti",
-   "treant",
-   "drone",
-   "rifleman",
-   "tank",
-   "spiderqueen",
-   "magmacolossus",
-   "giant",
-   "demon",
-   "minotaur",
-   "gunner",
-   "hookman",
-   "singularity"
-  ],
-  "views": 13,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-03T21:52:44Z"
- },
- {
-  "id": "i2TZqXazlZo",
-  "date": "2026-12-03 17:54",
-  "title": "Pick ONE: Wild Ghosts, Omega Rats, Ghost Drones 👇",
-  "seed": 2283751265,
-  "slot": 1141,
-  "era": "wild",
-  "map": "canyon",
-  "teams": [
-   "PURPLE",
-   "GREEN",
-   "YELLOW"
-  ],
-  "armies": [
-   "WILD GHOSTS",
-   "OMEGA RATS",
-   "GHOST DRONES"
-  ],
-  "formations": [
-   "line",
-   "columns"
-  ],
-  "troops": [],
-  "hook": "Pick ONE: Wild Ghosts, Omega Rats, Ghost Drones 👇",
-  "winner": "YELLOW WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "WILD GHOSTS",
-    "mix": {
-     "ghostknight": 0.65,
-     "siegegunner": 0.35
-    },
-    "heavy": [
-     "helicopter"
-    ],
-    "base": "siegegunner"
-   },
-   {
-    "name": "OMEGA RATS",
-    "mix": {
-     "bombrats": 0.6,
-     "bastion": 0.26,
-     "warlock": 0.14
-    },
-    "heavy": [],
-    "base": "bombrats"
-   },
-   {
-    "name": "GHOST DRONES",
-    "mix": {
-     "drone": 0.56,
-     "mirrorknight": 0.35,
-     "hellhound": 0.09
-    },
-    "heavy": [],
-    "base": "drone"
-   }
-  ],
-  "cinematic": true,
-  "three": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "LIVING FORTRESS",
-    "kills": 11
-   },
-   "fight": 57.8,
-   "wipeout": true,
-   "left": 2,
-   "titles": [
-    "GIANT SLAYER",
-    "HYDRA SLAYER"
-   ],
-   "moments": [
-    "possess:acidwyrm"
-   ]
-  },
-  "skins": [
-   "SHADOW",
-   "ROYAL",
-   null
-  ],
-  "combat": true,
-  "balance": [
-   0.783,
-   1.129,
-   1.088
-  ],
-  "tribes": [
-   {
-    "name": "KESTREL SQUADRON",
-    "team": 0,
-    "kills": 32,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "VECTOR COHORT",
-    "team": 1,
-    "kills": 20,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "HIGHMOOR CLAN",
-    "team": 2,
-    "kills": 28,
-    "wt": 4,
-    "at": 4
-   }
-  ],
-  "winTeam": 2,
-  "story": "stake",
-  "chron": [
-   "THE HIGHMOOR CLAN TAKE THE CANYON PASS",
-   "10TH WIN · 28 KILLS"
-  ],
-  "economy": {
-   "forges": 16,
-   "trades": 0,
-   "merchant": "VENOM CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "helicopter",
-   "mammoth",
-   "giant",
-   "hydra",
-   "ghostknight",
-   "demon",
-   "siegegunner",
-   "siegegolem",
-   "ironhorn",
-   "acidwyrm",
-   "ogre",
-   "minotaur",
-   "warlock",
-   "bastion",
-   "bombrat",
-   "livingfortress",
-   "golem",
-   "mirrorknight",
-   "hellhound",
-   "troll",
-   "drone",
-   "bombrats"
-  ],
-  "views": 19,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-03T17:56:59Z"
- },
- {
-  "id": "_i6WBXciUwA",
-  "date": "2026-12-03 13:34",
-  "title": "Berserkers Fight The Undead 🪓",
-  "seed": 2897141687,
-  "slot": 1140,
-  "era": "wild",
-  "map": "candy",
-  "teams": [
-   "YELLOW",
-   "PINK"
-  ],
-  "armies": [
-   "VIKING RAID",
-   "BONE LEGION"
-  ],
-  "formations": [
-   "echelon",
-   "flanks"
-  ],
-  "troops": [],
-  "hook": "Berserkers Fight The Undead 🪓",
-  "winner": "YELLOW WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "VIKING RAID",
-    "mix": {
-     "berserker": 0.8,
-     "archer": 0.2
-    },
-    "heavy": [],
-    "base": "berserker"
-   },
-   {
-    "name": "BONE LEGION",
-    "mix": {
-     "skeleton": 0.75,
-     "necromancer": 0.25
-    },
-    "heavy": [],
-    "base": "skeleton"
-   }
-  ],
-  "cinematic": true,
-  "titleKind": "special",
-  "trophy": {
-   "mvp": {
-    "unit": "MAGMA COLOSSUS",
-    "kills": 16
-   },
-   "fight": 49.9,
-   "wipeout": true,
-   "left": 13,
-   "titles": [
-    "SIEGE GOLEM SLAYER",
-    "IRONHORN SLAYER",
-    "TITAN SLAYER",
-    "SIEGE GOLEM SLAYER"
-   ],
-   "moments": [
-    "portal:wolfrider",
-    "extinct:YELLOW"
-   ]
-  },
-  "skins": [
-   "NEON",
-   null
-  ],
-  "combat": true,
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "CHERRY STORM SCHOOL",
-    "team": 0,
-    "kills": 31,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "VIPER COMPANY",
-    "team": 0,
-    "kills": 36,
-    "wt": 5,
-    "at": 4
-   },
-   {
-    "name": "HARRIER SQUADRON",
-    "team": 1,
-    "kills": 10,
-    "wt": 2,
-    "at": 3
-   },
-   {
-    "name": "HOUSE OF THE RED CRANE",
-    "team": 1,
-    "kills": 5,
-    "wt": 1,
-    "at": 2
-   }
-  ],
-  "winTeam": 0,
-  "story": "revenge",
-  "chron": [
-   "THE VIPER COMPANY TAKE THE BATTLEFIELD",
-   "REVENGE! · 4 WINS IN A ROW · 36 KILLS"
-  ],
-  "economy": {
-   "forges": 19,
-   "trades": 3,
-   "merchant": "STORM CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "magmacolossus",
-   "titan",
-   "stormcolossus",
-   "giant",
-   "berserker",
-   "demon",
-   "bonecolossus",
-   "ironhorn",
-   "elephant",
-   "siegegolem",
-   "treant",
-   "skeleton",
-   "necromancer",
-   "crystalqueen",
-   "ninja",
-   "vampire",
-   "elf",
-   "phasereaper",
-   "yeti"
-  ],
-  "views": 10,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-03T13:35:42Z"
- },
- {
-  "id": "YGCcVd9cDSk",
-  "date": "2026-12-02 21:51",
-  "title": "The Merchant Sold Them a Venom Core 💰",
-  "seed": 1628496687,
-  "slot": 1139,
-  "era": "wild",
-  "map": "mirror",
-  "teams": [
-   "GREEN",
-   "PINK"
-  ],
-  "armies": [
-   "RAM PALADINS",
-   "GOLDEN GHOSTS"
-  ],
-  "formations": [
-   "block",
-   "echelon"
-  ],
-  "troops": [],
-  "hook": "The Merchant Sold Them a Venom Core 💰",
-  "winner": "GREEN WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "RAM PALADINS",
-    "mix": {
-     "paladin": 0.62,
-     "warlock": 0.38
-    },
-    "heavy": [
-     "ram"
-    ],
-    "base": "warlock"
-   },
-   {
-    "name": "GOLDEN GHOSTS",
-    "mix": {
-     "ghostknight": 0.62,
-     "beekeeper": 0.38
-    },
-    "heavy": [],
-    "base": "beekeeper"
-   }
-  ],
-  "cinematic": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "MAGMA COLOSSUS",
-    "kills": 9
-   },
-   "fight": 51.1,
-   "wipeout": true,
-   "left": 22,
-   "titles": [
-    "ELEPHANT SLAYER",
-    "TITAN SLAYER"
-   ],
-   "moments": [
-    "portal:demon",
-    "extinct:GREEN"
-   ]
-  },
-  "combat": true,
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "ASHMANTLE KIN",
-    "team": 0,
-    "kills": 16,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "THUNDER GATE SCHOOL",
-    "team": 0,
-    "kills": 20,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "CREW OF THE GREY SHARK",
-    "team": 1,
-    "kills": 1,
-    "wt": 2,
-    "at": 3
-   },
-   {
-    "name": "THE ROTTING CHOIR",
-    "team": 1,
-    "kills": 2,
-    "wt": 0,
-    "at": 1
-   }
-  ],
-  "winTeam": 0,
-  "story": "revenge",
-  "chron": [
-   "THE THUNDER GATE SCHOOL TAKE THE MIRROR GATE",
-   "REVENGE! · 5TH WIN · 20 KILLS"
-  ],
-  "economy": {
-   "forges": 17,
-   "trades": 2,
-   "merchant": "VENOM CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "ram",
-   "titan",
-   "acidwyrm",
-   "giant",
-   "magmacolossus",
-   "paladin",
-   "rhino",
-   "minotaur",
-   "elephant",
-   "stormcolossus",
-   "spiderqueen",
-   "ghostknight",
-   "yeti",
-   "beekeeper",
-   "crossbowman",
-   "valkyrie"
-  ],
-  "views": 9,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-02T21:53:20Z"
- },
- {
-  "id": "0Raq3kHoEFY",
-  "date": "2026-12-02 17:52",
-  "title": "One Troop CARRIED the Whole Army 😳",
-  "seed": 1154241988,
-  "slot": 1138,
-  "era": "medieval",
-  "map": "cloud",
-  "teams": [
-   "AMBER",
-   "NAVY"
-  ],
-  "armies": [
-   "BUILDERS",
-   "BOMBERS"
-  ],
-  "formations": [
-   "flanks",
-   "wedge"
-  ],
-  "troops": [],
-  "hook": "One Troop CARRIED the Whole Army 😳",
-  "winner": "NAVY WINS",
-  "cinematic": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "MAGMA COLOSSUS",
-    "kills": 20
-   },
-   "fight": 51.5,
-   "wipeout": true,
-   "left": 9,
-   "titles": [
-    "HYDRA SLAYER"
-   ],
-   "moments": []
-  },
-  "mode": "duel",
-  "combat": true,
-  "balKey": "BUILDERS|BOMBERS|duel",
-  "tribes": [
-   {
-    "name": "IRON BOAR CLAN",
-    "team": 0,
-    "kills": 10,
-    "wt": 1,
-    "at": 3
-   },
-   {
-    "name": "THORNWOOD COMPANY",
-    "team": 0,
-    "kills": 9,
-    "wt": 2,
-    "at": 2
-   },
-   {
-    "name": "FROSTMERE CLAN",
-    "team": 1,
-    "kills": 51,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "OAKSHIELD CLAN",
-    "team": 1,
-    "kills": 4,
-    "wt": 2,
-    "at": 1
-   }
-  ],
-  "winTeam": 1,
-  "story": "revenge",
-  "chron": [
-   "THE FROSTMERE CLAN TAKE THE BATTLEFIELD",
-   "REVENGE! · 13TH WIN · 51 KILLS"
-  ],
-  "economy": {
-   "forges": 16,
-   "trades": 2,
-   "merchant": "FROST CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "acidwyrm",
-   "elephant",
-   "golem",
-   "hydra",
-   "ogre",
-   "soldier",
-   "builder",
-   "magmacolossus",
-   "glaciergiant",
-   "siegegolem",
-   "ironhorn",
-   "swordsman",
-   "rhino",
-   "bomber",
-   "goblin",
-   "pyro",
-   "axethrower",
-   "gunslinger",
-   "shadowninja"
-  ],
-  "views": 5,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-12-02T17:54:03Z"
  },
  {
   "id": "Hqroy2Pi_yM",
@@ -2198,7 +729,7 @@
    "knight",
    "swordsman"
   ],
-  "views": 87,
+  "views": 88,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -2481,652 +1012,6 @@
   "comments": 0,
   "secs": 73,
   "published": "2026-12-01T13:40:33Z"
- },
- {
-  "id": "QOaGbb6zpBs",
-  "date": "2026-11-30 21:26",
-  "title": "3 Armies, Only 1 SURVIVES 💀",
-  "seed": 1792317583,
-  "slot": 1133,
-  "era": "wild",
-  "map": "canyon",
-  "teams": [
-   "CYAN",
-   "ORANGE",
-   "PURPLE"
-  ],
-  "armies": [
-   "ROYAL MIMICS",
-   "LUNAR SNIPERS",
-   "SHADOW LICHES"
-  ],
-  "formations": [
-   "echelon",
-   "flanks"
-  ],
-  "troops": [],
-  "hook": "3 Armies, Only 1 SURVIVES 💀",
-  "winner": "CYAN WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "ROYAL MIMICS",
-    "mix": {
-     "mimic": 0.56,
-     "hollow": 0.33,
-     "engineer": 0.11
-    },
-    "heavy": [],
-    "base": "hollow"
-   },
-   {
-    "name": "LUNAR SNIPERS",
-    "mix": {
-     "sniper": 0.56,
-     "gravitymonk": 0.32,
-     "mirrorknight": 0.12
-    },
-    "heavy": [],
-    "base": "sniper"
-   },
-   {
-    "name": "SHADOW LICHES",
-    "mix": {
-     "traitor": 0.68,
-     "lich": 0.32
-    },
-    "heavy": [],
-    "base": "traitor"
-   }
-  ],
-  "cinematic": true,
-  "three": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "ACID LEVIATHAN",
-    "kills": 10
-   },
-   "fight": 54.2,
-   "wipeout": true,
-   "left": 12,
-   "titles": [
-    "HYDRA SLAYER",
-    "SIEGE GOLEM SLAYER",
-    "ACID LEVIATHAN SLAYER",
-    "SIEGE GOLEM SLAYER",
-    "HYDRA SLAYER",
-    "MAGMA COLOSSUS SLAYER"
-   ],
-   "moments": []
-  },
-  "skins": [
-   null,
-   null,
-   "GHOST"
-  ],
-  "combat": true,
-  "balance": [
-   1.044,
-   0.718,
-   1.238
-  ],
-  "tribes": [
-   {
-    "name": "STONE RIVER SCHOOL",
-    "team": 0,
-    "kills": 46,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "EMBERROOT CIRCLE",
-    "team": 1,
-    "kills": 30,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "DRIFTWOOD CREW",
-    "team": 2,
-    "kills": 17,
-    "wt": 4,
-    "at": 4
-   }
-  ],
-  "winTeam": 0,
-  "story": "stake",
-  "chron": [
-   "THE STONE RIVER SCHOOL TAKE THE CANYON PASS",
-   "5TH WIN · 46 KILLS"
-  ],
-  "economy": {
-   "forges": 16,
-   "trades": 0,
-   "merchant": "FLAME CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "siegegolem",
-   "acidwyrm",
-   "golem",
-   "mimic",
-   "troll",
-   "ogre",
-   "hydra",
-   "magmacolossus",
-   "mirrorknight",
-   "yeti",
-   "gravitymonk",
-   "sniper",
-   "spiderqueen",
-   "treant",
-   "traitor",
-   "lich",
-   "blinkblade",
-   "bannerman"
-  ],
-  "views": 15,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-11-30T21:27:45Z"
- },
- {
-  "id": "YMWhFIC9AOs",
-  "date": "2026-11-30 17:41",
-  "title": "A Surprise GUEST Crashed The Battle 😳",
-  "seed": 2268031479,
-  "slot": 1132,
-  "era": "medieval",
-  "map": "jungle",
-  "teams": [
-   "SWEDEN",
-   "NORWAY"
-  ],
-  "armies": [
-   "SIEGE",
-   "FORTRESS"
-  ],
-  "formations": [
-   "block",
-   "echelon"
-  ],
-  "troops": [],
-  "hook": "A Surprise GUEST Crashed The Battle 😳",
-  "winner": "NORWAY WINS",
-  "clickbait": true,
-  "cinematic": true,
-  "titleKind": "clickbait",
-  "trophy": {
-   "mvp": {
-    "unit": "TROLL",
-    "kills": 12,
-    "name": "DRAVEN THE MAD",
-    "title": "MAGMA COLOSSUS SLAYER"
-   },
-   "fight": 51,
-   "wipeout": true,
-   "left": 19,
-   "titles": [
-    "IRONHORN SLAYER",
-    "MAGMA COLOSSUS SLAYER"
-   ],
-   "mutations": [
-    "spikes",
-    "swift"
-   ],
-   "moments": [
-    "portal:hydra"
-   ]
-  },
-  "mode": "hill",
-  "combat": true,
-  "balKey": "SIEGE|FORTRESS|hill",
-  "balance": 1.887,
-  "tribes": [
-   {
-    "name": "GOLDEN LION ORDER",
-    "team": 0,
-    "kills": 23,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "FROSTMERE CLAN",
-    "team": 0,
-    "kills": 36,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "THORNWOOD COMPANY",
-    "team": 1,
-    "kills": 25,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "WILDBROOK CLAN",
-    "team": 1,
-    "kills": 16,
-    "wt": 2,
-    "at": 1
-   }
-  ],
-  "winTeam": 1,
-  "story": "revenge",
-  "chron": [
-   "THE THORNWOOD COMPANY TAKE THE BATTLEFIELD",
-   "REVENGE DENIED · 12TH WIN · 25 KILLS"
-  ],
-  "economy": {
-   "forges": 20,
-   "trades": 4,
-   "merchant": "HOLY CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "catapult",
-   "magmacolossus",
-   "cyclops",
-   "mammoth",
-   "troll",
-   "goliath",
-   "pikeman",
-   "soldier",
-   "crossbowman",
-   "siegegunner",
-   "fortress",
-   "elephant",
-   "ironhorn",
-   "bonecolossus",
-   "minotaur",
-   "drummer",
-   "archer",
-   "bannerman",
-   "crystalqueen",
-   "ninja",
-   "dwarf",
-   "paladin",
-   "wolfrider",
-   "imp",
-   "soulsmith",
-   "elf",
-   "phalanx"
-  ],
-  "views": 12,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-11-30T17:42:20Z"
- },
- {
-  "id": "SBnalOL3UlY",
-  "date": "2026-11-30 13:30",
-  "title": "Snipers Tried To Hunt Wizards... 🧙",
-  "seed": 1471365397,
-  "slot": 1131,
-  "era": "wild",
-  "map": "graveyard",
-  "teams": [
-   "GREEN",
-   "BLUE"
-  ],
-  "armies": [
-   "WIZARD CIRCLE",
-   "SNIPER SQUAD"
-  ],
-  "formations": [
-   "flanks",
-   "wedge"
-  ],
-  "troops": [],
-  "hook": "Snipers Tried To Hunt Wizards... 🧙",
-  "winner": "BLUE WINS",
-  "wild": true,
-  "sides": [
-   {
-    "name": "WIZARD CIRCLE",
-    "mix": {
-     "wizard": 0.7,
-     "illusionist": 0.3
-    },
-    "heavy": [],
-    "base": "wizard"
-   },
-   {
-    "name": "SNIPER SQUAD",
-    "mix": {
-     "sniper": 0.6,
-     "rifleman": 0.4
-    },
-    "heavy": [],
-    "base": "sniper"
-   }
-  ],
-  "cinematic": true,
-  "titleKind": "special",
-  "trophy": {
-   "mvp": {
-    "unit": "RIFLEMAN",
-    "kills": 5
-   },
-   "fight": 58,
-   "wipeout": true,
-   "left": 4,
-   "titles": [
-    "MAGMA COLOSSUS SLAYER",
-    "SPIDER QUEEN SLAYER",
-    "MAMMOTH SLAYER",
-    "MAGMA COLOSSUS SLAYER"
-   ],
-   "moments": []
-  },
-  "skins": [
-   "FROST",
-   "GHOST"
-  ],
-  "combat": true,
-  "balance": 1,
-  "tribes": [
-   {
-    "name": "STORMHORN TRIBE",
-    "team": 0,
-    "kills": 14,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "MUSTANG BATTALION",
-    "team": 0,
-    "kills": 19,
-    "wt": 3,
-    "at": 3
-   },
-   {
-    "name": "GUNPOWDER CREW",
-    "team": 1,
-    "kills": 1,
-    "wt": 2,
-    "at": 3
-   },
-   {
-    "name": "ASHMANTLE KIN",
-    "team": 1,
-    "kills": 29,
-    "wt": 4,
-    "at": 4
-   }
-  ],
-  "winTeam": 1,
-  "story": "streak",
-  "chron": [
-   "THE ASHMANTLE KIN TAKE THE HAUNTED CRYPT",
-   "STREAK ENDED · 7TH WIN · 29 KILLS"
-  ],
-  "economy": {
-   "forges": 21,
-   "trades": 5,
-   "merchant": "VENOM CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "mammoth",
-   "giant",
-   "glaciergiant",
-   "magmacolossus",
-   "minotaur",
-   "demon",
-   "wizard",
-   "illusionist",
-   "spiderqueen",
-   "ironhorn",
-   "golem",
-   "rifleman",
-   "sniper",
-   "alchemist",
-   "beekeeper",
-   "longbow"
-  ],
-  "views": 12,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-11-30T13:31:39Z"
- },
- {
-  "id": "Dm4cVu8KdHU",
-  "date": "2026-11-29 21:35",
-  "title": "Hold the HILL to Win? Shadows vs Goblins 🚩",
-  "seed": 3717881583,
-  "slot": 1130,
-  "era": "wild",
-  "map": "airship",
-  "teams": [
-   "RED",
-   "MINT"
-  ],
-  "armies": [
-   "SHADOWS",
-   "GOBLINS"
-  ],
-  "formations": [
-   "crescent",
-   "crescent"
-  ],
-  "troops": [],
-  "hook": "Hold the HILL to Win? Shadows vs Goblins 🚩",
-  "winner": "MINT WINS",
-  "cinematic": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "HYDRA",
-    "kills": 4
-   },
-   "fight": 49.5,
-   "wipeout": true,
-   "left": 19,
-   "titles": [
-    "GIANT SLAYER",
-    "SIEGE GOLEM SLAYER",
-    "GIANT SLAYER"
-   ],
-   "moments": []
-  },
-  "mode": "hill",
-  "combat": true,
-  "balKey": "SHADOWS|GOBLINS|hill",
-  "tribes": [
-   {
-    "name": "HOUSE OF THE BLACK KITE",
-    "team": 0,
-    "kills": 42,
-    "wt": 3,
-    "at": 2
-   },
-   {
-    "name": "HOUSE OF THE SILVER TIGER",
-    "team": 0,
-    "kills": 11,
-    "wt": 2,
-    "at": 1
-   },
-   {
-    "name": "GLIMMERDEEP KIN",
-    "team": 1,
-    "kills": 27,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "CINDERCLAW KIN",
-    "team": 1,
-    "kills": 4,
-    "wt": 3,
-    "at": 3
-   }
-  ],
-  "winTeam": 1,
-  "story": "streak",
-  "chron": [
-   "THE GLIMMERDEEP KIN TAKE THE BATTLEFIELD",
-   "STREAK ENDED · 13TH WIN · 27 KILLS"
-  ],
-  "economy": {
-   "forges": 20,
-   "trades": 1,
-   "merchant": "FROST CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "elephant",
-   "ironhorn",
-   "giant",
-   "siegegolem",
-   "samurai",
-   "minotaur",
-   "ninja",
-   "shadowninja",
-   "hydra",
-   "spiderqueen",
-   "mammoth",
-   "orc",
-   "treant",
-   "ogre",
-   "goblin",
-   "knight",
-   "sniper",
-   "demon",
-   "oracle"
-  ],
-  "views": 14,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-11-29T21:36:58Z"
- },
- {
-  "id": "DAPbmqYU4mc",
-  "date": "2026-11-29 17:23",
-  "title": "The Ironhorn Went DOWN 💀",
-  "seed": 4170605968,
-  "slot": 1129,
-  "era": "wild",
-  "map": "open",
-  "teams": [
-   "GREEN",
-   "RED",
-   "BLUE"
-  ],
-  "armies": [
-   "STAREATER",
-   "STORMEMPEROR",
-   "WORLDROOT"
-  ],
-  "formations": [
-   "columns",
-   "block"
-  ],
-  "troops": [],
-  "hook": "The Ironhorn Went DOWN 💀",
-  "winner": "RED WINS",
-  "wild": true,
-  "sides": [
-   "STAREATER",
-   "STORMEMPEROR",
-   "WORLDROOT"
-  ],
-  "cinematic": true,
-  "three": true,
-  "titleKind": "title",
-  "trophy": {
-   "mvp": {
-    "unit": "STORM EMPEROR",
-    "kills": 29
-   },
-   "fight": 55.9,
-   "wipeout": true,
-   "left": 5,
-   "titles": [
-    "STORM COLOSSUS SLAYER"
-   ],
-   "moments": []
-  },
-  "skins": [
-   null,
-   null,
-   "GHOST"
-  ],
-  "combat": true,
-  "balance": [
-   0.994,
-   1.061,
-   0.945
-  ],
-  "tribes": [
-   {
-    "name": "GLIMMERDEEP KIN",
-    "team": 0,
-    "kills": 24,
-    "wt": 2,
-    "at": 2
-   },
-   {
-    "name": "MOSSBACK TRIBE",
-    "team": 1,
-    "kills": 54,
-    "wt": 4,
-    "at": 4
-   },
-   {
-    "name": "MOONFANG TRIBE",
-    "team": 2,
-    "kills": 17,
-    "wt": 3,
-    "at": 3
-   }
-  ],
-  "winTeam": 1,
-  "story": "stake",
-  "chron": [
-   "THE MOSSBACK TRIBE TAKE THE OPEN PLAINS",
-   "20TH WIN · 54 KILLS"
-  ],
-  "economy": {
-   "forges": 15,
-   "trades": 0,
-   "merchant": "FLAME CORE"
-  },
-  "seconds": 72.43,
-  "units": [
-   "stareater",
-   "bonecolossus",
-   "ironhorn",
-   "juggernaut",
-   "skeleton",
-   "imp",
-   "stormemperor",
-   "glaciergiant",
-   "stormcolossus",
-   "spiderqueen",
-   "swordsman",
-   "minotaur",
-   "ogre",
-   "worldroot",
-   "siegegolem",
-   "treant",
-   "rhino",
-   "goliath",
-   "wisp",
-   "elf"
-  ],
-  "views": 14,
-  "likes": 0,
-  "comments": 0,
-  "secs": 73,
-  "published": "2026-11-29T17:24:23Z"
  },
  {
   "id": "t2R6YsXPnJk",
