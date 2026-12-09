@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-09 17:50 | Muskets vs MONSTERS 💥 | New zealand wins | https://youtube.com/shorts/2Piio0fu7wc |
 | 2026-12-09 13:48 | The Acid Leviathan Went DOWN 💀 | Blue wins | https://youtube.com/shorts/n2d5-HNOd48 |
 | 2026-12-08 21:45 | Hold the HILL to Win? Storm Emperor vs Dragon Army 🚩 | White wins | https://youtube.com/shorts/Nr3Jjt735ug |
 | 2026-12-08 17:47 | Can Knights Stop A Tank? 🛡️ | Norway wins | https://youtube.com/shorts/EX_UzkAHQ5E |

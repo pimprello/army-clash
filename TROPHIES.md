@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 634 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -70,8 +70,8 @@ Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - FORTRESS SLAYER: 12
 - MECH SLAYER: 13
 - PLAYER SLAYER: 14
-- MAGMA COLOSSUS SLAYER: 14
 - CANNON SLAYER: 16
+- MAGMA COLOSSUS SLAYER: 16
 - TANK SLAYER: 17
 - GLACIER BEHEMOTH SLAYER: 17
 - STAR EATER SLAYER: 18
@@ -79,10 +79,10 @@ Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 27
 - SIEGE GOLEM SLAYER: 27
-- HYDRA SLAYER: 29
 - CYCLOPS SLAYER: 29
+- HYDRA SLAYER: 30
 - STORM COLOSSUS SLAYER: 31
-- IRONHORN SLAYER: 32
+- IRONHORN SLAYER: 33
 - SPIDER QUEEN SLAYER: 37
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
@@ -121,6 +121,7 @@ Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: demon: 1
 - extinct: NETHERLANDS: 1
 - extinct: AMBER: 1
+- extinct: NEW ZEALAND: 1
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
@@ -171,7 +172,7 @@ Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Brightwater Tribe | 25 | 13 | 12 | 812 | 1 lost | 6 |
 | Glimmerdeep Kin | 25 | 13 | 12 | 808 | 1 lost | 6 |
 | Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
-| Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
+| Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
 | Highmoor Clan | 20 | 12 | 8 | 660 | 3 won | 7 |
 | Nightjar Company | 17 | 12 | 5 | 598 | 1 lost | 6 |
@@ -192,6 +193,7 @@ Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-09 17:50: The Badger Platoon Take the Swamp Shrine (9th win · 30 kills)
 - 2026-12-09 13:48: The Mossback Tribe Take the Canyon Pass (21st win · 15 kills)
 - 2026-12-08 21:45: The Frostwhisper Tribe Take the Ruined Fort (revenge denied · 16th win · 42 kills)
 - 2026-12-08 17:47: The Driftwood Crew Take the Battlefield (3rd win · 37 kills)
@@ -201,4 +203,3 @@ Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
 - 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
 - 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
-- 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
