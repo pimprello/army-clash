@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 632 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 633 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -77,8 +77,8 @@ Records from 632 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
-- SIEGE GOLEM SLAYER: 26
 - ACID LEVIATHAN SLAYER: 27
+- SIEGE GOLEM SLAYER: 27
 - HYDRA SLAYER: 29
 - CYCLOPS SLAYER: 29
 - STORM COLOSSUS SLAYER: 31
@@ -158,7 +158,7 @@ Records from 632 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 | Tribe | Battles | Wins | Losses | Kills | Streak | Best streak |
 |---|---|---|---|---|---|---|
-| Mossback Tribe | 32 | 20 | 12 | 1206 | 1 lost | 7 |
+| Mossback Tribe | 33 | 21 | 12 | 1221 | 1 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Frostwhisper Tribe | 33 | 16 | 17 | 1409 | 2 won | 4 |
 | Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
@@ -174,8 +174,8 @@ Records from 632 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Copper Crown Company | 22 | 12 | 10 | 932 | 2 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
 | Highmoor Clan | 20 | 12 | 8 | 660 | 3 won | 7 |
+| Nightjar Company | 17 | 12 | 5 | 598 | 1 lost | 6 |
 | Thornwood Company | 20 | 12 | 8 | 590 | 2 lost | 9 |
-| Nightjar Company | 16 | 12 | 4 | 565 | 6 won | 6 |
 | Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
 
@@ -192,6 +192,7 @@ Records from 632 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-09 13:48: The Mossback Tribe Take the Canyon Pass (21st win · 15 kills)
 - 2026-12-08 21:45: The Frostwhisper Tribe Take the Ruined Fort (revenge denied · 16th win · 42 kills)
 - 2026-12-08 17:47: The Driftwood Crew Take the Battlefield (3rd win · 37 kills)
 - 2026-12-08 13:53: The Hollow Bell Take the Reactor (revenge denied · 3 wins in a row · 37 kills)
@@ -201,4 +202,3 @@ Records from 632 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
 - 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
 - 2026-12-05 21:31: The Crew of the Golden Parrot Take the Battlefield (3 wins in a row · 27 kills)
-- 2026-12-05 17:49: The Crew of the Bone Compass Take the Crystal Grove (4 wins in a row · 5 kills)
