@@ -1,5 +1,417 @@
 [
  {
+  "id": "n2d5-HNOd48",
+  "date": "2026-12-09 13:48",
+  "title": "The Acid Leviathan Went DOWN 💀",
+  "seed": 4242995560,
+  "slot": 1157,
+  "era": "wild",
+  "map": "canyon",
+  "teams": [
+   "RED",
+   "BLUE",
+   "WHITE"
+  ],
+  "armies": [
+   "TURBO BARDS",
+   "NEON SUMOS",
+   "TITAN RATS"
+  ],
+  "formations": [
+   "columns",
+   "block"
+  ],
+  "troops": [],
+  "hook": "The Acid Leviathan Went DOWN 💀",
+  "winner": "BLUE WINS",
+  "wild": true,
+  "clickbait": true,
+  "sides": [
+   {
+    "name": "TURBO BARDS",
+    "mix": {
+     "bard": 0.53,
+     "orbitknight": 0.39,
+     "werewolf": 0.08
+    },
+    "heavy": [],
+    "base": "bard"
+   },
+   {
+    "name": "NEON SUMOS",
+    "mix": {
+     "sumo": 0.55,
+     "griffin": 0.3,
+     "sandman": 0.16
+    },
+    "heavy": [
+     "unmaker"
+    ],
+    "base": "sandman"
+   },
+   {
+    "name": "TITAN RATS",
+    "mix": {
+     "bombrats": 0.61,
+     "timetraveller": 0.39
+    },
+    "heavy": [],
+    "base": "bombrats"
+   }
+  ],
+  "cinematic": true,
+  "three": true,
+  "titleKind": "clickbait",
+  "trophy": {
+   "mvp": {
+    "unit": "WAR RHINO",
+    "kills": 5,
+    "title": "SIEGE GOLEM SLAYER"
+   },
+   "fight": 52.8,
+   "wipeout": true,
+   "left": 4,
+   "titles": [
+    "SIEGE GOLEM SLAYER"
+   ],
+   "moments": []
+  },
+  "combat": true,
+  "balance": [
+   1.058,
+   0.464,
+   1.478
+  ],
+  "tribes": [
+   {
+    "name": "NIGHTJAR COMPANY",
+    "team": 0,
+    "kills": 33,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "MOSSBACK TRIBE",
+    "team": 1,
+    "kills": 15,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "BULLDOG COMPANY",
+    "team": 2,
+    "kills": 9,
+    "wt": 3,
+    "at": 3
+   }
+  ],
+  "winTeam": 1,
+  "story": "stake",
+  "chron": [
+   "THE MOSSBACK TRIBE TAKE THE CANYON PASS",
+   "21ST WIN · 15 KILLS"
+  ],
+  "economy": {
+   "forges": 16,
+   "trades": 0,
+   "merchant": "HOLY CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "acidwyrm",
+   "stareater",
+   "siegegolem",
+   "orbitknight",
+   "werewolf",
+   "treant",
+   "rhino",
+   "bard",
+   "unmaker",
+   "cyclops",
+   "titan",
+   "elephant",
+   "sumo",
+   "troll",
+   "sandman",
+   "giant",
+   "magmacolossus",
+   "timetraveller",
+   "bombrat",
+   "bombrats",
+   "alchemist"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-09T13:49:42Z"
+ },
+ {
+  "id": "Nr3Jjt735ug",
+  "date": "2026-12-08 21:45",
+  "title": "Hold the HILL to Win? Storm Emperor vs Dragon Army 🚩",
+  "seed": 2539553977,
+  "slot": 1156,
+  "era": "fantasy",
+  "map": "ruins",
+  "teams": [
+   "WHITE",
+   "RED"
+  ],
+  "armies": [
+   "STORMEMPEROR",
+   "DRAGON"
+  ],
+  "formations": [
+   "wedge",
+   "line"
+  ],
+  "troops": [],
+  "hook": "Hold the HILL to Win? Storm Emperor vs Dragon Army 🚩",
+  "winner": "WHITE WINS",
+  "cinematic": true,
+  "titleKind": "title",
+  "trophy": {
+   "mvp": {
+    "unit": "DEMON",
+    "kills": 15,
+    "name": "KORRIN SKULLTAKER",
+    "title": "ACID LEVIATHAN SLAYER"
+   },
+   "fight": 45.7,
+   "wipeout": true,
+   "left": 6,
+   "titles": [
+    "ACID LEVIATHAN SLAYER"
+   ],
+   "mutations": [
+    "spellward"
+   ],
+   "moments": []
+  },
+  "mode": "hill",
+  "skins": [
+   "SHADOW",
+   "LAVA"
+  ],
+  "combat": true,
+  "balKey": "STORMEMPEROR|DRAGON|hill",
+  "balance": 1.282,
+  "tribes": [
+   {
+    "name": "FROSTWHISPER TRIBE",
+    "team": 0,
+    "kills": 42,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "HOLLOWBARK KIN",
+    "team": 0,
+    "kills": 0,
+    "wt": 2,
+    "at": 0
+   },
+   {
+    "name": "ASHMANTLE KIN",
+    "team": 1,
+    "kills": 20,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "MOSSBACK TRIBE",
+    "team": 1,
+    "kills": 3,
+    "wt": 1,
+    "at": 1
+   }
+  ],
+  "winTeam": 0,
+  "story": "revenge",
+  "chron": [
+   "THE FROSTWHISPER TRIBE TAKE THE RUINED FORT",
+   "REVENGE DENIED · 16TH WIN · 42 KILLS"
+  ],
+  "economy": {
+   "forges": 14,
+   "trades": 5,
+   "merchant": "VENOM CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "stormemperor",
+   "bonecolossus",
+   "titan",
+   "glaciergiant",
+   "swordsman",
+   "minotaur",
+   "demon",
+   "skeleton",
+   "stormcaller",
+   "elf",
+   "dragon",
+   "magmacolossus",
+   "acidwyrm",
+   "orc",
+   "troll",
+   "wizard",
+   "axethrower",
+   "knight",
+   "sunking"
+  ],
+  "views": 8,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-08T21:46:14Z"
+ },
+ {
+  "id": "EX_UzkAHQ5E",
+  "date": "2026-12-08 17:47",
+  "title": "Can Knights Stop A Tank? 🛡️",
+  "seed": 1565401274,
+  "slot": 1155,
+  "era": "wild",
+  "map": "galaxy",
+  "teams": [
+   "SWEDEN",
+   "NORWAY"
+  ],
+  "armies": [
+   "IRON KNIGHTS",
+   "TANK DIVISION"
+  ],
+  "formations": [
+   "line",
+   "columns"
+  ],
+  "troops": [],
+  "hook": "Can Knights Stop A Tank? 🛡️",
+  "winner": "NORWAY WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "IRON KNIGHTS",
+    "mix": {
+     "knight": 0.6,
+     "pikeman": 0.4
+    },
+    "heavy": [],
+    "base": "knight"
+   },
+   {
+    "name": "TANK DIVISION",
+    "mix": {
+     "rifleman": 0.7,
+     "gunner": 0.3
+    },
+    "heavy": [
+     "tank"
+    ],
+    "base": "rifleman"
+   }
+  ],
+  "cinematic": true,
+  "titleKind": "special",
+  "trophy": {
+   "mvp": {
+    "unit": "WAR RHINO",
+    "kills": 17,
+    "name": "VEXA THE LUCKY"
+   },
+   "fight": 59.1,
+   "wipeout": true,
+   "left": 10,
+   "titles": [
+    "MAMMOTH SLAYER",
+    "HYDRA SLAYER",
+    "STORM COLOSSUS SLAYER",
+    "TITAN SLAYER"
+   ],
+   "mutations": [
+    "wings",
+    "swift"
+   ],
+   "moments": [
+    "sudden:boss"
+   ]
+  },
+  "mode": "siege",
+  "skins": [
+   "FROST",
+   null
+  ],
+  "combat": true,
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "CREW OF THE NIGHT EEL",
+    "team": 0,
+    "kills": 18,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "IRON BOAR CLAN",
+    "team": 0,
+    "kills": 17,
+    "wt": 1,
+    "at": 3
+   },
+   {
+    "name": "DRIFTWOOD CREW",
+    "team": 1,
+    "kills": 37,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "WORMWOOD COVEN",
+    "team": 1,
+    "kills": 11,
+    "wt": 4,
+    "at": 4
+   }
+  ],
+  "winTeam": 1,
+  "story": "stake",
+  "chron": [
+   "THE DRIFTWOOD CREW TAKE THE BATTLEFIELD",
+   "3RD WIN · 37 KILLS"
+  ],
+  "economy": {
+   "forges": 15,
+   "trades": 3,
+   "merchant": "FLAME CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "cyclops",
+   "hydra",
+   "stormcolossus",
+   "glaciergiant",
+   "knight",
+   "goliath",
+   "tank",
+   "mammoth",
+   "titan",
+   "spiderqueen",
+   "rhino",
+   "minotaur",
+   "gunner",
+   "rifleman",
+   "alchemist",
+   "imp",
+   "beekeeper"
+  ],
+  "views": 12,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-08T17:48:51Z"
+ },
+ {
   "id": "xkvXG9oLsjY",
   "date": "2026-12-08 13:53",
   "title": "Can Undead Legion Survive WALKING CATHEDRAL? ⛪",
@@ -115,7 +527,7 @@
    "pikeman",
    "zerog"
   ],
-  "views": 0,
+  "views": 9,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -236,8 +648,8 @@
    "swordsman",
    "musketeer"
   ],
-  "views": 7,
-  "likes": 0,
+  "views": 14,
+  "likes": 1,
   "comments": 0,
   "secs": 73,
   "published": "2026-12-07T21:45:59Z"
@@ -370,7 +782,7 @@
    "hollow",
    "siegegunner"
   ],
-  "views": 215,
+  "views": 227,
   "likes": 2,
   "comments": 0,
   "secs": 73,
@@ -1007,7 +1419,7 @@
    "zerog",
    "imp"
   ],
-  "views": 73,
+  "views": 74,
   "likes": 0,
   "comments": 0,
   "secs": 73,

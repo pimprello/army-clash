@@ -1,60 +1,62 @@
 # View stats
 
-Updated 2026-12-08 14:05 UTC. 9 videos, 7 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-09 14:01 UTC. 12 videos, 9 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 740. Median views per video: 73.
+Total views: 789. Median views per video: 69.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 13:00 | 3 | 69 | 63 |
+| 13:00 | 4 | 69 | 50 |
+| 21:00 | 3 | 88 | 91 |
 
 ### By weekday (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| Tue | 3 | 73 | 77 |
+| Tue | 4 | 74 | 60 |
 
 ### By video length
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 7 | 73 | 105 |
+| 61-75 s | 9 | 69 | 85 |
 
 ### Posts per day
 
 | Day | Videos | Median views | Total views |
 | --- | --- | --- | --- |
 | 2026-11-29 | 1 | 69 | 69 |
-| 2026-12-01 | 3 | 73 | 230 |
+| 2026-12-01 | 3 | 74 | 231 |
 | 2026-12-02 | 1 | 47 | 47 |
 | 2026-12-04 | 1 | 172 | 172 |
-| 2026-12-07 | 1 | 215 | 215 |
+| 2026-12-07 | 2 | 227 | 241 |
+| 2026-12-08 | 1 | 9 | 9 |
 
 ### By era
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| wild | 7 | 73 | 105 |
+| wild | 9 | 69 | 85 |
 
 ### Creative (invented) vs list line-ups
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| creative | 6 | 73 | 108 |
+| creative | 7 | 69 | 96 |
 
 ### Cinematic camera
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| on | 7 | 73 | 105 |
+| on | 9 | 69 | 85 |
 
 ### Clickbait title
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| normal | 6 | 88 | 114 |
+| normal | 8 | 74 | 90 |
 
 ### By map
 
@@ -65,31 +67,34 @@ Total views: 740. Median views per video: 73.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| classic | 4 | 88 | 111 |
+| classic | 5 | 74 | 93 |
+| three-way | 3 | 47 | 78 |
 
 ### Skins
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| skinned | 6 | 73 | 94 |
+| skinned | 7 | 69 | 84 |
 
 ### Tribe story
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| revenge | 3 | 69 | 70 |
+| revenge | 4 | 69 | 55 |
+| stake | 3 | 47 | 78 |
 
 ### Merchant item bought
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| HOLY CORE | 3 | 88 | 125 |
+| HOLY CORE | 3 | 88 | 130 |
+| FLAME CORE | 3 | 14 | 31 |
 
 ### By team type
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| colours | 5 | 69 | 95 |
+| colours | 7 | 69 | 73 |
 
 ### By colour pair
 
@@ -110,8 +115,8 @@ Total views: 740. Median views per video: 73.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| title | 3 | 88 | 110 |
-| special | 3 | 73 | 119 |
+| special | 3 | 74 | 123 |
+| title | 5 | 69 | 70 |
 
 ### By formation (top side)
 
@@ -122,12 +127,13 @@ Total views: 740. Median views per video: 73.
 
 | Views | Likes | Title |
 | --- | --- | --- |
-| 215 | 2 | The Wolf Pack Hunts Vampires Tonight 🐺 |
+| 227 | 2 | The Wolf Pack Hunts Vampires Tonight 🐺 |
 | 172 | 1 | The Weapons Came ALIVE 🗡️ |
 | 88 | 0 | 🇧🇪 Belgium vs Netherlands 🇳🇱: The RIVALRY ⚔️ |
-| 73 | 0 | Orcs Storm The Elven Forest 🌲 |
+| 74 | 0 | Orcs Storm The Elven Forest 🌲 |
 | 69 | 0 | 👑 Protect the KING: Storm Rats vs Ram Goblins |
 | 69 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
 | 47 | 0 | The BIGGEST Comeback I've Seen 😱 |
-| 7 | 0 | The CASTLE Was Alive 😱 |
-| 0 | 0 | Can Undead Legion Survive WALKING CATHEDRAL? ⛪ |
+| 14 | 1 | The CASTLE Was Alive 😱 |
+| 12 | 0 | Can Knights Stop A Tank? 🛡️ |
+| 9 | 0 | Can Undead Legion Survive WALKING CATHEDRAL? ⛪ |
