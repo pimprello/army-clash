@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 634 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -79,12 +79,12 @@ Records from 634 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - ACID LEVIATHAN SLAYER: 27
 - SIEGE GOLEM SLAYER: 27
-- CYCLOPS SLAYER: 29
 - HYDRA SLAYER: 30
+- CYCLOPS SLAYER: 30
 - STORM COLOSSUS SLAYER: 31
 - IRONHORN SLAYER: 33
-- SPIDER QUEEN SLAYER: 37
 - ELEPHANT SLAYER: 38
+- SPIDER QUEEN SLAYER: 39
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 48
 - GIANT SLAYER: 51
@@ -122,6 +122,7 @@ Records from 634 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - extinct: NETHERLANDS: 1
 - extinct: AMBER: 1
 - extinct: NEW ZEALAND: 1
+- possess: hydra: 1
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
@@ -193,6 +194,7 @@ Records from 634 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-09 21:39: The Coven of Ash Take the Battlefield (revenge! · 3 wins in a row · 19 kills)
 - 2026-12-09 17:50: The Badger Platoon Take the Swamp Shrine (9th win · 30 kills)
 - 2026-12-09 13:48: The Mossback Tribe Take the Canyon Pass (21st win · 15 kills)
 - 2026-12-08 21:45: The Frostwhisper Tribe Take the Ruined Fort (revenge denied · 16th win · 42 kills)
@@ -202,4 +204,3 @@ Records from 634 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-07 14:04: The Coven of Ash Take the Frozen End (streak ended · 6th win · 27 kills)
 - 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
 - 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
-- 2026-12-06 13:38: The Cherry Storm School Take the Canyon Pass (3rd win · 37 kills)
