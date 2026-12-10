@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 636 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 637 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -77,8 +77,8 @@ Records from 636 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - STAR EATER SLAYER: 18
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
-- ACID LEVIATHAN SLAYER: 27
 - SIEGE GOLEM SLAYER: 27
+- ACID LEVIATHAN SLAYER: 28
 - HYDRA SLAYER: 30
 - CYCLOPS SLAYER: 30
 - STORM COLOSSUS SLAYER: 31
@@ -194,6 +194,7 @@ Records from 636 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-10 17:48: The Kestrel Squadron Take the Canyon Pass (8th win · 44 kills)
 - 2026-12-10 13:44: The Brightwater Tribe Take the Frozen End (14th win · 42 kills)
 - 2026-12-09 21:39: The Coven of Ash Take the Battlefield (revenge! · 3 wins in a row · 19 kills)
 - 2026-12-09 17:50: The Badger Platoon Take the Swamp Shrine (9th win · 30 kills)
@@ -203,4 +204,3 @@ Records from 636 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-08 13:53: The Hollow Bell Take the Reactor (revenge denied · 3 wins in a row · 37 kills)
 - 2026-12-07 21:45: The Solar Wing Take the Canyon Pass (5th win · 33 kills)
 - 2026-12-07 14:04: The Coven of Ash Take the Frozen End (streak ended · 6th win · 27 kills)
-- 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
