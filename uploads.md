@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-10 13:44 | They Were OUTNUMBERED... 😳 | Silver wins | https://youtube.com/shorts/AsdjUgm-Boc |
 | 2026-12-09 21:39 | 🚩 KING OF THE HILL: Omega Oracles vs Steel Shadows | Indigo wins | https://youtube.com/shorts/ZnlBAwti1E4 |
 | 2026-12-09 17:50 | Muskets vs MONSTERS 💥 | New zealand wins | https://youtube.com/shorts/2Piio0fu7wc |
 | 2026-12-09 13:48 | The Acid Leviathan Went DOWN 💀 | Blue wins | https://youtube.com/shorts/n2d5-HNOd48 |

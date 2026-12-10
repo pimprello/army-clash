@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 636 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **PELL THE LUCKY** (MINOTAUR), 12 kills · 2026-12-10 13:44
 - **KORRIN SKULLTAKER** (DEMON), 15 kills · 2026-12-08 21:45
 - **VEXA THE LUCKY** (WAR RHINO), 17 kills · 2026-12-08 17:47
 - **SABRE-6** (GUNSLINGER), 12 kills · 2026-12-05 13:31
@@ -47,7 +48,6 @@ Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **ORLOK THE WALL** (JUGGERNAUT), 30 kills · 2026-11-14 22:35
 - **BRAMBLE THE SWIFT** (MINOTAUR), 25 kills · 2026-11-14 18:52
 - **ASHKA IRONHIDE** (BOAR RIDER), 21 kills · 2026-11-14 10:33
-- **ORLOK THE WALL** (JUGGERNAUT), 11 kills · 2026-11-14 08:53
 
 ## Titles earned (rarest first)
 
@@ -82,13 +82,13 @@ Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - HYDRA SLAYER: 30
 - CYCLOPS SLAYER: 30
 - STORM COLOSSUS SLAYER: 31
-- IRONHORN SLAYER: 33
+- IRONHORN SLAYER: 34
 - ELEPHANT SLAYER: 38
 - SPIDER QUEEN SLAYER: 39
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 48
-- GIANT SLAYER: 51
 - TITAN SLAYER: 51
+- GIANT SLAYER: 53
 
 ## Mutations (rarest first)
 
@@ -97,7 +97,7 @@ Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - spellward: 52
 - venom: 96
 - swift: 102
-- spikes: 119
+- spikes: 120
 - regen: 124
 
 ## Big moments
@@ -165,12 +165,12 @@ Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Frostwhisper Tribe | 33 | 16 | 17 | 1409 | 2 won | 4 |
 | Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
 | Thornheart Circle | 20 | 15 | 5 | 976 | 2 lost | 6 |
+| Starweave Circle | 32 | 14 | 18 | 1175 | 1 won | 5 |
+| Brightwater Tribe | 26 | 14 | 12 | 854 | 1 won | 6 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
-| Starweave Circle | 31 | 13 | 18 | 1171 | 1 lost | 5 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Frostmere Clan | 32 | 13 | 19 | 996 | 1 won | 3 |
-| Brightwater Tribe | 25 | 13 | 12 | 812 | 1 lost | 6 |
 | Glimmerdeep Kin | 25 | 13 | 12 | 808 | 1 lost | 6 |
 | Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
@@ -194,6 +194,7 @@ Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-10 13:44: The Brightwater Tribe Take the Frozen End (14th win · 42 kills)
 - 2026-12-09 21:39: The Coven of Ash Take the Battlefield (revenge! · 3 wins in a row · 19 kills)
 - 2026-12-09 17:50: The Badger Platoon Take the Swamp Shrine (9th win · 30 kills)
 - 2026-12-09 13:48: The Mossback Tribe Take the Canyon Pass (21st win · 15 kills)
@@ -203,4 +204,3 @@ Records from 635 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-07 21:45: The Solar Wing Take the Canyon Pass (5th win · 33 kills)
 - 2026-12-07 14:04: The Coven of Ash Take the Frozen End (streak ended · 6th win · 27 kills)
 - 2026-12-06 21:31: The House of the Moon Fox Take the Trench Line (2nd win · 68 kills)
-- 2026-12-06 17:34: The Frostwhisper Tribe Take the Treasure Cove (revenge denied · 15th win · 39 kills)
