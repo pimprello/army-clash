@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 640 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 641 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -77,15 +77,15 @@ Records from 640 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - GLACIER BEHEMOTH SLAYER: 19
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
-- SIEGE GOLEM SLAYER: 27
+- SIEGE GOLEM SLAYER: 28
 - ACID LEVIATHAN SLAYER: 29
-- CYCLOPS SLAYER: 30
 - HYDRA SLAYER: 31
+- CYCLOPS SLAYER: 31
 - STORM COLOSSUS SLAYER: 32
 - IRONHORN SLAYER: 35
 - ELEPHANT SLAYER: 38
-- SPIDER QUEEN SLAYER: 40
 - GOLEM SLAYER: 42
+- SPIDER QUEEN SLAYER: 42
 - MAMMOTH SLAYER: 48
 - TITAN SLAYER: 52
 - GIANT SLAYER: 53
@@ -163,8 +163,8 @@ Records from 640 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Mossback Tribe | 33 | 21 | 12 | 1221 | 1 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Frostwhisper Tribe | 33 | 16 | 17 | 1409 | 2 won | 4 |
+| Thornheart Circle | 21 | 16 | 5 | 1028 | 1 won | 6 |
 | Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
-| Thornheart Circle | 20 | 15 | 5 | 976 | 2 lost | 6 |
 | Brightwater Tribe | 27 | 15 | 12 | 868 | 2 won | 6 |
 | Starweave Circle | 33 | 14 | 19 | 1191 | 1 lost | 5 |
 | Glimmerdeep Kin | 26 | 14 | 12 | 830 | 1 won | 6 |
@@ -194,6 +194,7 @@ Records from 640 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-11 21:48: The Thornheart Circle Take the Canyon Pass (16th win · 52 kills)
 - 2026-12-11 17:43: The Zenith Cohort Take the Battlefield (6th win · 44 kills)
 - 2026-12-11 13:31: The Gunpowder Crew Take the Haunted Crypt (revenge denied · 3 wins in a row · 5 kills)
 - 2026-12-10 21:46: The Glimmerdeep Kin Take the Swamp Shrine (revenge denied · 14th win · 22 kills)
@@ -203,4 +204,3 @@ Records from 640 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-09 17:50: The Badger Platoon Take the Swamp Shrine (9th win · 30 kills)
 - 2026-12-09 13:48: The Mossback Tribe Take the Canyon Pass (21st win · 15 kills)
 - 2026-12-08 21:45: The Frostwhisper Tribe Take the Ruined Fort (revenge denied · 16th win · 42 kills)
-- 2026-12-08 17:47: The Driftwood Crew Take the Battlefield (3rd win · 37 kills)
