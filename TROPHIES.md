@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 638 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -82,7 +82,7 @@ Records from 638 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - CYCLOPS SLAYER: 30
 - HYDRA SLAYER: 31
 - STORM COLOSSUS SLAYER: 32
-- IRONHORN SLAYER: 34
+- IRONHORN SLAYER: 35
 - ELEPHANT SLAYER: 38
 - SPIDER QUEEN SLAYER: 39
 - GOLEM SLAYER: 42
@@ -166,7 +166,7 @@ Records from 638 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
 | Thornheart Circle | 20 | 15 | 5 | 976 | 2 lost | 6 |
 | Brightwater Tribe | 27 | 15 | 12 | 868 | 2 won | 6 |
-| Starweave Circle | 32 | 14 | 18 | 1175 | 1 won | 5 |
+| Starweave Circle | 33 | 14 | 19 | 1191 | 1 lost | 5 |
 | Glimmerdeep Kin | 26 | 14 | 12 | 830 | 1 won | 6 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
 | Silverbough Circle | 37 | 13 | 24 | 1671 | 4 lost | 3 |
@@ -194,6 +194,7 @@ Records from 638 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-11 13:31: The Gunpowder Crew Take the Haunted Crypt (revenge denied · 3 wins in a row · 5 kills)
 - 2026-12-10 21:46: The Glimmerdeep Kin Take the Swamp Shrine (revenge denied · 14th win · 22 kills)
 - 2026-12-10 17:48: The Kestrel Squadron Take the Canyon Pass (8th win · 44 kills)
 - 2026-12-10 13:44: The Brightwater Tribe Take the Frozen End (14th win · 42 kills)
@@ -203,4 +204,3 @@ Records from 638 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-08 21:45: The Frostwhisper Tribe Take the Ruined Fort (revenge denied · 16th win · 42 kills)
 - 2026-12-08 17:47: The Driftwood Crew Take the Battlefield (3rd win · 37 kills)
 - 2026-12-08 13:53: The Hollow Bell Take the Reactor (revenge denied · 3 wins in a row · 37 kills)
-- 2026-12-07 21:45: The Solar Wing Take the Canyon Pass (5th win · 33 kills)

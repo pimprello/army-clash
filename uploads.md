@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-11 13:31 | 6 HEROES vs Titan Bombers 🛡️ | White wins | https://youtube.com/shorts/F3LPCGDP8gc |
 | 2026-12-10 21:46 | The Glacier Behemoth Went DOWN 💀 | White wins | https://youtube.com/shorts/el3ZdPw5FRM |
 | 2026-12-10 17:48 | They Were LOSING Until This 😳 | Magenta wins | https://youtube.com/shorts/HsKcHQh7Kpg |
 | 2026-12-10 13:44 | They Were OUTNUMBERED... 😳 | Silver wins | https://youtube.com/shorts/AsdjUgm-Boc |
