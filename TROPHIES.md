@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 640 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **TOVA IRONHIDE** (OGRE), 13 kills · 2026-12-11 17:43
 - **PELL THE LUCKY** (MINOTAUR), 12 kills · 2026-12-10 13:44
 - **KORRIN SKULLTAKER** (DEMON), 15 kills · 2026-12-08 21:45
 - **VEXA THE LUCKY** (WAR RHINO), 17 kills · 2026-12-08 17:47
@@ -47,7 +48,6 @@ Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **ZEDRIK SKULLTAKER** (DEMON), 14 kills · 2026-11-15 11:07
 - **ORLOK THE WALL** (JUGGERNAUT), 30 kills · 2026-11-14 22:35
 - **BRAMBLE THE SWIFT** (MINOTAUR), 25 kills · 2026-11-14 18:52
-- **ASHKA IRONHIDE** (BOAR RIDER), 21 kills · 2026-11-14 10:33
 
 ## Titles earned (rarest first)
 
@@ -74,17 +74,17 @@ Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - MAGMA COLOSSUS SLAYER: 16
 - TANK SLAYER: 17
 - STAR EATER SLAYER: 18
-- GLACIER BEHEMOTH SLAYER: 18
+- GLACIER BEHEMOTH SLAYER: 19
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
 - SIEGE GOLEM SLAYER: 27
-- ACID LEVIATHAN SLAYER: 28
+- ACID LEVIATHAN SLAYER: 29
 - CYCLOPS SLAYER: 30
 - HYDRA SLAYER: 31
 - STORM COLOSSUS SLAYER: 32
 - IRONHORN SLAYER: 35
 - ELEPHANT SLAYER: 38
-- SPIDER QUEEN SLAYER: 39
+- SPIDER QUEEN SLAYER: 40
 - GOLEM SLAYER: 42
 - MAMMOTH SLAYER: 48
 - TITAN SLAYER: 52
@@ -97,14 +97,13 @@ Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - spellward: 52
 - venom: 96
 - swift: 102
-- spikes: 120
-- regen: 124
+- spikes: 121
+- regen: 125
 
 ## Big moments
 
 - extinct: AUSTRALIA: 1
 - extinct: PINK: 1
-- extinct: SWEDEN: 1
 - extinct: CANADA: 1
 - possess: hourglass: 1
 - extinct: UK: 1
@@ -128,6 +127,7 @@ Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: mammoth: 2
 - copied: giant: 2
 - extinct: LIME: 2
+- extinct: SWEDEN: 2
 - copied: trooper: 2
 - possess: stormemperor: 2
 - extinct: WHITE: 2
@@ -194,6 +194,7 @@ Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-11 17:43: The Zenith Cohort Take the Battlefield (6th win · 44 kills)
 - 2026-12-11 13:31: The Gunpowder Crew Take the Haunted Crypt (revenge denied · 3 wins in a row · 5 kills)
 - 2026-12-10 21:46: The Glimmerdeep Kin Take the Swamp Shrine (revenge denied · 14th win · 22 kills)
 - 2026-12-10 17:48: The Kestrel Squadron Take the Canyon Pass (8th win · 44 kills)
@@ -203,4 +204,3 @@ Records from 639 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-09 13:48: The Mossback Tribe Take the Canyon Pass (21st win · 15 kills)
 - 2026-12-08 21:45: The Frostwhisper Tribe Take the Ruined Fort (revenge denied · 16th win · 42 kills)
 - 2026-12-08 17:47: The Driftwood Crew Take the Battlefield (3rd win · 37 kills)
-- 2026-12-08 13:53: The Hollow Bell Take the Reactor (revenge denied · 3 wins in a row · 37 kills)
