@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12: Lava with depth (lava.js, from the Tower Clash chat)
+
+- (Rellz, Tower Clash chat: "make the lava look more realistic") `lava.js` (the same file in both games) gives every flow of lava depth and movement: a second, bigger layer of crust plates drifting slower (the crust breaks at two scales and its tile never shows), hot upwellings glowing up through it and cooler dark rafts riding on it, all drifting with the flow (`body` option `box`: the area it covers; Army's sudden-death lava and shrinking arena pass theirs). Looks only.
+
 ## 2026-12-12: clear battles: titans throw, armies build towers, fewer troops
 
 Rellz (a screenshot of LIVING FORTRESS vs Orcs): "You can't tell what's happening there's too much so fixes: make more ranged so titan rock guy should throw rock fire titan fireball and stuff like that also less people on screens make more focus ability and attacks instead of multiple people fighting i want it to look good make them able to build towers in random places that stay until damaged do research before updating and add your own ideas".

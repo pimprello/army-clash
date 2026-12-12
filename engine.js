@@ -6290,7 +6290,7 @@ const RVB = (() => {
         const hg = ctx.createRadialGradient(cx, cy, Math.max(0, r - 110), cx, cy, r + 10); hg.addColorStop(0, 'rgba(255,110,30,0)'); hg.addColorStop(1, 'rgba(255,112,32,0.42)');
         ctx.beginPath(); ctx.arc(cx, cy, r + 10, 0, TAU); ctx.fillStyle = hg; ctx.fill();
         LV.body(ctx, c => { c.rect(AR.x - 80, AR.y - 80, AR.w + 160, AR.h + 160); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); },
-          { radial: true, x0: cx, y0: cy, r0: Math.max(0, r - 16), r1: r + 420, t: T, fx: 4, fy: 4, rule: 'evenodd', stops: [[0, '#FFA235'], [0.12, '#F26A16'], [0.45, '#C8400E'], [1, '#7A1A06']] });
+          { radial: true, x0: cx, y0: cy, r0: Math.max(0, r - 16), r1: r + 420, t: T, fx: 4, fy: 4, rule: 'evenodd', stops: [[0, '#FFA235'], [0.12, '#F26A16'], [0.45, '#C8400E'], [1, '#7A1A06']], box: [AR.x, AR.y, AR.w, AR.h] });
         LV.edge(ctx, pts, { closed: true, t: T, k: 1, heat: false });
         LV.bubbles(ctx, [AR.x, AR.y, AR.w, AR.h], (x, y) => Math.hypot(x - cx, y - cy) > rAt(Math.atan2(y - cy, x - cx)) + 14, { t: T, n: 18 });
         for (const u of this.units) if (!u.dead && !u.flying) { const d = Math.hypot(u.x - cx, u.y - cy); if (d > rAt(Math.atan2(u.y - cy, u.x - cx)) - 3) LV.wade(ctx, u.x, u.y + (u.r || 10) * 0.32, (u.r || 10) * 0.85, T); }
@@ -6299,7 +6299,7 @@ const RVB = (() => {
         for (const [pts, sg] of [[F.L, 1], [F.R, -1]]) {
           const xw = sg > 0 ? AR.x - 60 : AR.x + AR.w + 60;
           LV.body(ctx, c => { c.moveTo(xw, AR.y - 60); pts.forEach(p => c.lineTo(p[0], p[1])); c.lineTo(xw, AR.y + AR.h + 60); c.closePath(); },
-            { x0: xw, y0: 0, x1: (sg > 0 ? AR.x + F.w : AR.x + AR.w - F.w) + sg * 16, y1: 0, t: T, fx: 11 * sg, fy: 2, px: sg > 0 ? 0 : 211 });
+            { x0: xw, y0: 0, x1: (sg > 0 ? AR.x + F.w : AR.x + AR.w - F.w) + sg * 16, y1: 0, t: T, fx: 11 * sg, fy: 2, px: sg > 0 ? 0 : 211, box: [sg > 0 ? AR.x : AR.x + AR.w - F.w, AR.y, F.w, AR.h] });
           LV.edge(ctx, pts, { nx: sg, ny: 0, t: T, k: 1, id: sg > 0 ? 1 : 2 });
           LV.bubbles(ctx, sg > 0 ? [AR.x, AR.y, F.w, AR.h] : [AR.x + AR.w - F.w, AR.y, F.w, AR.h], sg > 0 ? (x, y) => x < F.fL(y) - 14 : (x, y) => x > F.fR(y) + 14, { t: T, n: Math.round(4 + 8 * clamp(F.w / 250, 0, 1)), id: sg > 0 ? 1 : 2 });
         }

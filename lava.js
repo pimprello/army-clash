@@ -95,9 +95,37 @@ function make(seed = 1) {
     for (const [k, c] of (o.stops || DEEP)) lg.addColorStop(k, c);
     ctx.fillStyle = lg; ctx.fill(o.rule || 'nonzero');
     const t = o.t || 0, ox = ((t * (o.fx || 0)) % UNITS + UNITS) % UNITS, oy = ((t * (o.fy || 0)) % UNITS + UNITS) % UNITS;
+    ctx.save();
     ctx.globalAlpha = o.crust ?? 1;
     ctx.translate(ox + (o.px || 0), oy + (o.py || 0)); ctx.scale(UNITS / TEX, UNITS / TEX);
     ctx.fillStyle = crustPat(ctx); ctx.fill(o.rule || 'nonzero');
+    ctx.restore();
+    // (2026-12-12, Rellz: "make the lava look more realistic") depth and convection, so it stops reading as one flat tiled skin:
+    // a second, bigger layer of plates drifting slower (the crust breaks at two scales and the tile never shows), slow hot
+    // upwellings glowing through it and cooler, darker rafts riding on it, all drifting with the flow. Clipped to the lava.
+    if (o.deep !== false) {
+      const bx = o.box || [o.x0 - 600, o.y0 - 600, 1200, 1200];
+      ctx.save(); ctx.clip(o.rule || 'nonzero');
+      ctx.save(); ctx.globalAlpha = 0.3 * (o.crust ?? 1);
+      const ox2 = ((t * (o.fx || 0) * 0.55) % (UNITS * 1.9) + UNITS * 1.9) % (UNITS * 1.9), oy2 = ((t * (o.fy || 0) * 0.55) % (UNITS * 1.9) + UNITS * 1.9) % (UNITS * 1.9);
+      ctx.translate(ox2 + 211 + (o.px || 0) * 0.7, oy2 + 157 + (o.py || 0) * 0.7); ctx.scale(UNITS * 1.9 / TEX, UNITS * 1.9 / TEX); ctx.rotate(0.6);
+      ctx.fillStyle = crustPat(ctx); ctx.fillRect(-TEX * 3, -TEX * 3, TEX * 6, TEX * 6);
+      ctx.restore();
+      const n = o.convect ?? Math.max(3, Math.min(10, Math.round(bx[2] * bx[3] / 60000)));
+      for (let i = 0; i < n; i++) {
+        const P = 9 + 7 * h01(i, 211), ph = (t / P + h01(i, 213)) % 1, life = Math.sin(Math.PI * ph);
+        const x = bx[0] + ((h01(i, 217) * bx[2] + (o.fx || 0) * ph * P) % bx[2] + bx[2]) % bx[2], y = bx[1] + ((h01(i, 219) * bx[3] + (o.fy || 0) * ph * P) % bx[3] + bx[3]) % bx[3];
+        const r = (40 + 70 * h01(i, 223)) * (o.cscale ?? 1);
+        if (i % 3) {   // a hot upwelling, glowing up through the crust
+          const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,200,90,${(0.42 * life).toFixed(3)})`); g.addColorStop(0.5, `rgba(255,120,30,${(0.18 * life).toFixed(3)})`); g.addColorStop(1, 'rgba(255,90,20,0)');
+          ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+        } else {       // a raft of cooler, darker crust
+          const g = ctx.createRadialGradient(x, y, r * 0.2, x, y, r * 0.9); g.addColorStop(0, `rgba(36,12,6,${(0.5 * life).toFixed(3)})`); g.addColorStop(1, 'rgba(36,12,6,0)');
+          ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+        }
+      }
+      ctx.restore();
+    }
     ctx.restore();
   }
 
