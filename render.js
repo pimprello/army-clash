@@ -24,6 +24,7 @@ const CO = require('./coldopen.js');
 const AR = RVB.AR;
 const C = require('./creative.js');
 const { makeTitle, nounOf } = require('./titles.js');
+const SEO = require('./seo.js');   // (2026-12-12: titles, descriptions, tags and hashtags to what gets videos found and clicked)
 const { Cliff } = require('./cliffhanger.js');
 // (rules.ui.notch, Rellz 2026-11-21: "nothing in the UI should be in the top 190 px": the phone's notch and YouTube's top bar)
 const NOTCH = !!(require('./rules.json').ui || {}).notch;
@@ -1031,10 +1032,10 @@ async function main() {
     low: Fx.low, falls: Fx.falls || [], drops: Fx.drops || [], strike: Fx.strike, hazard: Fx.hazard, wild: wild || custom || (three && invent3), three, clickbait, seed,
     xf: game.xf || {}, world: game.worldLog || [], label: RVB.labelOf, mvp: game.best && game.best[game.winner],
     mode: game.mode || undefined, heroes: mode === 'heroes' ? heroTeam : undefined, skins: skinNames, tribes: tf,
-    recent: pastVideos.slice(-12).map(v => v.title), eras: three ? null : eras,
+    recent: pastVideos.slice(-40).map(v => v.title), eras: three ? null : eras, weight: SEO.weights(SEO.readViews(__dirname)),
   });
   // a special's own clickbait title (one of its lines, by seed); everything else keeps the usual title
-  const title = special ? special.titles[seed % special.titles.length] : title0, titleKind = special ? 'special' : titleKind0;
+  const title = special ? SEO.title(special.titles[seed % special.titles.length]) : title0, titleKind = special ? 'special' : titleKind0;
   const hook = title;
   const MAP_NAME = { open: 'open field', rocks: 'rocky field', ruins: 'ruins', trenches: 'trenches', city: 'city rooftops', forest: 'forest', bombed: 'bombed city', enchanted: 'fantasy land', canyon: 'canyon',
     godboard: 'Godboard (a giant chessboard)', furnace: 'World Furnace (lava)', frozen: 'Frozen End (ice)', grave: "Titan's Grave", overgrown: 'Overgrown Kingdom', clockwork: 'Clockwork Colosseum', shattered: 'Shattered Sky (floating islands)', mirror: 'Mirror Dimension', castle: 'Castle Siege',
@@ -1104,22 +1105,26 @@ async function main() {
     long1: LONG1 ? { T: +BC_T.toFixed(1), moments: BC_MOMENTS.map(x => +x.toFixed(2)), phases: bcPhases.map(ph => ({ name: ph.name, t0: +ph.t0.toFixed(1) })), chapters: bcChapters.map(c => ({ name: c.name, at: +c.at.toFixed(2) })), peak: bcPeakVt != null ? +bcPeakVt.toFixed(2) : null, thumbAt: bcThumbVt != null ? +bcThumbVt.toFixed(2) : null,
       waves: bcWaves, sides: [0, 1].map(LARMY), teams: [0, 1].map(LNAME), cols: [0, 1].map(i => RVB.TEAMS[i].c), arn: BC ? BC.ARN : null, start: START0, winner: game.winner, map } : undefined,
     title: Holiday.title(HOL, title),
-    description: [
-      `⚔️ ${ids.map(i => `${EMOJI[pair[i]] || ''}${who(i)}${three ? '' : `${formations[i]} formation, `}${game.start[i]} troops)`).join(' vs ')} ⚔️`,
-      '',
-      `💬 Who wins? Drop your pick in the comments BEFORE the battle ends!`,
-      '',
-      `${ids.map(i => `${EMOJI[pair[i]] || ''}${showNames ? armyName(i) : `${ns[i]} ${armyName(i)}`}`).join(' vs ')} — a ${Math.round(DUR)}-second ${three ? 'three-way ' : ''}${GENRE[era] || ''}army battle simulation on the ${MAP_NAME[map] || map} map. Pure strategy and chance — no real footage. Every troop has its own class, tactics and personality.${game.mode && MODE_LINE[game.mode] ? ' ' + MODE_LINE[game.mode] : ''}${classLine}`,
-      ...(tribeLine ? ['', `🏴 ${tribeLine}`] : []),
-      '',
-      `🔔 New battle every day on Army Clash · Tower Clash · Territory Clash — subscribe and hit the bell!`,
-      '',
-      `#shorts #armyclash #battlesimulation #epicbattle #${ns.map(n => n.toLowerCase().replace(/ /g, '')).join('vs')}${three ? ' #1v1v1' : ''}${era !== 'mixed' ? ` #${era}battle` : ''} #whowins #strategy #clashuniverse`,
-    ].join('\n'),
-    tags: clickbait ? [] : unique([
+    // (2026-12-12, seo.js) the hook line first, with the words people search for (search and the "more" fold show it), then the
+    // question, the line-up and the rest, why subscribe, and 5 hashtags at the end (research: 3-5; more dilutes them)
+    description: SEO.short({
+      hook: `${ids.map(i => `${EMOJI[pair[i]] || ''}${showNames ? armyName(i) : `${ns[i]} ${armyName(i)}`}`).join(' vs ')}: who would win? A ${Math.round(DUR)}-second ${three ? 'three-way ' : ''}army battle simulation ⚔️`,
+      ask: `💬 Pick a side in the comments BEFORE the battle ends, then watch to the last second!`,
+      lines: [
+        `⚔️ ${ids.map(i => `${EMOJI[pair[i]] || ''}${who(i)}${three ? '' : `${formations[i]} formation, `}${game.start[i]} troops)`).join(' vs ')}`,
+        '',
+        `${GENRE[era] ? GENRE[era].trim().replace(/^./, c => c.toUpperCase()) + ' battle' : 'Battle'} on the ${MAP_NAME[map] || map} map. Pure strategy and chance, no real footage: every troop has its own class, tactics and personality.${game.mode && MODE_LINE[game.mode] ? ' ' + MODE_LINE[game.mode] : ''}${watchFor}`,
+      ],
+      extra: [tribeLine ? `🏴 ${tribeLine}` : ''],
+      cta: SEO.CTA,
+      tagsLine: SEO.hashtags(['shorts', 'armyclash', 'battlesimulation', 'whowouldwin', ns.length === 2 && (ns[0] + ns[1]).length <= 18 ? `${ns[0]}vs${ns[1]}` : 'epicbattle']),
+    }),
+    // (2026-12-12) tags through seo.js: the match-up and the search phrases first, no filler, under YouTube's limit; the
+    // clickbait slot gets them too now (its title still names who fights)
+    tags: SEO.tags([ids.map(i => (showNames ? armyName(i) : `${ns[i]} ${armyName(i)}`).toLowerCase()).join(' vs '), SEO.SEARCH.army, unique([
       `${ns[0].toLowerCase()} vs ${ns[1] ? ns[1].toLowerCase() : ''}`,
       'army battle', 'battle simulation', 'army simulation', 'who wins', 'army clash', 'epic battle', 'strategy game',
-      'battle royale', 'military simulation', 'army vs army', 'troop simulation', 'unit battle', 'troop battle',
+      'military simulation', 'army vs army', 'troop simulation', 'unit battle', 'troop battle',
       ids.map(i => (showNames ? armyName(i) : `${ns[i]} ${armyName(i)}`).toLowerCase()).join(' vs '),
       'shorts', 'short video', 'viral shorts', 'clash game', 'clash universe', ...(special ? special.tags : []),
     ]
@@ -1132,7 +1137,7 @@ async function main() {
       .concat(heavyIn('tank') ? ['tank battle', 'tank vs infantry'] : []).concat(heavyIn('dragon') ? ['dragon battle', 'fantasy dragon'] : []).concat(heavyIn('mech') ? ['mech battle', 'giant robot'] : [])
       .concat(standout.map(k => RVB.labelOf(k).replace(/^THE /, '').toLowerCase()))
       .concat(rules.classes && rules.classes.on ? [...new Set(unitsAtStart.filter(k => RVB.UNIT[k] && !RVB.UNIT[k].uncounted).map(k => RVB.CLASSES[RVB.classOf(k)[0]].plural.toLowerCase()))].slice(0, 4) : [])
-    ).slice(0, 30),
+    )]),
     teams: pair,
     troops,
     units: unitsAtStart,
@@ -1176,7 +1181,7 @@ async function main() {
   // (2026-12-02) the Easter eggs: the description lists the ones that were really on screen and asks for the times they were
   // spotted (rewatch bait); the long battle's line goes to long.js (meta.eggLine)
   const eggLine = EGG ? EGG.line(LONG1) : '';
-  { const more = [LONG1 ? '' : eggLine, FUN && FUN.on && FUN.guest ? FUN.guestLine() : ''].filter(Boolean).join('\n'); if (more) meta.description = `${meta.description}\n\n${more}`.slice(0, 4900); }
+  { const more = [LONG1 ? '' : eggLine, FUN && FUN.on && FUN.guest ? FUN.guestLine() : ''].filter(Boolean).join('\n'); if (more) meta.description = (meta.description.includes(SEO.CTA) ? meta.description.replace(SEO.CTA, `${more}\n\n${SEO.CTA}`) : `${meta.description}\n\n${more}`).slice(0, 4900); }
   if (FUN && FUN.on) meta.fun = FUN.meta();
   if (EGG) { meta.eggs = EGG.meta(); if (eggLine) meta.eggLine = eggLine; }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));

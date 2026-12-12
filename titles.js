@@ -6,6 +6,7 @@
 // - no "#shorts" in the title (the description has the hashtags)
 // - never misleading: every claim comes from what happened in this battle
 'use strict';
+const SEO = require('./seo.js');
 
 // How each army type is named in a title. count: true when "<number> <noun>" is accurate (the army is mostly that troop).
 const NOUN = {
@@ -79,7 +80,7 @@ function makeTitle(f) {
   // the big troop batch and the new systems: only things that really happened in this battle
   const x = f.xf || {}, L = k => (f.label ? f.label(k) : k.toUpperCase()).replace(/^THE /, '');
   const tc2 = s => s.split(' ').map(w => (w.length > 2 ? w.charAt(0) + w.slice(1).toLowerCase() : w.toLowerCase())).join(' ');
-  for (const k of f.falls) if (!['dragon', 'tank', 'giant', 'mech', 'cannon'].includes(k)) { facts.push(`The ${tc2(L(k))} Went DOWN 💀`); break; }
+  // (2026-12-12: "The ... Went DOWN 💀" was the weakest title the channel ever posted (1 to 8 views each): no longer used)
   if (x.godEater) facts.push('A Peasant Became a GOD 😱', 'This PEASANT Ate a God 😳');
   if (x.possess) facts.push(`They STOLE the ${tc2(L(x.possess))} 😈`);
   if (x.fusion) facts.push('12 Skeletons FUSED Into a Giant 💀');
@@ -158,7 +159,19 @@ function makeTitle(f) {
   else if (f.mode === 'hill' && x.hillTeam === w) facts.push('They Took the HILL and Won 🚩');
   // (2026-11-21, the cliffhanger ending) the Short doesn't show who wins, so no title may tell
   if (f.cliff) for (let q = facts.length - 1; q >= 0; q--) if (/\bWins?\b|\bWon\b|REVENGE|FELL|Held the Line|LOST the Duel/i.test(facts[q])) facts.splice(q, 1);
-  if (f.clickbait) return { title: pick(facts.some(t => !(f.recent || []).includes(t)) ? facts : ['Wait for the ENDING... 😳', 'I Did NOT Expect This 😳', 'This Got WAY Too Intense 🔥', 'Nobody Saw This Coming 🤯', 'Watch Till the END 👀']), kind: 'clickbait' };
+  // (2026-12-12) the clickbait slot: the views showed that a teaser with no names ("They Were OUTNUMBERED...", 5 to 14 views)
+  // loses to a concrete match-up ("The Wolf Pack Hunts Vampires Tonight", 229): so it names who fights, then hooks
+  const vsName = N === 2 && !f.nations ? `${names[0]} vs ${names[1]}` : N === 2 && f.nations ? `${f.nations[f.teams[0]]} vs ${f.nations[f.teams[1]]}` : '';
+  const hooks = [];
+  if (vsName && names[0] !== names[1]) {
+    for (const ft of facts) { const t = `${vsName}: ${ft}`; if (t.length <= 62) hooks.push(t); }
+    hooks.push(`${vsName}... Nobody Saw This Coming 😳`, `Who Would Win? ${vsName} 🤔`, `${vsName} (WAIT For The End) 👀`, `I Made ${names[0]} Fight ${names[1]} 😳`);
+  }
+  if (f.clickbait) {
+    const pool = (hooks.length ? hooks : facts.length ? facts : ['Wait for the ENDING... 😳', 'I Did NOT Expect This 😳', 'This Got WAY Too Intense 🔥', 'Nobody Saw This Coming 🤯', 'Watch Till the END 👀']).filter(t => t.length <= 62);
+    const c = SEO.choose(pool.map(t => [SEO.kindOf(t), t]), { recent: f.recent, w: f.weight, r: ((f.seed >>> 4) % 997) / 997 });
+    return { title: SEO.title(c[1]), kind: c[0] };
+  }
 
   // 2. the match-up itself, written to be specific and short
   const options = [];
@@ -195,6 +208,8 @@ function makeTitle(f) {
       options.unshift(`${word(ea)} vs ${word(eb)}: ${names[0]} vs ${names[1]} ⏳`);
     }
     if (names[0] !== names[1]) options.push(`Can ${names[1]} Survive ${cap(names[0])}? ${emo[0] || '😳'}`);
+    // (2026-12-12) the phrase people search for, and the match-up with a hook after it
+    if (names[0] !== names[1]) options.push(`Who Would Win? ${names[0]} vs ${names[1]} ${emo[0] || '🤔'}`, `${names[0]} vs ${names[1]}... Who Would REALLY Win? ${emo[1] || '🤔'}`);
   }
   // battle modes are the hook, so their titles come first; skins name the armies ("Neon Knights vs Shadow Knights")
   const nm = ids.map(t => (f.nations ? f.nations[f.teams[t]] : names[t]));
@@ -211,11 +226,15 @@ function makeTitle(f) {
   if (N === 2 && f.mode === 'hill') modeOpts.push(`🚩 KING OF THE HILL: ${nm[0]} vs ${nm[1]}`, `Hold the HILL to Win? ${nm[0]} vs ${nm[1]} 🚩`);
   if (modeOpts.length) options.splice(0, options.length, ...modeOpts);
   else if (N === 2 && !f.nations && sk[0] && sk[1]) options.push(`${sk[0]}${names[0]} vs ${sk[1]}${names[1]} ${emo[0] || '🔥'}`);
-  // sometimes lead with what happened instead (a strong, true outcome hint)
+  // sometimes lead with what happened instead (a strong, true outcome hint), better still with the match-up in front of it
   if (facts.length && ((f.seed >>> 5) % 3 === 0)) options.push(...facts);
-  let t = pick(options);
-  if (t.length > 60) t = options.find(o => o.length <= 60 && !(f.recent || []).includes(o)) || options.find(o => o.length <= 60) || t.slice(0, 60);
-  return { title: t, kind: 'title' };
+  if (hooks.length && ((f.seed >>> 6) % 2 === 0)) options.push(...hooks.slice(0, 3));
+  // (2026-12-12) chosen by kind, each kind weighted by the views it has pulled on this channel (stats/views.json, seo.js
+  // weights), never a title from the last 40 videos while another is left, and kept short enough for the feed
+  const cs = options.filter(o => o.length <= 62).map(o => [SEO.kindOf(o), o]);
+  const c = SEO.choose(cs.length ? cs : options.map(o => [SEO.kindOf(o), o]), { recent: f.recent, w: f.weight, r: ((f.seed >>> 3) % 997) / 997 });
+  const t = SEO.title(c[1]);
+  return { title: t, kind: c[0] };
 }
 
 module.exports = { makeTitle, NOUN, nounOf };

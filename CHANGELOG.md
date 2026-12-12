@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-12: titles, descriptions, tags and hashtags (seo.js, SEO.md)
+
+Rellz: "increase views and subs and impressions ... make descriptions better and especially titles for both longs and shorts ... tags ... clickbait titles do your research first". Researched first (SEO.md), then: new shared `seo.js`; Shorts descriptions start with a hook line holding the search words ("who would win", "battle simulation", "tower defense", "map war"), then the question, the details, a subscribe line, and 5 hashtags (was 9 to 10); tags cleaned of filler and capped; Army titles picked by kind weighted by views, the clickbait slot names who fights, "Went DOWN" retired, "Who Would Win?" titles added; Tower: six new hooks in the shape of its best titles, no title from the last 60 videos again; Territory: "who would win" and "guess" hooks, titles give the war's real length (50 s, not 60), no repeats; longs: new titles (search words early, under 70 characters, never one an earlier long used), a keyword first line, 3 hashtags, cleaned tags; upload.js sets the language; holiday titles say "🎄 Christmas: " so the hook still fits the feed.
 ## 2026-12-12: Lava with depth (lava.js, from the Tower Clash chat)
 
 - (Rellz, Tower Clash chat: "make the lava look more realistic") `lava.js` (the same file in both games) gives every flow of lava depth and movement: a second, bigger layer of crust plates drifting slower (the crust breaks at two scales and its tile never shows), hot upwellings glowing up through it and cooler dark rafts riding on it, all drifting with the flow (`body` option `box`: the area it covers; Army's sudden-death lava and shrinking arena pass theirs). Looks only.
