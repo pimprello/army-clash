@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-12 17:33 | Fire Army vs Ice Army: Who Wins? ❄️ | Green wins | https://youtube.com/shorts/rnrmMqpGz0A |
 | 2026-12-12 13:42 | 🏰 LIVING FORTRESS vs Orcs | Lavender wins | https://youtube.com/shorts/GneAo2zsFoc |
 | 2026-12-11 21:48 | The Spider Queen Went DOWN 💀 | Cyan wins | https://youtube.com/shorts/uUex9nE30Qk |
 | 2026-12-11 17:43 | An Army Of GIANTS vs Tiny Soldiers 😱 | Sweden wins | https://youtube.com/shorts/YoTwf9Vv9QE |

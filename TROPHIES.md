@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 642 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 643 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -79,10 +79,10 @@ Records from 642 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - DRAGON SLAYER: 26
 - SIEGE GOLEM SLAYER: 28
 - ACID LEVIATHAN SLAYER: 29
-- HYDRA SLAYER: 31
 - CYCLOPS SLAYER: 31
+- HYDRA SLAYER: 32
 - STORM COLOSSUS SLAYER: 32
-- IRONHORN SLAYER: 35
+- IRONHORN SLAYER: 36
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
 - SPIDER QUEEN SLAYER: 42
@@ -93,10 +93,10 @@ Records from 642 battles with trophies (videos from 1 November 2026 on). Rebuilt
 ## Mutations (rarest first)
 
 - vampiric: 11
-- wings: 45
+- wings: 46
 - spellward: 52
 - venom: 96
-- swift: 102
+- swift: 103
 - spikes: 121
 - regen: 125
 
@@ -174,11 +174,11 @@ Records from 642 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Frostmere Clan | 32 | 13 | 19 | 996 | 1 won | 3 |
 | Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
 | Highmoor Clan | 21 | 13 | 8 | 708 | 4 won | 7 |
+| Duskwing Tribe | 32 | 12 | 19 | 1233 | 2 won | 2 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
 | Nightjar Company | 17 | 12 | 5 | 598 | 1 lost | 6 |
 | Thornwood Company | 20 | 12 | 8 | 590 | 2 lost | 9 |
-| Duskwing Tribe | 31 | 11 | 19 | 1201 | 1 won | 2 |
 | Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
 
 ### Great rivalries
@@ -194,6 +194,7 @@ Records from 642 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)
 - 2026-12-12 13:42: The Highmoor Clan Take the Overgrown Throne (4 wins in a row · 48 kills)
 - 2026-12-11 21:48: The Thornheart Circle Take the Canyon Pass (16th win · 52 kills)
 - 2026-12-11 17:43: The Zenith Cohort Take the Battlefield (6th win · 44 kills)
@@ -203,4 +204,3 @@ Records from 642 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-10 13:44: The Brightwater Tribe Take the Frozen End (14th win · 42 kills)
 - 2026-12-09 21:39: The Coven of Ash Take the Battlefield (revenge! · 3 wins in a row · 19 kills)
 - 2026-12-09 17:50: The Badger Platoon Take the Swamp Shrine (9th win · 30 kills)
-- 2026-12-09 13:48: The Mossback Tribe Take the Canyon Pass (21st win · 15 kills)
