@@ -2124,7 +2124,7 @@
   },
   "combat": {
     "on": true,
-    "armySize": 0.5,
+    "armySize": 0.3,
     "hp": 0.7,
     "moves": true,
     "fewerBullets": true,
@@ -2327,10 +2327,12 @@
     "rings": true,
     "unstick": true
   },
+  "titanThrow": { "on": true, "cd": 5, "windup": 0.8, "min": 140, "max": 470, "splash": 60, "dmg": 3 },
+  "build": { "on": true, "first": 6, "every": 11, "max": 2, "build": 1.6 },
   "titans": {
     "on": true,
-    "min": 3,
-    "max": 4,
+    "min": 1,
+    "max": 2,
     "hp": 0.75,
     "pay": 0.4,
     "graveyard": true,
@@ -2338,10 +2340,7 @@
     "graveHp": 0.7,
     "graveMax": 1,
     "graveLate": 9,
-    "giants": [
-      1,
-      2
-    ]
+    "giants": [0, 1]
   },
   "affinity": {
     "on": true,

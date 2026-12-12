@@ -2377,6 +2377,7 @@ const RVB = (() => {
       if (this.opts.realism && this.opts.realism.on) this.realInit();
       // rules.titans (two or three titans in every army, the graveyard spell) and rules.affinity (troops fed by their element)
       if (this.opts.titans && this.opts.titans.on) { this.titansOn = true; this.graveOn = this.opts.titans.graveyard !== false; this.ext = true; this.g5 = { pools: [], fx: [], globs: [], graves: [] }; }
+      this.clearInit();   // (rules.titanThrow, rules.build: ARMY_CLEAR)
       // (sixth batch) the merchant's spell book, expendable small troops, remains and a cleaner battlefield
       if (this.opts.spells && this.opts.spells.on) { this.spellsOn = true; this.ext = true; }
       if (this.opts.expendable && this.opts.expendable.on) this.expOn = true;
@@ -3431,6 +3432,7 @@ const RVB = (() => {
       if (this.affOn) this._elK = null;
       if (this.shine) { this._shXk = null; this._shBx = undefined; this.shineBoom(a); }
       if (this.ext) this.explodeFx(a);
+      if (a.th && this.throwOn) this.throwImpact(a);
       if (this.camEv) this.camEv.push({ type: 'blast', x: a.x, y: a.y, kind: a.kind });
       this.booms.push({ x: a.x, y: a.y, r: a.splash, t: 0, magic: a.kind === 'fireball', zap: a.kind === 'lightning' });
       if (this.slashes && this.stains) this.scorch(a.x, a.y, a.splash, big);
@@ -4387,6 +4389,7 @@ const RVB = (() => {
       if (this.blood && this.bPools.length) this.drawBloodGround(ctx);
       if (this.remains) this.drawRemains(ctx);
       if (this.sp3) { this.drawSp3Ground(ctx); this.drawSp3Under(ctx); }
+      if (this.throwOn) this.drawThrowsUnder(ctx);
       if (this.pk) this.pkGround(ctx);
       if (this.market2) this.drawMarketFx(ctx, false);
       // (logic) nothing on the ground covers a tree, a rock or a wall: acid, lava and frost pools, blood, bones, spell areas
@@ -4489,6 +4492,7 @@ const RVB = (() => {
       if (ART) this.flushArt(ctx);
       if (SH) { this.shineEnd(mainCtx, ctx); ctx = mainCtx; }
       this.drawShots(ctx);
+      if (this.throwOn) this.drawThrows(ctx);
       if (this.cast3on) this.drawCast3Fx(ctx);
       if (this.c4on) this.drawCast4Fx(ctx);
       if (this.g5) this.drawCast5Fx(ctx);
@@ -4584,7 +4588,7 @@ const RVB = (() => {
         // with intelligent combat on, the followed fighter's type and speciality too
         if (this.cmb) { ctx.font = font(20, 800); strokeText(ctx, `${labelOf(u.type).replace(/^THE /, '')} · ${specOf(u.type)}`, wx, ty - 54, '#FFFFFF', COL.ink, 5); }
         // (2026-12-06) the followed troop's kills so far (from 3), so a viewer sees why the camera picked it
-        if ((u.kills || 0) >= 3) { ctx.font = font(19, 800); strokeText(ctx, `${u.kills} KILLS`, wx, ty - (this.cmb ? 80 : 54), '#FFD23F', COL.ink, 5); }
+        if ((u.kills || 0) >= 3 && !/KILLS/.test(this.tag.text || '')) { ctx.font = font(19, 800); strokeText(ctx, `${u.kills} KILLS`, wx, ty - (this.cmb ? 80 : 54), '#FFD23F', COL.ink, 5); }
         ctx.textBaseline = 'alphabetic'; ctx.globalAlpha = 1;
       }
       if (this.wq) this.worldMid(ctx);
@@ -7645,6 +7649,7 @@ const RVB = (() => {
           return true;
         }
       }
+      if (this.throwOn && !u.dead && isTitan(u.type) && !U.lob && this.phase === 'fight') this.titanThrow(u, U, t);
       if (U.abil) this.ability(u, U, h, t);
       if (U.abil2 && !u.dead) this.ability2(u, U, h, t);
       if (U.abil3 && !u.dead && this.ability3(u, U, h, t)) return true;
@@ -7920,7 +7925,8 @@ const RVB = (() => {
         }
       }
       if (this.fields.length) this.fields = this.fields.filter(f => !f.done);
-      if (this.calls.length) { for (const c of this.calls) if (!c.done && T >= c.at) { c.done = true; this.explode({ team: c.team, kind: c.kind, x: c.x, y: c.y, splash: c.r, dmg: c.dmg, from: c.from }); } this.calls = this.calls.filter(c => !c.done); }
+      if (this.buildOn) this.buildTick();
+      if (this.calls.length) { for (const c of this.calls) if (!c.done && T >= c.at) { c.done = true; this.explode({ team: c.team, kind: c.kind, x: c.x, y: c.y, splash: c.r, dmg: c.dmg, from: c.from, el: c.el, th: c.th }); } this.calls = this.calls.filter(c => !c.done); }
       if (this.spawnQ.length) {
         for (const s of this.spawnQ) {
           if (s.done || T < s.at) continue;
@@ -8973,6 +8979,7 @@ const RVB = (() => {
       if (CAST4_SET.has(u.type)) return this.drawCast4(ctx, u, x, y, tm);
       if (CAST5_SET.has(u.type)) return this.drawCast5(ctx, u, x, y, tm);
       if (CAST6_SET.has(u.type)) return this.drawCast6(ctx, u, x, y, tm);
+      if (u.type === 'stonetower') return this.drawWatchtower(ctx, u, x, y, tm);
       if (PK_SET.has(u.type)) return this.drawPick(ctx, u, x, y, tm);
       const r = u.r, f = u.face, fx = Math.cos(f), fy = Math.sin(f), px = -fy, py = fx, INK = COL.ink, T = this.t, lg = u.lunge || 0;
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -17925,7 +17932,212 @@ const RVB = (() => {
     },
   };
 
-  Object.assign(Army.prototype, ARMY_EXT, ARMY_DRAW, ARMY_MAPS, ARMY_EXT2, ARMY_DRAW2, ARMY_COMBAT, ARMY_TRIBES, ARMY_TRIBES_DRAW, ARMY_PACE, ARMY_UI2, ARMY_WORLD, ARMY_FX2, ARMY_SMART, ARMY_CAST3, ARMY_CAST3_DRAW, ARMY_EVOLVE, ARMY_THUMB, ARMY_NAV, ARMY_MINDS, ARMY_CLASS, ARMY_CAST4, ARMY_MARKET2, ARMY_ANIM, ARMY_SHINE, ARMY_CAST5, ARMY_SP3, ARMY_BLOOD, ARMY_HUMAN, ARMY_PICKS, ARMY_FUN);
+  // ===== Clear battles (Rellz, 2026-12-12: "You can't tell what's happening there's too much ... make more ranged so titan rock guy
+  // should throw rock fire titan fireball ... less people on screens make more focus ability and attacks ... make them able to build
+  // towers in random places that stay until damaged"). Read first (game-design readability: Elden Ring / League of Legends clarity
+  // notes, Final Fantasy XVI's Eikon fights): a big attack is telegraphed before it lands (a wind-up and a mark on the ground for
+  // about 0.8 s), each kind of attack keeps one colour and one shape, the important action is the one thing the eye goes to, and
+  // effects never sit over the action for long. So:
+  //  * rules.titanThrow: every titan hurls its element at the thickest knot of enemies: the rock titans boulders, the fire titans
+  //    fireballs, the ice titans ice shards, the storm titans thunder orbs, the acid ones acid globs, the bone colossus skulls and the
+  //    Worldroot logs. A wind-up (the titan glows and rears back) with a pulsing ring where it will land, then a high arc with its
+  //    shadow on the ground, a big impact and what its element leaves behind (lava, ice, acid, a lightning crack). No dice: the
+  //    target is the densest knot in reach, the timing from the battle clock and the titan's number.
+  //  * rules.build: each army raises watchtowers at spots of its own around its army (their own dice), built up in scaffolding over
+  //    1.6 s, then an archer on top shoots; a tower stays until it is knocked down. At most two standing per army.
+  const THROW_EL = { magmacolossus: 'fire', hydra: 'fire', glaciergiant: 'ice', mammoth: 'ice', stormcolossus: 'storm', stareater: 'star', acidwyrm: 'acid',
+    spiderqueen: 'acid', bonecolossus: 'bone', worldroot: 'log' };
+  const THROW_LOOK = {
+    rock: { name: 'BOULDER', col: '#8A8F98', glow: '#FDE68A', call: 'boulder', size: 22 },
+    fire: { name: 'FIREBALL', col: '#FF7A1A', glow: '#FFD166', call: 'fireball', size: 22 },
+    ice: { name: 'ICE SHARD', col: '#9BE7FF', glow: '#E0F7FF', call: 'boulder', size: 20 },
+    storm: { name: 'THUNDER ORB', col: '#A78BFA', glow: '#E9D5FF', call: 'lightning', size: 19 },
+    star: { name: 'FALLING STAR', col: '#FEF3C7', glow: '#FFFFFF', call: 'fireball', size: 19 },
+    acid: { name: 'ACID GLOB', col: '#84CC16', glow: '#D9F99D', call: 'boulder', size: 19 },
+    bone: { name: 'SKULL', col: '#F5F0E1', glow: '#FDE68A', call: 'boulder', size: 19 },
+    log: { name: 'TREE TRUNK', col: '#7A5A3A', glow: '#FDE68A', call: 'boulder', size: 19 },
+  };
+  UNIT.stonetower = { r: 30, hp: 40, dmg: 1.5, cd: 1.1, range: 330, speed: 0, cost: 2, ranged: true, bolt: 1100, rank: 2, armor: 0.5, uncounted: true, immovable: true, sound: 'volley' };
+  ROSTER.stonetower = 1; HPBAR.stonetower = 1; MACHINE.stonetower = 1; BLOOD_OF.stonetower = 'dust'; UNIT_ERA.stonetower = 'medieval';
+  UNIT_LABEL.stonetower = 'STONE TOWER'; SPEC.stonetower = 'SHOOTS FROM ABOVE';
+  CLASSES.engineer.subs.gadget[1].push('stonetower'); CLASS_OF.stonetower = ['engineer', 'gadget'];
+  const ARMY_CLEAR = {
+    clearInit() {
+      const TH = this.opts.titanThrow, BU = this.opts.build;
+      this.throwOn = !!(TH && TH.on && this.titansOn); this.TH = TH;
+      this.buildOn = !!(BU && BU.on); this.BU = BU;
+      this.throws = []; this.towers = [];
+      if (this.buildOn) this.BR = rng(((this.seed >>> 0) ^ 0x70E3B1) >>> 0);
+    },
+    // a titan's throw: called every tick for each titan
+    titanThrow(u, U, t) {
+      const T = this.fightT, TH = this.TH, el = THROW_EL[u.type] || 'rock', L = THROW_LOOK[el];
+      if (u.thr) {
+        const q = u.thr;
+        u.face = Math.atan2(q.y - u.y, q.x - u.x);
+        if (T < q.at) return;
+        // the throw: a high arc, landing as an impact of its element
+        u.thr = null; u.lunge = 1;
+        const d = Math.hypot(q.x - u.x, q.y - u.y), fl = 0.5 + d / 950, dk = u.dmgK || 1;
+        this.calls.push({ x: q.x, y: q.y, at: T + fl, t0: T, r: TH.splash || 60, dmg: (TH.dmg || 3) * dk, team: u.team, from: u, kind: L.call, hide: true, el, th: 1 });
+        this.throws.push({ el, x0: u.x + Math.cos(u.face) * u.r * 0.5, y0: u.y + Math.sin(u.face) * u.r * 0.5 - u.r * 0.6, x1: q.x, y1: q.y, T0: T, T1: T + fl, ring: q.ring });
+        this.snd(el === 'fire' || el === 'star' ? 'flame' : el === 'storm' ? 'zap' : 'thunk', { pan: (u.x - AR.x) / AR.w * 1.4 - 0.7, gain: 1 });
+        u.thrN = (u.thrN || 0) + 1;
+        return;
+      }
+      if (!u.thrAt) u.thrAt = T + 2.5 + (u.uid || 0) % 5 * 0.6;
+      if (T < u.thrAt) return;
+      // the thickest knot of enemies in reach, or whatever it is fighting if that is far enough away
+      const far = p => p && Math.hypot(p.x - u.x, p.y - u.y), lo = TH.min || 140, hi = TH.max || 470;
+      const d = this.densest(u.team, 64), tg = d && far(d) > lo && far(d) < hi ? d : t && !t.dead && far(t) > lo && far(t) < hi ? t : null;
+      if (!tg) { u.thrAt = T + 0.6; return; }
+      u.thrAt = T + (TH.cd || 5) + (TH.windup || 0.8);
+      const ring = { x: tg.x, y: tg.y, t0: T, t1: T + (TH.windup || 0.8), el, done: false };
+      u.thr = { x: tg.x, y: tg.y, at: T + (TH.windup || 0.8), t0: T, ring };
+      this.throws.push({ el, ringOnly: true, ring, u });
+      // the camera may come in for the first throw of a titan (only the director decides)
+      if (this.camEv && !u.thrSpot) { u.thrSpot = 1; this.camEv.push({ type: 'spot', x: (u.x + tg.x) / 2, y: (u.y + tg.y) / 2, prio: 72, dur: 1.6, z: 1.35 }); }
+    },
+    // where a throw lands: what its element leaves behind
+    throwImpact(a) {
+      const G = this.g5, T = this.fightT, by = a.from && !a.from.dead ? a.from : null;
+      for (const f of this.throws) if (f.ring && f.ring.x === a.x && f.ring.y === a.y) f.ring.done = true;
+      (this.thrHits || (this.thrHits = [])).push({ el: a.el, x: a.x, y: a.y, r: a.splash, t0: this.t });
+      if (this.thrHits.length > 12) this.thrHits.shift();
+      if (G && (a.el === 'fire' || a.el === 'ice' || a.el === 'acid')) this.pool5(a.x, a.y, a.splash * 0.9, a.el, a.team, by, this.poolDur(2.4));
+      if (a.el === 'storm') for (const o of this.near(a.x, a.y, a.splash + 30)) if (!o.dead && o.team !== a.team && !UNIT[o.type].uncounted && UNIT[o.type].rank !== 0) o.stunT = Math.max(o.stunT || 0, T + 0.6);
+      const col = THROW_LOOK[a.el] ? THROW_LOOK[a.el].col : '#9AA0AA';
+      this.burst(a.x, a.y, col, 14, 360, 0.55, 8);
+      if (a.el === 'rock' || a.el === 'log' || a.el === 'bone') this.burst(a.x, a.y, '#A8A29E', 10, 220, 0.8, 9, -40);
+      this.shake(6);
+    },
+    // the builders: each army raises watchtowers around itself
+    buildTick() {
+      const BU = this.BU, T = this.fightT;
+      if (this.phase !== 'fight' || T < (BU.first || 6)) return;
+      this.towers = this.towers.filter(w => !w.dead);
+      for (let tm = 0; tm < this.N; tm++) {
+        const key = 'bAt' + tm;
+        if (this[key] === undefined) this[key] = (BU.first || 6) + tm * 0.9;
+        if (T < this[key]) continue;
+        this[key] = T + (BU.every || 11);
+        const mine = this.units.filter(o => !o.dead && o.team === tm && !UNIT[o.type].uncounted);
+        if (mine.length < 3 || this.towers.filter(w => w.team === tm).length >= (BU.max || 2)) continue;
+        // a spot of its own: near the army's middle, out to the side or behind it, off the obstacles and the other towers
+        let cx = 0, cy = 0; for (const o of mine) { cx += o.x; cy += o.y; } cx /= mine.length; cy /= mine.length;
+        let p = null;
+        for (let k = 0; k < 8 && !p; k++) {
+          const an = this.BR.range(0, TAU), rr = this.BR.range(90, 230), q = { x: clamp(cx + Math.cos(an) * rr, AR.x + 50, AR.x + AR.w - 50), y: clamp(cy + Math.sin(an) * rr, AR.y + 60, AR.y + AR.h - 60), r: 24 };
+          if (this.obstacles.length) for (let j = 0; j < 3; j++) this.pushOut(q);
+          if (this.towers.some(w => Math.hypot(w.x - q.x, w.y - q.y) < 120)) continue;
+          if (this.units.some(o => !o.dead && UNIT[o.type].immovable && Math.hypot(o.x - q.x, o.y - q.y) < 60)) continue;
+          p = q;
+        }
+        if (!p) continue;
+        const w = this.addUnit(tm, 'stonetower', p.x, p.y);
+        w.buildT0 = T; w.cd = (BU.build || 1.6) + 0.3; w.face = Math.atan2(this.N === 2 ? (cy < AR.y + AR.h / 2 ? 1 : -1) : 0, 0);
+        this.towers.push(w);
+        this.burst(p.x, p.y, '#C9A36A', 10, 180, 0.5, 6, -30);
+        this.snd('thunk', { pan: (p.x - AR.x) / AR.w * 1.4 - 0.7, gain: 0.8 });
+      }
+    },
+    // ----- drawing -----
+    // the marks on the ground (under the troops): the target ring of a throw on its way, and the scorch where one landed
+    drawThrowsUnder(ctx) {
+      const T = this.fightT, t = this.t;
+      for (const h of this.thrHits || []) {
+        const a = t - h.t0; if (a > 0.6) continue;
+        const k = a / 0.6, L = THROW_LOOK[h.el] || THROW_LOOK.rock;
+        ctx.globalAlpha = 0.7 * (1 - k); ctx.beginPath(); ctx.arc(h.x, h.y, h.r * (0.6 + 0.8 * k), 0, TAU); ctx.lineWidth = 6 * (1 - k) + 1; ctx.strokeStyle = L.glow; ctx.stroke();
+      }
+      for (const f of this.throws) {
+        const g = f.ring; if (!g || g.done || T > (f.T1 || g.t1) + 0.05) continue;
+        const L = THROW_LOOK[g.el] || THROW_LOOK.rock, k = clamp((T - g.t0) / Math.max(0.01, (f.T1 || g.t1) - g.t0), 0, 1), R = (this.TH.splash || 60);
+        // a red-edged ring that closes in on where it will land (the telegraph)
+        ctx.globalAlpha = 0.18 + 0.12 * Math.sin(t * 18); ctx.beginPath(); ctx.arc(g.x, g.y, R, 0, TAU); ctx.fillStyle = L.col; ctx.fill();
+        ctx.globalAlpha = 0.85; ctx.beginPath(); ctx.arc(g.x, g.y, R, 0, TAU); ctx.lineWidth = 3; ctx.strokeStyle = '#FF4D4D'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(g.x, g.y, R * (1 - 0.75 * k) + 4, 0, TAU); ctx.lineWidth = 2; ctx.strokeStyle = L.glow; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    },
+    // the throws in the air and the titans winding up (over the troops)
+    drawThrows(ctx) {
+      const T = this.fightT, t = this.t;
+      for (const f of this.throws) {
+        if (f.ringOnly) {
+          // the wind-up: the titan glows in its element's colour
+          const u = f.u, g = f.ring; if (!u || u.dead || T > g.t1) continue;
+          const k = clamp((T - g.t0) / (g.t1 - g.t0), 0, 1), L = THROW_LOOK[g.el] || THROW_LOOK.rock;
+          const hx = u.x - Math.cos(u.face) * u.r * 0.3, hy = u.y - Math.sin(u.face) * u.r * 0.3 - u.r * (0.4 + 0.4 * k);
+          ctx.globalAlpha = 0.5 * k; disc(ctx, hx, hy, L.size * (1.4 + k), L.glow, 0); ctx.globalAlpha = 1;
+          this.drawThrowBall(ctx, f.ring.el, hx, hy, L.size * (0.6 + 0.5 * k), t);
+          continue;
+        }
+        const k = clamp((T - f.T0) / (f.T1 - f.T0), 0, 1); if (k >= 1) continue;
+        const L = THROW_LOOK[f.el] || THROW_LOOK.rock, x = lerp(f.x0, f.x1, k), y = lerp(f.y0, f.y1, k), hgt = Math.sin(Math.PI * k) * 170, s = 1 + 0.45 * Math.sin(Math.PI * k);
+        ctx.globalAlpha = 0.3; ell(ctx, x + 6, y + 6, 13 * s, 7 * s, 0, '#000000', 0);
+        // the trail: a fading tail of its element behind it
+        for (let i = 1; i <= 5; i++) { const kk = Math.max(0, k - i * 0.035), tx = lerp(f.x0, f.x1, kk), ty = lerp(f.y0, f.y1, kk) - Math.sin(Math.PI * kk) * 170; ctx.globalAlpha = 0.35 * (1 - i / 6); disc(ctx, tx, ty, L.size * s * (1 - i * 0.12), f.el === 'rock' || f.el === 'log' || f.el === 'bone' ? '#D6D3D1' : L.glow, 0); }
+        ctx.globalAlpha = 1;
+        this.drawThrowBall(ctx, f.el, x, y - hgt, L.size * s, t + k * 3);
+      }
+      if (this.throws.length > 30) this.throws = this.throws.filter(f => f.ringOnly ? (f.u && !f.u.dead && T <= f.ring.t1) : T < f.T1 + 0.2);
+      ctx.globalAlpha = 1;
+    },
+    drawThrowBall(ctx, el, x, y, r, t) {
+      const L = THROW_LOOK[el] || THROW_LOOK.rock;
+      if (el === 'fire' || el === 'star') {
+        disc(ctx, x, y, r * 1.35, el === 'star' ? 'rgba(255,255,255,0.35)' : 'rgba(255,140,40,0.35)', 0);
+        disc(ctx, x, y, r, L.col, 3); disc(ctx, x - r * 0.25, y - r * 0.25, r * 0.5, L.glow, 0);
+      } else if (el === 'ice') {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4);
+        ctx.beginPath(); for (let i = 0; i < 6; i++) { const an = i * TAU / 6, rr = i % 2 ? r * 0.6 : r * 1.15; ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } ctx.closePath();
+        ctx.fillStyle = L.col; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = COL.ink; ctx.stroke(); ctx.restore();
+      } else if (el === 'storm') {
+        disc(ctx, x, y, r * 1.4, 'rgba(167,139,250,0.35)', 0); disc(ctx, x, y, r, L.col, 3);
+        ctx.beginPath(); for (let i = 0; i < 3; i++) { const an = t * 9 + i * 2.1; ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(an) * r * 1.6, y + Math.sin(an) * r * 1.6); } ctx.lineWidth = 2; ctx.strokeStyle = '#F5F3FF'; ctx.stroke();
+      } else if (el === 'acid') {
+        disc(ctx, x, y, r, L.col, 3); disc(ctx, x - r * 0.3, y - r * 0.3, r * 0.35, L.glow, 0); disc(ctx, x + r * 0.2, y + r * 1.1, r * 0.3, L.col, 0);
+      } else if (el === 'bone') {
+        disc(ctx, x, y, r, L.col, 3); disc(ctx, x - r * 0.35, y - r * 0.05, r * 0.25, COL.ink, 0); disc(ctx, x + r * 0.35, y - r * 0.05, r * 0.25, COL.ink, 0);
+      } else if (el === 'log') {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * 5); roundRect(ctx, -r * 1.4, -r * 0.5, r * 2.8, r, r * 0.4); ctx.fillStyle = L.col; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = COL.ink; ctx.stroke();
+        disc(ctx, r * 1.25, 0, r * 0.42, '#C9A36A', 2); ctx.restore();
+      } else {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(t * 3);
+        ctx.beginPath(); for (let i = 0; i < 7; i++) { const an = i * TAU / 7, rr = r * (0.85 + 0.2 * ((i * 37) % 5) / 4); ctx.lineTo(Math.cos(an) * rr, Math.sin(an) * rr); } ctx.closePath();
+        ctx.fillStyle = L.col; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = COL.ink; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.3, r * 0.3, 0, TAU); ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fill(); ctx.restore();
+      }
+    },
+    // a stone watchtower seen from above: round walls with battlements, a wooden floor, a team banner and an archer on top;
+    // while it is going up, wooden scaffolding with the walls rising inside it
+    drawWatchtower(ctx, u, x, y, tm) {
+      const r = u.r, T = this.fightT, bk = u.buildT0 !== undefined ? clamp((T - u.buildT0) / ((this.BU && this.BU.build) || 1.6), 0, 1) : 1, hk = clamp(u.hp / u.max, 0, 1);
+      ctx.globalAlpha = 0.3; ell(ctx, x + 7, y + 8, r * 1.15, r * 0.8, 0, '#000000', 0); ctx.globalAlpha = 1;
+      const R = r * (0.55 + 0.45 * easeOutCubic(bk));
+      // the walls, with a ring of battlements and cracks as it is hit
+      disc(ctx, x, y, R, '#8E8A82', 3.5);
+      for (let i = 0; i < 10; i++) { const an = i * TAU / 10; roundRect(ctx, x + Math.cos(an) * R * 0.86 - 4, y + Math.sin(an) * R * 0.86 - 4, 8, 8, 2); ctx.fillStyle = '#A8A29E'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COL.ink; ctx.stroke(); }
+      disc(ctx, x, y, R * 0.66, '#7A5A3A', 2.5);
+      ctx.beginPath(); for (let i = -1; i <= 1; i++) { ctx.moveTo(x - R * 0.62, y + i * R * 0.22); ctx.lineTo(x + R * 0.62, y + i * R * 0.22); } ctx.lineWidth = 1.2; ctx.strokeStyle = '#5B4127'; ctx.stroke();
+      if (hk < 0.66) { ctx.beginPath(); ctx.moveTo(x - R * 0.2, y - R); ctx.lineTo(x - R * 0.05, y - R * 0.6); ctx.lineTo(x - R * 0.25, y - R * 0.35); if (hk < 0.33) { ctx.moveTo(x + R, y + R * 0.1); ctx.lineTo(x + R * 0.6, y + R * 0.2); ctx.lineTo(x + R * 0.7, y + R * 0.5); } ctx.lineWidth = 2; ctx.strokeStyle = COL.ink; ctx.stroke(); }
+      if (bk < 1) {
+        // scaffolding poles round it
+        ctx.globalAlpha = 1 - bk * 0.6;
+        ctx.beginPath(); for (let i = 0; i < 4; i++) { const an = i * TAU / 4 + 0.4; ctx.moveTo(x + Math.cos(an) * r * 1.15, y + Math.sin(an) * r * 1.15); ctx.lineTo(x + Math.cos(an + TAU / 4) * r * 1.15, y + Math.sin(an + TAU / 4) * r * 1.15); }
+        ctx.lineWidth = 3; ctx.strokeStyle = '#C9A36A'; ctx.stroke(); ctx.globalAlpha = 1;
+        return;
+      }
+      // the banner and the archer on top, turned to what it shoots at
+      stick(ctx, x + R * 0.55, y - R * 0.55, x + R * 0.55, y - R * 1.35, 3, '#5B4127');
+      ctx.beginPath(); ctx.moveTo(x + R * 0.55, y - R * 1.35); ctx.lineTo(x + R * 1.15, y - R * 1.18); ctx.lineTo(x + R * 0.55, y - R * 1.0); ctx.closePath(); ctx.fillStyle = tm.c; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = COL.ink; ctx.stroke();
+      const f = u.face || 0;
+      disc(ctx, x, y, R * 0.3, tm.c, 2.5); disc(ctx, x + Math.cos(f) * R * 0.08, y + Math.sin(f) * R * 0.08, R * 0.2, '#F1C9A5', 2);
+      stick(ctx, x + Math.cos(f) * R * 0.2, y + Math.sin(f) * R * 0.2, x + Math.cos(f) * R * 0.58, y + Math.sin(f) * R * 0.58, 3, '#7A5A3A');
+    },
+  };
+  Object.assign(Army.prototype, ARMY_EXT, ARMY_DRAW, ARMY_MAPS, ARMY_EXT2, ARMY_DRAW2, ARMY_COMBAT, ARMY_TRIBES, ARMY_TRIBES_DRAW, ARMY_PACE, ARMY_UI2, ARMY_WORLD, ARMY_FX2, ARMY_SMART, ARMY_CAST3, ARMY_CAST3_DRAW, ARMY_EVOLVE, ARMY_THUMB, ARMY_NAV, ARMY_MINDS, ARMY_CLASS, ARMY_CAST4, ARMY_MARKET2, ARMY_ANIM, ARMY_SHINE, ARMY_CAST5, ARMY_SP3, ARMY_BLOOD, ARMY_HUMAN, ARMY_PICKS, ARMY_FUN, ARMY_CLEAR);
 
   const GAMES = { territory: Territory, duel: Duel, army: Army };
   Object.assign(api, { rng, Match, Territory, Duel, Army, Director, Synth, GAMES, WEAPONS, DOCTRINES, MODERN_DOCTRINES, FANTASY_DOCTRINES, GENRES, UNIT_ERA, ALL_DOCTRINES, MAPS, MAP_THEME, UNIT, eraOf, fmtTime, labelOf, docLabel, MAP_MECH, SKINS, MODE_HOOK, specOf, TRIBE_POOL, TRAIT, STAKE, CLASSES, classOf, RETIRED: [...RETIRED_SET], docRetired, CAST4 , isTitan });

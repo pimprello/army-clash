@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-12: clear battles: titans throw, armies build towers, fewer troops
+
+Rellz (a screenshot of LIVING FORTRESS vs Orcs): "You can't tell what's happening there's too much so fixes: make more ranged so titan rock guy should throw rock fire titan fireball and stuff like that also less people on screens make more focus ability and attacks instead of multiple people fighting i want it to look good make them able to build towers in random places that stay until damaged do research before updating and add your own ideas".
+
+Read first: game-design notes on readability (big attacks telegraphed before they land with a wind-up and a mark on the ground for about 0.8 s; one colour and shape per kind of attack; the important action is the one thing the eye goes to; effects never cover the action for long). So:
+- **Titans throw** (`rules.titanThrow`, ARMY_CLEAR in engine.js): every titan hurls its element at the thickest knot of enemies 140-470 px away, every 5 s: the rock titans boulders, fire titans fireballs, ice titans ice shards, the Storm Colossus a thunder orb (stuns), the Acid Leviathan and Spider Queen acid globs, the Bone Colossus skulls, the Worldroot tree trunks, the Star Eater a falling star. The titan glows and winds up for 0.8 s while a pulsing red-rimmed ring marks where it will land, then a big arc with a shadow and a trail, and an impact that leaves its element behind (lava, ice, acid). The first throw of each titan can bring the camera in (priority 72). No dice: the target is the densest knot in reach.
+- **Armies build towers** (`rules.build`): from 6 s, every 11 s each army raises a stone tower (a new troop, STONE TOWER, class engineer/gadgeteer) at a spot of its own near its army (its own dice), in scaffolding for 1.6 s, then an archer on top shoots. Towers stay until knocked down (cracks show as they're hit); at most two standing per army; they don't count towards winning.
+- **Fewer troops** (`combat.armySize` 0.5 → 0.3; `titans` 3-4 → 1-2 per army, giant characters 1-2 → 0-1): about 30 troops on the field instead of 50+, so each titan's throw and each ability reads.
+- **Less text:** the followed troop's tag no longer shows its kills twice.
+- Tested: four headless battles (36-53 s, no crashes, towers and throws in each), stills of every projectile and the tower. Already-posted videos don't change.
+
 ## 2026-12-08 (evening): lava that looks like the real thing
 
 Rellz, of the sudden-death lava in a Tower Clash Short (a flat orange film over the top of the map with a zigzag yellow line, the troops and towers showing faintly through it): "can you fix this for all not just lava so that it more realistic". New shared file `lava.js` (the same in Army Clash and Tower Clash; `RVB.LAVA` from render.js, `rules.video.lava` false = the old look). Looks only: hashes and the battle clock, never the battle's dice.

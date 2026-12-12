@@ -338,7 +338,7 @@ async function main() {
     ...(roster ? { roster } : {}), ...(rules.classes && rules.classes.on ? { classes: rules.classes } : {}), ...(rules.minds && rules.minds.on ? { minds: rules.minds } : {}),
     ...(rules.nav && rules.nav.on ? { nav: rules.nav } : {}),
     // two or three titans in every army and the graveyard spell (rules.titans), troops fed by their own element (rules.affinity)
-    ...(rules.titans && rules.titans.on ? { titans: rules.titans } : {}), ...(rules.affinity && rules.affinity.on ? { affinity: rules.affinity } : {}),
+    ...(rules.titans && rules.titans.on ? { titans: rules.titans } : {}), ...(rules.titanThrow && rules.titanThrow.on ? { titanThrow: rules.titanThrow } : {}), ...(rules.build && rules.build.on ? { build: rules.build } : {}), ...(rules.affinity && rules.affinity.on ? { affinity: rules.affinity } : {}),
     // the merchant's spell book (rules.spells), expendable small troops (rules.expendable), and the cleaner battlefield and remains (rules.ui)
     ...(rules.spells && rules.spells.on ? { spells: rules.spells } : {}), ...(rules.expendable && rules.expendable.on ? { expendable: rules.expendable } : {}),
     ...(rules.ui && rules.ui.clean ? { clean: true } : {}), ...(rules.ui && rules.ui.remains ? { remains: true } : {}),

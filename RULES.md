@@ -63,7 +63,7 @@ The opening duel lasts: a champion's health can't fall faster than evenly to zer
   - `livingWeapons`: weapons nobody picked up can come alive later in the battle as flying living blades that attack everyone (at most four a battle).
   - `powerups`: ten more supply-drop kinds (each crate shows its own icon), **clone ray** (copies six of that side's troops) and **ghost army** (the last 10 fallen troops come back as ghosts for 14 s), plus: **time freeze** (every enemy frozen for 3 s), **portal** (a squad steps out behind the enemy lines), **phoenix heart** (the last 8 fallen troops come back at half health), **chain lightning** (a bolt jumps between 10 enemies), **chaos dice** (giant size, tiny enemies, speed, confusion, full heal or a shockwave), **evolution crystal** (the best troop jumps to ELITE with a mutation), **pocket singularity** (pulls enemies together, then blows them apart) and **king's crown** (the strongest troop leads: troops near it hit 30% harder for 10 s).
 - **`combat`**: intelligent combat, so the beauty of the fighting is easy to follow (`"on": false` switches all of it off and battles play exactly as before it existed).
-  - `armySize` (0.5): both armies are half size.
+  - `armySize` (0.3): both armies are under a third of full size (2026-12-12: fewer troops, clearer fights).
   - `buyIn` (`on`, `start` 4, `squad` 3, `mercs` true, `from` 0.06, `to` 0.74, `behind` 0.7, `gap` 2.5, `note` 6): armies start small (the first `start` of every 20 troops) and buy the rest in squads of `squad` between `from` and `to` of the battle; an army below `behind` of the leader's strength buys early (every `gap` s at most). `mercs`: every third squad is sellswords from another army. `note`: seconds between buy banners.
   - `duelStart` (`on`, `hp` 2, `secs` 6, `cap` 10): every battle opens with the champions' duel while both armies hold; champions get `hp` × health, the duel is tuned to last about `secs` and ends by `cap` s of the battle at the latest.
   - `hp` (1.3): every troop is 30% tougher, so fights last long enough to see the moves (smaller armies with deadlier moves otherwise end too soon).
@@ -466,3 +466,11 @@ The long-form video (`long.js`, every `everyDays` days at `hour`). `format`: `"o
 ## atmos (2026-12-01)
 
 The light over the battlefield (`atmos.js`, the same file in all three games; Rellz: "make everything more realistic in every aspect"): `on`, `strength` (1: how strong the shadows and the light are), `clouds` (4: how many cloud shadows drift over the field), `motes` (28: the dust in the sunlight), `speed` (16: how fast the clouds drift, in world units a second). (2026-12-02) The sun sits on the upper left (`sun` -1, where all the game's shadows already fall from; 1 = upper right); `shafts` (4: soft shafts of light slanting down from it; 0 = none); a pale haze lies over the far edge. Looks only; `ATMOS=0` turns it off for a test.
+
+## titanThrow (2026-12-12)
+
+- `on`, `cd` (5 s between throws), `windup` (0.8 s: the titan glows and a ring marks the landing spot), `min`/`max` (140-470 px reach), `splash` (60 px), `dmg` (3, times the titan's damage boost). Every titan throws its element (rock, fire, ice, storm, acid, bone, log, star: `THROW_EL` in engine.js). Battle logic, no dice; off = old seeds unchanged.
+
+## build (2026-12-12)
+
+- `on`, `first` (6 s), `every` (11 s per army), `max` (2 standing per army), `build` (1.6 s of scaffolding). Each army raises a STONE TOWER near itself (its own dice, `seed ^ 0x70E3B1`); towers shoot until knocked down and don't count towards winning.
