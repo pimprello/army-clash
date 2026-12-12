@@ -103,8 +103,8 @@ function make(seed = 1) {
     // (2026-12-12, Rellz: "make the lava look more realistic") depth and convection, so it stops reading as one flat tiled skin:
     // a second, bigger layer of plates drifting slower (the crust breaks at two scales and the tile never shows), slow hot
     // upwellings glowing through it and cooler, darker rafts riding on it, all drifting with the flow. Clipped to the lava.
-    if (o.deep !== false) {
-      const bx = o.box || [o.x0 - 600, o.y0 - 600, 1200, 1200];
+    const bx = o.box || [o.x0 - 600, o.y0 - 600, 1200, 1200];
+    if (o.deep !== false && bx.every(Number.isFinite) && bx[2] > 4 && bx[3] > 4) {
       ctx.save(); ctx.clip(o.rule || 'nonzero');
       ctx.save(); ctx.globalAlpha = 0.3 * (o.crust ?? 1);
       const ox2 = ((t * (o.fx || 0) * 0.55) % (UNITS * 1.9) + UNITS * 1.9) % (UNITS * 1.9), oy2 = ((t * (o.fy || 0) * 0.55) % (UNITS * 1.9) + UNITS * 1.9) % (UNITS * 1.9);
