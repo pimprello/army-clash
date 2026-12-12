@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 643 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 644 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -78,7 +78,7 @@ Records from 643 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
 - SIEGE GOLEM SLAYER: 28
-- ACID LEVIATHAN SLAYER: 29
+- ACID LEVIATHAN SLAYER: 30
 - CYCLOPS SLAYER: 31
 - HYDRA SLAYER: 32
 - STORM COLOSSUS SLAYER: 32
@@ -167,13 +167,13 @@ Records from 643 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
 | Brightwater Tribe | 27 | 15 | 12 | 868 | 2 won | 6 |
 | Starweave Circle | 34 | 14 | 20 | 1215 | 2 lost | 5 |
+| Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
 | Glimmerdeep Kin | 26 | 14 | 12 | 830 | 1 won | 6 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
+| Highmoor Clan | 22 | 14 | 8 | 710 | 5 won | 7 |
 | Silverbough Circle | 38 | 13 | 25 | 1679 | 5 lost | 3 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
-| Frostmere Clan | 32 | 13 | 19 | 996 | 1 won | 3 |
-| Raven Hill Clan | 21 | 13 | 8 | 781 | 5 won | 5 |
-| Highmoor Clan | 21 | 13 | 8 | 708 | 4 won | 7 |
+| Raven Hill Clan | 22 | 13 | 9 | 794 | 1 lost | 5 |
 | Duskwing Tribe | 32 | 12 | 19 | 1233 | 2 won | 2 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
@@ -194,6 +194,7 @@ Records from 643 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
 - 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)
 - 2026-12-12 13:42: The Highmoor Clan Take the Overgrown Throne (4 wins in a row · 48 kills)
 - 2026-12-11 21:48: The Thornheart Circle Take the Canyon Pass (16th win · 52 kills)
@@ -203,4 +204,3 @@ Records from 643 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-10 17:48: The Kestrel Squadron Take the Canyon Pass (8th win · 44 kills)
 - 2026-12-10 13:44: The Brightwater Tribe Take the Frozen End (14th win · 42 kills)
 - 2026-12-09 21:39: The Coven of Ash Take the Battlefield (revenge! · 3 wins in a row · 19 kills)
-- 2026-12-09 17:50: The Badger Platoon Take the Swamp Shrine (9th win · 30 kills)
