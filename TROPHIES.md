@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 645 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -87,13 +87,13 @@ Records from 645 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - GOLEM SLAYER: 42
 - SPIDER QUEEN SLAYER: 42
 - MAMMOTH SLAYER: 48
-- TITAN SLAYER: 52
 - GIANT SLAYER: 53
+- TITAN SLAYER: 53
 
 ## Mutations (rarest first)
 
 - vampiric: 11
-- wings: 46
+- wings: 47
 - spellward: 52
 - venom: 96
 - swift: 103
@@ -103,7 +103,6 @@ Records from 645 battles with trophies (videos from 1 November 2026 on). Rebuilt
 ## Big moments
 
 - extinct: AUSTRALIA: 1
-- extinct: PINK: 1
 - extinct: CANADA: 1
 - possess: hourglass: 1
 - extinct: UK: 1
@@ -124,6 +123,7 @@ Records from 645 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - copied: knight: 2
 - extinct: SILVER: 2
 - possess: rhino: 2
+- extinct: PINK: 2
 - possess: mammoth: 2
 - copied: giant: 2
 - extinct: LIME: 2
@@ -194,6 +194,7 @@ Records from 645 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)
 - 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
 - 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
 - 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)
@@ -203,4 +204,3 @@ Records from 645 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-11 13:31: The Gunpowder Crew Take the Haunted Crypt (revenge denied · 3 wins in a row · 5 kills)
 - 2026-12-10 21:46: The Glimmerdeep Kin Take the Swamp Shrine (revenge denied · 14th win · 22 kills)
 - 2026-12-10 17:48: The Kestrel Squadron Take the Canyon Pass (8th win · 44 kills)
-- 2026-12-10 13:44: The Brightwater Tribe Take the Frozen End (14th win · 42 kills)

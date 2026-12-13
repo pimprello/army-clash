@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-13 17:36 | They Sent The MARCHING BAND To War 🥁😂 | Pink wins | https://youtube.com/shorts/dhjKTFBtyDM |
 | 2026-12-13 13:39 | DRAGON vs Armored vs Mechs 🔥 | White wins | https://youtube.com/shorts/rSSYTNLknlk |
 | 2026-12-12 21:36 | ONE Survivor Decided It 😳 | Lime wins | https://youtube.com/shorts/Bb88UMb1KwM |
 | 2026-12-12 17:33 | Fire Army vs Ice Army: Who Wins? ❄️ | Green wins | https://youtube.com/shorts/rnrmMqpGz0A |
