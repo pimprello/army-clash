@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 644 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 645 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -68,12 +68,12 @@ Records from 644 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - EXECUTIONER SLAYER: 8
 - UNMAKER SLAYER: 9
 - FORTRESS SLAYER: 12
-- MECH SLAYER: 13
 - PLAYER SLAYER: 14
+- MECH SLAYER: 14
 - CANNON SLAYER: 16
 - TANK SLAYER: 17
-- MAGMA COLOSSUS SLAYER: 17
 - STAR EATER SLAYER: 18
+- MAGMA COLOSSUS SLAYER: 18
 - GLACIER BEHEMOTH SLAYER: 19
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
@@ -162,8 +162,8 @@ Records from 644 battles with trophies (videos from 1 November 2026 on). Rebuilt
 |---|---|---|---|---|---|---|
 | Mossback Tribe | 33 | 21 | 12 | 1221 | 1 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
+| Thornheart Circle | 22 | 17 | 5 | 1035 | 2 won | 6 |
 | Frostwhisper Tribe | 33 | 16 | 17 | 1409 | 2 won | 4 |
-| Thornheart Circle | 21 | 16 | 5 | 1028 | 1 won | 6 |
 | Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
 | Brightwater Tribe | 27 | 15 | 12 | 868 | 2 won | 6 |
 | Starweave Circle | 34 | 14 | 20 | 1215 | 2 lost | 5 |
@@ -194,6 +194,7 @@ Records from 644 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
 - 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
 - 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)
 - 2026-12-12 13:42: The Highmoor Clan Take the Overgrown Throne (4 wins in a row · 48 kills)
@@ -203,4 +204,3 @@ Records from 644 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-10 21:46: The Glimmerdeep Kin Take the Swamp Shrine (revenge denied · 14th win · 22 kills)
 - 2026-12-10 17:48: The Kestrel Squadron Take the Canyon Pass (8th win · 44 kills)
 - 2026-12-10 13:44: The Brightwater Tribe Take the Frozen End (14th win · 42 kills)
-- 2026-12-09 21:39: The Coven of Ash Take the Battlefield (revenge! · 3 wins in a row · 19 kills)
