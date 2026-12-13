@@ -1,5 +1,363 @@
 [
  {
+  "id": "rSSYTNLknlk",
+  "date": "2026-12-13 13:39",
+  "title": "DRAGON vs Armored vs Mechs 🔥",
+  "seed": 2060793152,
+  "slot": 1169,
+  "era": "wild",
+  "map": "open",
+  "teams": [
+   "WHITE",
+   "RED",
+   "BLUE"
+  ],
+  "armies": [
+   "DRAGON",
+   "ARMORED",
+   "MECHS"
+  ],
+  "formations": [
+   "line",
+   "columns"
+  ],
+  "troops": [],
+  "hook": "DRAGON vs Armored vs Mechs 🔥",
+  "winner": "WHITE WINS",
+  "wild": true,
+  "sides": [
+   "DRAGON",
+   "ARMORED",
+   "MECHS"
+  ],
+  "cinematic": true,
+  "three": true,
+  "titleKind": "versus",
+  "trophy": {
+   "mvp": {
+    "unit": "WIZARD",
+    "kills": 3
+   },
+   "fight": 49,
+   "wipeout": true,
+   "left": 13,
+   "titles": [
+    "MAGMA COLOSSUS SLAYER",
+    "MECH SLAYER"
+   ],
+   "moments": []
+  },
+  "skins": [
+   "NEON",
+   "LAVA",
+   null
+  ],
+  "combat": true,
+  "balance": [
+   1.629,
+   0.6,
+   0.771
+  ],
+  "tribes": [
+   {
+    "name": "THORNHEART CIRCLE",
+    "team": 0,
+    "kills": 7,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "THUNDER PLATOON",
+    "team": 1,
+    "kills": 16,
+    "wt": 3,
+    "at": 2
+   },
+   {
+    "name": "CIPHER COHORT",
+    "team": 2,
+    "kills": 2,
+    "wt": 0,
+    "at": 2
+   }
+  ],
+  "winTeam": 0,
+  "story": "stake",
+  "chron": [
+   "THE THORNHEART CIRCLE TAKE THE OPEN PLAINS",
+   "17TH WIN · 7 KILLS"
+  ],
+  "economy": {
+   "forges": 9,
+   "trades": 0,
+   "merchant": "FROST CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "dragon",
+   "stareater",
+   "orc",
+   "skeleton",
+   "wizard",
+   "tank",
+   "magmacolossus",
+   "gunner",
+   "grenadier",
+   "mech",
+   "ironhorn",
+   "robot",
+   "trooper"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-13T13:40:51Z"
+ },
+ {
+  "id": "Bb88UMb1KwM",
+  "date": "2026-12-12 21:36",
+  "title": "ONE Survivor Decided It 😳",
+  "seed": 696743639,
+  "slot": 1168,
+  "era": "medieval",
+  "map": "cloud",
+  "teams": [
+   "LIME",
+   "LAVENDER"
+  ],
+  "armies": [
+   "KNIGHTS",
+   "KNIGHTS"
+  ],
+  "formations": [
+   "echelon",
+   "flanks"
+  ],
+  "troops": [],
+  "hook": "ONE Survivor Decided It 😳",
+  "winner": "LIME WINS",
+  "cinematic": true,
+  "titleKind": "title",
+  "trophy": {
+   "mvp": {
+    "unit": "ACID LEVIATHAN",
+    "kills": 10
+   },
+   "fight": 54.1,
+   "wipeout": true,
+   "left": 1,
+   "titles": [
+    "ACID LEVIATHAN SLAYER"
+   ],
+   "moments": []
+  },
+  "mode": "mirror",
+  "skins": [
+   "GHOST",
+   "NEON"
+  ],
+  "combat": true,
+  "balKey": "KNIGHTS|KNIGHTS|mirror",
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "FROSTMERE CLAN",
+    "team": 0,
+    "kills": 13,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "HIGHMOOR CLAN",
+    "team": 0,
+    "kills": 2,
+    "wt": 1,
+    "at": 1
+   },
+   {
+    "name": "RAVEN HILL CLAN",
+    "team": 1,
+    "kills": 13,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "BLACK BEAR CLAN",
+    "team": 1,
+    "kills": 4,
+    "wt": 2,
+    "at": 0
+   }
+  ],
+  "winTeam": 0,
+  "story": "revenge",
+  "chron": [
+   "THE FROSTMERE CLAN TAKE THE BATTLEFIELD",
+   "REVENGE DENIED · 14TH WIN · 13 KILLS"
+  ],
+  "economy": {
+   "forges": 16,
+   "trades": 2
+  },
+  "seconds": 72.43,
+  "units": [
+   "bonecolossus",
+   "acidwyrm",
+   "knight",
+   "juggernaut",
+   "soldier",
+   "rifleman",
+   "shieldbearer"
+  ],
+  "views": 4,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-12T21:37:40Z"
+ },
+ {
+  "id": "rnrmMqpGz0A",
+  "date": "2026-12-12 17:33",
+  "title": "Fire Army vs Ice Army: Who Wins? ❄️",
+  "seed": 212320223,
+  "slot": 1167,
+  "era": "wild",
+  "map": "dunes",
+  "teams": [
+   "BROWN",
+   "GREEN"
+  ],
+  "armies": [
+   "FIRE CULT",
+   "ICE LEGION"
+  ],
+  "formations": [
+   "block",
+   "echelon"
+  ],
+  "troops": [],
+  "hook": "Fire Army vs Ice Army: Who Wins? ❄️",
+  "winner": "GREEN WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "FIRE CULT",
+    "mix": {
+     "firearcher": 0.6,
+     "imp": 0.4
+    },
+    "heavy": [
+     "phoenix"
+    ],
+    "base": "firearcher"
+   },
+   {
+    "name": "ICE LEGION",
+    "mix": {
+     "frostwitch": 0.5,
+     "shieldbearer": 0.5
+    },
+    "heavy": [],
+    "base": "frostwitch"
+   }
+  ],
+  "cinematic": true,
+  "titleKind": "special",
+  "trophy": {
+   "mvp": {
+    "unit": "GIANT",
+    "kills": 9
+   },
+   "fight": 56.2,
+   "wipeout": true,
+   "left": 13,
+   "titles": [
+    "IRONHORN SLAYER",
+    "HYDRA SLAYER"
+   ],
+   "mutations": [
+    "wings",
+    "swift"
+   ],
+   "moments": []
+  },
+  "mode": "duel",
+  "skins": [
+   null,
+   "SHADOW"
+  ],
+  "combat": true,
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "THE HOLLOW BELL",
+    "team": 0,
+    "kills": 9,
+    "wt": 1,
+    "at": 3
+   },
+   {
+    "name": "STONEWALL COMPANY",
+    "team": 0,
+    "kills": 13,
+    "wt": 3,
+    "at": 1
+   },
+   {
+    "name": "DUSKWING TRIBE",
+    "team": 1,
+    "kills": 32,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "HAMMER PLATOON",
+    "team": 1,
+    "kills": 16,
+    "wt": 3,
+    "at": 3
+   }
+  ],
+  "winTeam": 1,
+  "story": "revenge",
+  "chron": [
+   "THE DUSKWING TRIBE TAKE THE DESERT WELL",
+   "REVENGE DENIED · 12TH WIN · 32 KILLS"
+  ],
+  "economy": {
+   "forges": 18,
+   "trades": 1,
+   "merchant": "STORM CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "phoenix",
+   "hydra",
+   "golem",
+   "ironhorn",
+   "rhino",
+   "troll",
+   "imp",
+   "firearcher",
+   "giant",
+   "stareater",
+   "glaciergiant",
+   "shieldbearer",
+   "demon",
+   "frostwitch",
+   "yeti",
+   "illusionist",
+   "soldier",
+   "bard"
+  ],
+  "views": 15,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-12T17:34:56Z"
+ },
+ {
   "id": "GneAo2zsFoc",
   "date": "2026-12-12 13:42",
   "title": "🏰 LIVING FORTRESS vs Orcs",
@@ -101,7 +459,7 @@
    "royalguard",
    "bastion"
   ],
-  "views": 0,
+  "views": 16,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -249,7 +607,7 @@
    "siren",
    "bombrats"
   ],
-  "views": 1,
+  "views": 2,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -392,7 +750,7 @@
    "boarrider",
    "mirrorknight"
   ],
-  "views": 12,
+  "views": 23,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -524,7 +882,7 @@
    "engineer",
    "pikeman"
   ],
-  "views": 13,
+  "views": 22,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -637,7 +995,7 @@
    "crossbowman",
    "necromancer"
   ],
-  "views": 8,
+  "views": 10,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -759,7 +1117,7 @@
    "royalguard",
    "troll"
   ],
-  "views": 5,
+  "views": 8,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -1410,7 +1768,7 @@
    "knight",
    "sunking"
   ],
-  "views": 10,
+  "views": 11,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -1555,7 +1913,7 @@
    "imp",
    "beekeeper"
   ],
-  "views": 21,
+  "views": 22,
   "likes": 0,
   "comments": 0,
   "secs": 73,
