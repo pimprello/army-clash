@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **NYRA STORMBORN** (METEOR SHEPHERD), 42 kills · 2026-12-13 21:29
 - **TOVA IRONHIDE** (OGRE), 13 kills · 2026-12-11 17:43
 - **PELL THE LUCKY** (MINOTAUR), 12 kills · 2026-12-10 13:44
 - **KORRIN SKULLTAKER** (DEMON), 15 kills · 2026-12-08 21:45
@@ -47,7 +48,6 @@ Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **KAELEN NIGHTFANG** (MINOTAUR), 36 kills · 2026-11-15 22:38
 - **ZEDRIK SKULLTAKER** (DEMON), 14 kills · 2026-11-15 11:07
 - **ORLOK THE WALL** (JUGGERNAUT), 30 kills · 2026-11-14 22:35
-- **BRAMBLE THE SWIFT** (MINOTAUR), 25 kills · 2026-11-14 18:52
 
 ## Titles earned (rarest first)
 
@@ -85,7 +85,7 @@ Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - IRONHORN SLAYER: 36
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
-- SPIDER QUEEN SLAYER: 42
+- SPIDER QUEEN SLAYER: 43
 - MAMMOTH SLAYER: 48
 - GIANT SLAYER: 53
 - TITAN SLAYER: 53
@@ -98,7 +98,7 @@ Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - venom: 96
 - swift: 103
 - spikes: 121
-- regen: 125
+- regen: 126
 
 ## Big moments
 
@@ -194,6 +194,7 @@ Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-13 21:29: The Still Water School Take the Mirror Gate (2nd win · 42 kills)
 - 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)
 - 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
 - 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
@@ -203,4 +204,3 @@ Records from 646 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-11 17:43: The Zenith Cohort Take the Battlefield (6th win · 44 kills)
 - 2026-12-11 13:31: The Gunpowder Crew Take the Haunted Crypt (revenge denied · 3 wins in a row · 5 kills)
 - 2026-12-10 21:46: The Glimmerdeep Kin Take the Swamp Shrine (revenge denied · 14th win · 22 kills)
-- 2026-12-10 17:48: The Kestrel Squadron Take the Canyon Pass (8th win · 44 kills)
