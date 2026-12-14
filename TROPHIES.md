@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 648 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -73,7 +73,7 @@ Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - CANNON SLAYER: 16
 - TANK SLAYER: 17
 - STAR EATER SLAYER: 18
-- MAGMA COLOSSUS SLAYER: 18
+- MAGMA COLOSSUS SLAYER: 19
 - GLACIER BEHEMOTH SLAYER: 19
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
@@ -96,7 +96,7 @@ Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - wings: 47
 - spellward: 52
 - venom: 96
-- swift: 103
+- swift: 104
 - spikes: 121
 - regen: 126
 
@@ -163,8 +163,8 @@ Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Mossback Tribe | 33 | 21 | 12 | 1221 | 1 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Thornheart Circle | 22 | 17 | 5 | 1035 | 2 won | 6 |
-| Frostwhisper Tribe | 33 | 16 | 17 | 1409 | 2 won | 4 |
-| Hollowbark Kin | 34 | 15 | 19 | 1171 | 1 won | 3 |
+| Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
+| Hollowbark Kin | 35 | 15 | 20 | 1238 | 1 lost | 3 |
 | Brightwater Tribe | 27 | 15 | 12 | 868 | 2 won | 6 |
 | Starweave Circle | 34 | 14 | 20 | 1215 | 2 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
@@ -175,11 +175,11 @@ Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Raven Hill Clan | 22 | 13 | 9 | 794 | 1 lost | 5 |
 | Duskwing Tribe | 32 | 12 | 19 | 1233 | 2 won | 2 |
+| Order of the Silver Stag | 28 | 12 | 16 | 1163 | 1 won | 3 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
 | Nightjar Company | 17 | 12 | 5 | 598 | 1 lost | 6 |
 | Thornwood Company | 20 | 12 | 8 | 590 | 2 lost | 9 |
-| Order of the Silver Stag | 27 | 11 | 16 | 1157 | 1 lost | 3 |
 
 ### Great rivalries
 
@@ -194,6 +194,7 @@ Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-14 13:28: The Greyfang Clan Take the Sky-temple Relic (revenge denied · 11th win · 16 kills)
 - 2026-12-13 21:29: The Still Water School Take the Mirror Gate (2nd win · 42 kills)
 - 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)
 - 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
@@ -203,4 +204,3 @@ Records from 647 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-11 21:48: The Thornheart Circle Take the Canyon Pass (16th win · 52 kills)
 - 2026-12-11 17:43: The Zenith Cohort Take the Battlefield (6th win · 44 kills)
 - 2026-12-11 13:31: The Gunpowder Crew Take the Haunted Crypt (revenge denied · 3 wins in a row · 5 kills)
-- 2026-12-10 21:46: The Glimmerdeep Kin Take the Swamp Shrine (revenge denied · 14th win · 22 kills)
