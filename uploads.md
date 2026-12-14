@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-14 17:35 | Lunar Phalanx vs Cyber Sirens vs Mega Medics 🤯 | Magenta wins | https://youtube.com/shorts/fs2uM9JYwVw |
 | 2026-12-14 13:28 | Singularity Sages vs Soldiers: ONE Survivor Decided It 😳 | Magenta wins | https://youtube.com/shorts/ODF7VrKWyig |
 | 2026-12-13 21:29 | Star Orbiters vs Thunder Rats... Who Would REALLY Win? 🤔 | Navy wins | https://youtube.com/shorts/qKUpYuwA__c |
 | 2026-12-13 17:36 | They Sent The MARCHING BAND To War 🥁😂 | Pink wins | https://youtube.com/shorts/dhjKTFBtyDM |

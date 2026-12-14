@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 648 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 649 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -81,7 +81,7 @@ Records from 648 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - ACID LEVIATHAN SLAYER: 30
 - CYCLOPS SLAYER: 31
 - HYDRA SLAYER: 32
-- STORM COLOSSUS SLAYER: 32
+- STORM COLOSSUS SLAYER: 33
 - IRONHORN SLAYER: 36
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
@@ -97,7 +97,7 @@ Records from 648 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - spellward: 52
 - venom: 96
 - swift: 104
-- spikes: 121
+- spikes: 122
 - regen: 126
 
 ## Big moments
@@ -148,9 +148,9 @@ Records from 648 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - portal: golem: 12
 - portal: wolfrider: 14
 - sudden: boss: 18
-- sudden: ring: 20
 - portal: demon: 21
 - portal: troll: 21
+- sudden: ring: 21
 - sudden: meteors: 27
 - sudden: lava: 29
 
@@ -194,6 +194,7 @@ Records from 648 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-14 17:35: The Nova Legion Take the Canyon Pass (6th win · 20 kills)
 - 2026-12-14 13:28: The Greyfang Clan Take the Sky-temple Relic (revenge denied · 11th win · 16 kills)
 - 2026-12-13 21:29: The Still Water School Take the Mirror Gate (2nd win · 42 kills)
 - 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)
@@ -203,4 +204,3 @@ Records from 648 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-12 13:42: The Highmoor Clan Take the Overgrown Throne (4 wins in a row · 48 kills)
 - 2026-12-11 21:48: The Thornheart Circle Take the Canyon Pass (16th win · 52 kills)
 - 2026-12-11 17:43: The Zenith Cohort Take the Battlefield (6th win · 44 kills)
-- 2026-12-11 13:31: The Gunpowder Crew Take the Haunted Crypt (revenge denied · 3 wins in a row · 5 kills)
