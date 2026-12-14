@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 649 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 650 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -86,7 +86,7 @@ Records from 649 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
 - SPIDER QUEEN SLAYER: 43
-- MAMMOTH SLAYER: 48
+- MAMMOTH SLAYER: 49
 - GIANT SLAYER: 53
 - TITAN SLAYER: 53
 
@@ -164,13 +164,13 @@ Records from 649 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Thornheart Circle | 22 | 17 | 5 | 1035 | 2 won | 6 |
 | Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
-| Hollowbark Kin | 35 | 15 | 20 | 1238 | 1 lost | 3 |
-| Brightwater Tribe | 27 | 15 | 12 | 868 | 2 won | 6 |
+| Hollowbark Kin | 36 | 16 | 20 | 1256 | 1 won | 3 |
+| Brightwater Tribe | 28 | 16 | 12 | 888 | 3 won | 6 |
 | Starweave Circle | 34 | 14 | 20 | 1215 | 2 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
 | Glimmerdeep Kin | 26 | 14 | 12 | 830 | 1 won | 6 |
 | Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
-| Highmoor Clan | 22 | 14 | 8 | 710 | 5 won | 7 |
+| Highmoor Clan | 23 | 14 | 9 | 728 | 1 lost | 7 |
 | Silverbough Circle | 38 | 13 | 25 | 1679 | 5 lost | 3 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Raven Hill Clan | 22 | 13 | 9 | 794 | 1 lost | 5 |
@@ -179,7 +179,7 @@ Records from 649 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
 | Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
 | Nightjar Company | 17 | 12 | 5 | 598 | 1 lost | 6 |
-| Thornwood Company | 20 | 12 | 8 | 590 | 2 lost | 9 |
+| Thornwood Company | 21 | 12 | 9 | 592 | 3 lost | 9 |
 
 ### Great rivalries
 
@@ -194,6 +194,7 @@ Records from 649 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-14 21:39: The Brightwater Tribe Take the City (streak ended · 3 wins in a row · 20 kills)
 - 2026-12-14 17:35: The Nova Legion Take the Canyon Pass (6th win · 20 kills)
 - 2026-12-14 13:28: The Greyfang Clan Take the Sky-temple Relic (revenge denied · 11th win · 16 kills)
 - 2026-12-13 21:29: The Still Water School Take the Mirror Gate (2nd win · 42 kills)
@@ -203,4 +204,3 @@ Records from 649 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)
 - 2026-12-12 13:42: The Highmoor Clan Take the Overgrown Throne (4 wins in a row · 48 kills)
 - 2026-12-11 21:48: The Thornheart Circle Take the Canyon Pass (16th win · 52 kills)
-- 2026-12-11 17:43: The Zenith Cohort Take the Battlefield (6th win · 44 kills)
