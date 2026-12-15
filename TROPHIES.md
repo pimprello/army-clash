@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 651 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -17,11 +17,11 @@ Records from 651 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Fastest wipe-outs
 
+- **22.1 s**: sweden wins · 2026-12-15 17:27 · [Pirates vs Ninjas: The Oldest Debate Ever 🏴‍☠️🥷](https://youtube.com/shorts/-56aNHUydrM)
 - **22.8 s**: indigo wins · 2026-11-03 16:17 · [I Did NOT Expect This 😳](https://youtube.com/shorts/cYrP7bJqWDE)
 - **23.3 s**: mint wins · 2026-11-24 13:31 · [Can Sky Shields Survive TURBO MORTARS? 😳](https://youtube.com/shorts/twRGTTveU6c)
 - **24.5 s**: indigo wins · 2026-11-04 07:45 · [143 Skeletons vs 84 Elves 💀](https://youtube.com/shorts/vZYnp04XqM0)
 - **26.7 s**: lime wins · 2026-11-03 17:16 · [Frost Witches vs DEMONS 😈](https://youtube.com/shorts/_XGpRydxeWo)
-- **28.1 s**: brown wins · 2026-11-04 19:56 · [🪖 SOLDIERS vs Soldiers](https://youtube.com/shorts/O62VjYQhACI)
 
 ## Biggest wins (troops still standing)
 
@@ -169,7 +169,7 @@ Records from 651 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Starweave Circle | 34 | 14 | 20 | 1215 | 2 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
 | Glimmerdeep Kin | 26 | 14 | 12 | 830 | 1 won | 6 |
-| Oakshield Clan | 22 | 14 | 8 | 808 | 2 won | 6 |
+| Oakshield Clan | 23 | 14 | 9 | 811 | 1 lost | 6 |
 | Highmoor Clan | 23 | 14 | 9 | 728 | 1 lost | 7 |
 | Silverbough Circle | 38 | 13 | 25 | 1679 | 5 lost | 3 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
@@ -194,6 +194,7 @@ Records from 651 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)
 - 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)
 - 2026-12-14 21:39: The Brightwater Tribe Take the City (streak ended · 3 wins in a row · 20 kills)
 - 2026-12-14 17:35: The Nova Legion Take the Canyon Pass (6th win · 20 kills)
@@ -203,4 +204,3 @@ Records from 651 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
 - 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
 - 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)
-- 2026-12-12 13:42: The Highmoor Clan Take the Overgrown Throne (4 wins in a row · 48 kills)
