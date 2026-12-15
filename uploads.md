@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-15 13:31 | Royal Goblins vs Ram Sumos 🤯 | Red wins | https://youtube.com/shorts/8q8OyToGn5o |
 | 2026-12-14 21:39 | One Spider Queen Got 12 KILLS 😳 | Teal wins | https://youtube.com/shorts/lOfS_b9ODds |
 | 2026-12-14 17:35 | Lunar Phalanx vs Cyber Sirens vs Mega Medics 🤯 | Magenta wins | https://youtube.com/shorts/fs2uM9JYwVw |
 | 2026-12-14 13:28 | Singularity Sages vs Soldiers: ONE Survivor Decided It 😳 | Magenta wins | https://youtube.com/shorts/ODF7VrKWyig |

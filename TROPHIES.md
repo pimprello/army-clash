@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 650 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 651 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -160,7 +160,7 @@ Records from 650 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 | Tribe | Battles | Wins | Losses | Kills | Streak | Best streak |
 |---|---|---|---|---|---|---|
-| Mossback Tribe | 33 | 21 | 12 | 1221 | 1 won | 7 |
+| Mossback Tribe | 34 | 22 | 12 | 1254 | 2 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Thornheart Circle | 22 | 17 | 5 | 1035 | 2 won | 6 |
 | Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
@@ -194,6 +194,7 @@ Records from 650 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)
 - 2026-12-14 21:39: The Brightwater Tribe Take the City (streak ended · 3 wins in a row · 20 kills)
 - 2026-12-14 17:35: The Nova Legion Take the Canyon Pass (6th win · 20 kills)
 - 2026-12-14 13:28: The Greyfang Clan Take the Sky-temple Relic (revenge denied · 11th win · 16 kills)
@@ -203,4 +204,3 @@ Records from 650 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
 - 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)
 - 2026-12-12 13:42: The Highmoor Clan Take the Overgrown Throne (4 wins in a row · 48 kills)
-- 2026-12-11 21:48: The Thornheart Circle Take the Canyon Pass (16th win · 52 kills)
