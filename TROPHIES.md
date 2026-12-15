@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 653 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -33,6 +33,7 @@ Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ## Hall of champions
 
+- **PELL THE WALL** (MINOTAUR), 28 kills · 2026-12-15 21:32
 - **NYRA STORMBORN** (METEOR SHEPHERD), 42 kills · 2026-12-13 21:29
 - **TOVA IRONHIDE** (OGRE), 13 kills · 2026-12-11 17:43
 - **PELL THE LUCKY** (MINOTAUR), 12 kills · 2026-12-10 13:44
@@ -47,7 +48,6 @@ Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - **ASHKA THE WALL** (PLAGUE ALCHEMIST), 10 kills · 2026-11-16 11:25
 - **KAELEN NIGHTFANG** (MINOTAUR), 36 kills · 2026-11-15 22:38
 - **ZEDRIK SKULLTAKER** (DEMON), 14 kills · 2026-11-15 11:07
-- **ORLOK THE WALL** (JUGGERNAUT), 30 kills · 2026-11-14 22:35
 
 ## Titles earned (rarest first)
 
@@ -78,8 +78,8 @@ Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
 - SIEGE GOLEM SLAYER: 28
-- ACID LEVIATHAN SLAYER: 30
 - CYCLOPS SLAYER: 31
+- ACID LEVIATHAN SLAYER: 31
 - HYDRA SLAYER: 32
 - STORM COLOSSUS SLAYER: 33
 - IRONHORN SLAYER: 36
@@ -95,10 +95,10 @@ Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - vampiric: 11
 - wings: 47
 - spellward: 52
-- venom: 96
+- venom: 97
 - swift: 104
 - spikes: 122
-- regen: 126
+- regen: 127
 
 ## Big moments
 
@@ -194,6 +194,7 @@ Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
 - 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)
 - 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)
 - 2026-12-14 21:39: The Brightwater Tribe Take the City (streak ended · 3 wins in a row · 20 kills)
@@ -203,4 +204,3 @@ Records from 652 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)
 - 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
 - 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
-- 2026-12-12 17:33: The Duskwing Tribe Take the Desert Well (revenge denied · 12th win · 32 kills)

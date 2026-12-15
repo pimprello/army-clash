@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-15 21:32 | Their War Elephant Rose From the GRAVE 🪦 | White wins | https://youtube.com/shorts/eq3aIWeYjzw |
 | 2026-12-15 17:27 | Pirates vs Ninjas: The Oldest Debate Ever 🏴‍☠️🥷 | Sweden wins | https://youtube.com/shorts/-56aNHUydrM |
 | 2026-12-15 13:31 | Royal Goblins vs Ram Sumos 🤯 | Red wins | https://youtube.com/shorts/8q8OyToGn5o |
 | 2026-12-14 21:39 | One Spider Queen Got 12 KILLS 😳 | Teal wins | https://youtube.com/shorts/lOfS_b9ODds |
