@@ -1,16 +1,16 @@
 # View stats
 
-Updated 2026-12-14 13:41 UTC. 27 videos, 24 at least a day old (used below). Groups need 3+ videos.
+Updated 2026-12-15 13:43 UTC. 30 videos, 27 at least a day old (used below). Groups need 3+ videos.
 
-Total views: 1010. Median views per video: 21.
+Total views: 1053. Median views per video: 16.
 
 ### By upload hour (UK time)
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 13:00 | 9 | 21 | 31 |
-| 17:00 | 6 | 24 | 28 |
-| 21:00 | 8 | 14 | 40 |
+| 13:00 | 10 | 21 | 30 |
+| 17:00 | 7 | 23 | 27 |
+| 21:00 | 9 | 14 | 37 |
 
 ### By weekday (UK time)
 
@@ -18,7 +18,9 @@ Total views: 1010. Median views per video: 21.
 | --- | --- | --- | --- |
 | Tue | 6 | 69 | 46 |
 | Fri | 4 | 24 | 56 |
-| Sat | 3 | 21 | 18 |
+| Sat | 3 | 21 | 20 |
+| Sun | 4 | 20 | 30 |
+| Mon | 3 | 14 | 85 |
 | Wed | 4 | 14 | 21 |
 | Thu | 3 | 10 | 11 |
 
@@ -26,7 +28,7 @@ Total views: 1010. Median views per video: 21.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| 61-75 s | 24 | 21 | 41 |
+| 61-75 s | 26 | 20 | 40 |
 
 ### Posts per day
 
@@ -37,44 +39,45 @@ Total views: 1010. Median views per video: 21.
 | 2026-12-02 | 1 | 47 | 47 |
 | 2026-12-04 | 1 | 172 | 172 |
 | 2026-12-07 | 2 | 229 | 243 |
-| 2026-12-08 | 3 | 11 | 44 |
+| 2026-12-08 | 3 | 11 | 45 |
 | 2026-12-09 | 3 | 14 | 35 |
 | 2026-12-10 | 3 | 10 | 32 |
 | 2026-12-11 | 3 | 22 | 50 |
-| 2026-12-12 | 3 | 21 | 55 |
-| 2026-12-13 | 1 | 18 | 18 |
+| 2026-12-12 | 3 | 21 | 59 |
+| 2026-12-13 | 3 | 16 | 51 |
+| 2026-12-14 | 1 | 12 | 12 |
 
 ### By era
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| wild | 20 | 22 | 48 |
+| wild | 23 | 21 | 44 |
 
 ### Creative (invented) vs list line-ups
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| creative | 17 | 22 | 49 |
-| list | 7 | 11 | 23 |
+| creative | 19 | 22 | 46 |
+| list | 8 | 12 | 21 |
 
 ### Cinematic camera
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| on | 24 | 21 | 41 |
+| on | 27 | 16 | 39 |
 
 ### Clickbait title
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| normal | 21 | 21 | 44 |
-| clickbait | 3 | 10 | 21 |
+| normal | 23 | 20 | 42 |
+| clickbait | 4 | 12 | 19 |
 
 ### By map
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| open | 3 | 47 | 79 |
+| open | 3 | 47 | 80 |
 | canyon | 4 | 8 | 8 |
 
 ### By battle mode
@@ -82,38 +85,40 @@ Total views: 1010. Median views per video: 21.
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | classic | 8 | 69 | 66 |
+| siege | 3 | 15 | 17 |
+| hill | 4 | 14 | 13 |
 | three-way | 7 | 14 | 39 |
-| hill | 3 | 14 | 13 |
 
 ### Skins
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| skinned | 16 | 24 | 45 |
-| no skin | 8 | 14 | 34 |
+| skinned | 17 | 23 | 44 |
+| no skin | 10 | 15 | 30 |
 
 ### Tribe story
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| revenge | 11 | 21 | 30 |
+| revenge | 13 | 16 | 28 |
 | stake | 9 | 14 | 34 |
 
 ### Merchant item bought
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| STORM CORE | 3 | 30 | 29 |
-| FLAME CORE | 6 | 22 | 27 |
-| HOLY CORE | 8 | 22 | 56 |
-| FROST CORE | 3 | 18 | 68 |
+| STORM CORE | 3 | 34 | 30 |
+| FLAME CORE | 6 | 23 | 27 |
+| FROST CORE | 3 | 20 | 69 |
+| none | 4 | 15 | 12 |
+| HOLY CORE | 9 | 14 | 51 |
 
 ### By team type
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | nations | 5 | 24 | 64 |
-| colours | 19 | 14 | 36 |
+| colours | 22 | 15 | 33 |
 
 ### By colour pair
 
@@ -134,7 +139,7 @@ Total views: 1010. Median views per video: 21.
 
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
-| special | 7 | 30 | 66 |
+| special | 8 | 34 | 60 |
 | title | 13 | 14 | 35 |
 | clickbait | 3 | 10 | 21 |
 
@@ -143,11 +148,11 @@ Total views: 1010. Median views per video: 21.
 | Group | Videos | Median views | Average views |
 | --- | --- | --- | --- |
 | flanks | 4 | 172 | 109 |
-| wedge | 4 | 69 | 43 |
-| columns | 3 | 24 | 39 |
-| line | 4 | 22 | 31 |
-| block | 3 | 14 | 19 |
-| crescent | 3 | 14 | 22 |
+| columns | 4 | 24 | 33 |
+| line | 4 | 23 | 32 |
+| wedge | 5 | 22 | 37 |
+| crescent | 4 | 14 | 19 |
+| block | 3 | 14 | 21 |
 | echelon | 3 | 8 | 8 |
 
 ### Top 10 videos
@@ -161,6 +166,6 @@ Total views: 1010. Median views per video: 21.
 | 69 | 0 | 👑 Protect the KING: Storm Rats vs Ram Goblins |
 | 69 | 0 | Robots vs Knights... This Wasn't Fair 🤖⚔️ |
 | 47 | 0 | The BIGGEST Comeback I've Seen 😱 |
-| 30 | 0 | Fire Army vs Ice Army: Who Wins? ❄️ |
+| 34 | 0 | Fire Army vs Ice Army: Who Wins? ❄️ |
 | 24 | 0 | An Army Of GIANTS vs Tiny Soldiers 😱 |
-| 22 | 0 | 6 HEROES vs Titan Bombers 🛡️ |
+| 23 | 0 | Can Knights Stop A Tank? 🛡️ |
