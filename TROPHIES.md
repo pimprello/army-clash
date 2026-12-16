@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 656 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -80,7 +80,7 @@ Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - SIEGE GOLEM SLAYER: 28
 - ACID LEVIATHAN SLAYER: 31
 - HYDRA SLAYER: 32
-- CYCLOPS SLAYER: 32
+- CYCLOPS SLAYER: 33
 - STORM COLOSSUS SLAYER: 33
 - IRONHORN SLAYER: 36
 - ELEPHANT SLAYER: 38
@@ -143,7 +143,7 @@ Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - possess: cannon: 5
 - possess: treant: 5
 - extinct: BLUE: 5
-- portal: cyclops: 9
+- portal: cyclops: 10
 - fusion: 12
 - portal: golem: 13
 - portal: wolfrider: 14
@@ -161,15 +161,15 @@ Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Tribe | Battles | Wins | Losses | Kills | Streak | Best streak |
 |---|---|---|---|---|---|---|
 | Mossback Tribe | 35 | 23 | 12 | 1255 | 3 won | 7 |
+| Hollowbark Kin | 37 | 17 | 20 | 1260 | 2 won | 3 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Thornheart Circle | 22 | 17 | 5 | 1035 | 2 won | 6 |
 | Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
-| Hollowbark Kin | 36 | 16 | 20 | 1256 | 1 won | 3 |
 | Brightwater Tribe | 28 | 16 | 12 | 888 | 3 won | 6 |
+| Glimmerdeep Kin | 27 | 15 | 12 | 860 | 2 won | 6 |
 | Silverbough Circle | 39 | 14 | 25 | 1694 | 1 won | 3 |
 | Starweave Circle | 35 | 14 | 21 | 1220 | 3 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
-| Glimmerdeep Kin | 26 | 14 | 12 | 830 | 1 won | 6 |
 | Oakshield Clan | 23 | 14 | 9 | 811 | 1 lost | 6 |
 | Highmoor Clan | 23 | 14 | 9 | 728 | 1 lost | 7 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
@@ -177,7 +177,7 @@ Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Duskwing Tribe | 32 | 12 | 19 | 1233 | 2 won | 2 |
 | Order of the Silver Stag | 28 | 12 | 16 | 1163 | 1 won | 3 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
-| Stormhorn Tribe | 20 | 12 | 8 | 837 | 1 won | 4 |
+| Stormhorn Tribe | 21 | 12 | 9 | 857 | 1 lost | 4 |
 | Nightjar Company | 17 | 12 | 5 | 598 | 1 lost | 6 |
 | Thornwood Company | 21 | 12 | 9 | 592 | 3 lost | 9 |
 
@@ -194,6 +194,7 @@ Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-16 21:41: The Glimmerdeep Kin Take the Titan's Bones (revenge! · 15th win · 30 kills)
 - 2026-12-16 17:42: The Ashmantle Kin Take the Crystal Grove (9th win · 37 kills)
 - 2026-12-16 13:30: The Silverbough Circle Take the Battlefield (revenge! · 14th win · 15 kills)
 - 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
@@ -203,4 +204,3 @@ Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-14 17:35: The Nova Legion Take the Canyon Pass (6th win · 20 kills)
 - 2026-12-14 13:28: The Greyfang Clan Take the Sky-temple Relic (revenge denied · 11th win · 16 kills)
 - 2026-12-13 21:29: The Still Water School Take the Mirror Gate (2nd win · 42 kills)
-- 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)

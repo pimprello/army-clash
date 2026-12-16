@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-16 21:41 | MIRROR MATCH: Skeletons vs SKELETONS 🪞 | Purple wins | https://youtube.com/shorts/l4w9obxNtmk |
 | 2026-12-16 17:42 | Robots vs Zombies: Who Survives The Apocalypse? 🤖🧟 | Blue wins | https://youtube.com/shorts/L34Bg9GWMQM |
 | 2026-12-16 13:30 | Blink Blades vs Wizards: A BLOOD MOON Rose 🩸 | Yellow wins | https://youtube.com/shorts/O8hOd9SI_dA |
 | 2026-12-15 21:32 | Their War Elephant Rose From the GRAVE 🪦 | White wins | https://youtube.com/shorts/eq3aIWeYjzw |
