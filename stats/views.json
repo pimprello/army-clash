@@ -1,5 +1,344 @@
 [
  {
+  "id": "O8hOd9SI_dA",
+  "date": "2026-12-16 13:30",
+  "title": "Blink Blades vs Wizards: A BLOOD MOON Rose 🩸",
+  "seed": 1075011714,
+  "slot": 1178,
+  "era": "fantasy",
+  "map": "pyramid",
+  "teams": [
+   "PURPLE",
+   "YELLOW"
+  ],
+  "armies": [
+   "BLINKBLADES",
+   "MAGES"
+  ],
+  "formations": [
+   "columns",
+   "block"
+  ],
+  "troops": [],
+  "hook": "Blink Blades vs Wizards: A BLOOD MOON Rose 🩸",
+  "winner": "YELLOW WINS",
+  "cinematic": true,
+  "titleKind": "vshook",
+  "trophy": {
+   "mvp": {
+    "unit": "ORC",
+    "kills": 6
+   },
+   "fight": 47,
+   "wipeout": true,
+   "left": 12,
+   "titles": [
+    "CYCLOPS SLAYER"
+   ],
+   "moments": []
+  },
+  "mode": "hill",
+  "skins": [
+   "GOLDEN",
+   null
+  ],
+  "combat": true,
+  "balKey": "BLINKBLADES|MAGES|hill",
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "EMBERROOT CIRCLE",
+    "team": 0,
+    "kills": 0,
+    "wt": 0,
+    "at": 2
+   },
+   {
+    "name": "STARWEAVE CIRCLE",
+    "team": 0,
+    "kills": 5,
+    "wt": 2,
+    "at": 1
+   },
+   {
+    "name": "SILVERBOUGH CIRCLE",
+    "team": 1,
+    "kills": 15,
+    "wt": 3,
+    "at": 3
+   },
+   {
+    "name": "MOSSBACK TRIBE",
+    "team": 1,
+    "kills": 1,
+    "wt": 1,
+    "at": 1
+   }
+  ],
+  "winTeam": 1,
+  "story": "revenge",
+  "chron": [
+   "THE SILVERBOUGH CIRCLE TAKE THE BATTLEFIELD",
+   "REVENGE! · 14TH WIN · 15 KILLS"
+  ],
+  "economy": {
+   "forges": 13,
+   "trades": 1
+  },
+  "seconds": 72.43,
+  "units": [
+   "cyclops",
+   "swordsman",
+   "blinkblade",
+   "glaciergiant",
+   "orc",
+   "minotaur",
+   "wizard",
+   "elf",
+   "lich",
+   "musketeer"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-16T13:31:36Z"
+ },
+ {
+  "id": "eq3aIWeYjzw",
+  "date": "2026-12-15 21:32",
+  "title": "Their War Elephant Rose From the GRAVE 🪦",
+  "seed": 109186814,
+  "slot": 1177,
+  "era": "wild",
+  "map": "open",
+  "teams": [
+   "BLUE",
+   "WHITE",
+   "RED"
+  ],
+  "armies": [
+   "PIRATES",
+   "NINJAS",
+   "ARCHERS"
+  ],
+  "formations": [
+   "wedge",
+   "line"
+  ],
+  "troops": [],
+  "hook": "Their War Elephant Rose From the GRAVE 🪦",
+  "winner": "WHITE WINS",
+  "wild": true,
+  "clickbait": true,
+  "sides": [
+   "PIRATES",
+   "NINJAS",
+   "ARCHERS"
+  ],
+  "cinematic": true,
+  "three": true,
+  "titleKind": "claim",
+  "trophy": {
+   "mvp": {
+    "unit": "MINOTAUR",
+    "kills": 28,
+    "name": "PELL THE WALL",
+    "title": "ACID LEVIATHAN SLAYER"
+   },
+   "fight": 55,
+   "wipeout": true,
+   "left": 1,
+   "titles": [
+    "ACID LEVIATHAN SLAYER"
+   ],
+   "mutations": [
+    "venom",
+    "regen"
+   ],
+   "moments": []
+  },
+  "combat": true,
+  "balance": [
+   1.107,
+   0.644,
+   1.249
+  ],
+  "tribes": [
+   {
+    "name": "CREW OF THE IRON ANCHOR",
+    "team": 0,
+    "kills": 11,
+    "wt": 3,
+    "at": 2
+   },
+   {
+    "name": "STONE RIVER SCHOOL",
+    "team": 1,
+    "kills": 44,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "STORM TOWER ORDER",
+    "team": 2,
+    "kills": 40,
+    "wt": 3,
+    "at": 3
+   }
+  ],
+  "winTeam": 1,
+  "story": "stake",
+  "chron": [
+   "THE STONE RIVER SCHOOL TAKE THE OPEN PLAINS",
+   "6TH WIN · 44 KILLS"
+  ],
+  "economy": {
+   "forges": 17,
+   "trades": 0,
+   "merchant": "VENOM CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "spiderqueen",
+   "treant",
+   "pirate",
+   "musketeer",
+   "elephant",
+   "samurai",
+   "minotaur",
+   "ninja",
+   "acidwyrm",
+   "knight",
+   "rhino",
+   "soldier",
+   "archer",
+   "jester",
+   "necromancer"
+  ],
+  "views": 2,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-15T21:33:31Z"
+ },
+ {
+  "id": "-56aNHUydrM",
+  "date": "2026-12-15 17:27",
+  "title": "Pirates vs Ninjas: The Oldest Debate Ever 🏴‍☠️🥷",
+  "seed": 2127778971,
+  "slot": 1176,
+  "era": "wild",
+  "map": "snow",
+  "teams": [
+   "DENMARK",
+   "SWEDEN"
+  ],
+  "armies": [
+   "PIRATE CREW",
+   "NINJA CLAN"
+  ],
+  "formations": [
+   "line",
+   "columns"
+  ],
+  "troops": [],
+  "hook": "Pirates vs Ninjas: The Oldest Debate Ever 🏴‍☠️🥷",
+  "winner": "SWEDEN WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "PIRATE CREW",
+    "mix": {
+     "pirate": 0.7,
+     "musketeer": 0.3
+    },
+    "heavy": [],
+    "base": "pirate"
+   },
+   {
+    "name": "NINJA CLAN",
+    "mix": {
+     "ninja": 0.75,
+     "assassin": 0.25
+    },
+    "heavy": [],
+    "base": "ninja"
+   }
+  ],
+  "cinematic": true,
+  "titleKind": "special",
+  "trophy": {
+   "mvp": {
+    "unit": "NINJA",
+    "kills": 1
+   },
+   "fight": 22.1,
+   "wipeout": true,
+   "left": 17,
+   "moments": []
+  },
+  "mode": "heroes",
+  "heroes": 0,
+  "combat": true,
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "ZENITH COHORT",
+    "team": 0,
+    "kills": 7,
+    "wt": 0,
+    "at": 2
+   },
+   {
+    "name": "OAKSHIELD CLAN",
+    "team": 0,
+    "kills": 3,
+    "wt": 1,
+    "at": 0
+   },
+   {
+    "name": "PRISM COHORT",
+    "team": 1,
+    "kills": 3,
+    "wt": 0,
+    "at": 0
+   },
+   {
+    "name": "STILL WATER SCHOOL",
+    "team": 1,
+    "kills": 7,
+    "wt": 2,
+    "at": 0
+   }
+  ],
+  "winTeam": 1,
+  "story": "revenge",
+  "chron": [
+   "THE STILL WATER SCHOOL TAKE THE MOUNTAIN PASS",
+   "3RD WIN · 7 KILLS"
+  ],
+  "economy": {
+   "forges": 5,
+   "trades": 0
+  },
+  "seconds": 44.57,
+  "units": [
+   "pirate",
+   "musketeer",
+   "spiderqueen",
+   "titan",
+   "assassin",
+   "ninja",
+   "bannerman"
+  ],
+  "views": 2,
+  "likes": 0,
+  "comments": 0,
+  "secs": 45,
+  "published": "2026-12-15T17:27:49Z"
+ },
+ {
   "id": "8q8OyToGn5o",
   "date": "2026-12-15 13:31",
   "title": "Royal Goblins vs Ram Sumos 🤯",
@@ -115,7 +454,7 @@
    "titan",
    "druid"
   ],
-  "views": 0,
+  "views": 2,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -216,7 +555,7 @@
    "dwarf",
    "paladin"
   ],
-  "views": 3,
+  "views": 4,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -359,7 +698,7 @@
    "medicdrone",
    "ninja"
   ],
-  "views": 5,
+  "views": 9,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -608,7 +947,7 @@
    "bombrats",
    "warmaster"
   ],
-  "views": 15,
+  "views": 16,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -733,7 +1072,7 @@
    "troll",
    "imp"
   ],
-  "views": 16,
+  "views": 17,
   "likes": 0,
   "comments": 0,
   "secs": 60,
@@ -950,7 +1289,7 @@
    "rifleman",
    "shieldbearer"
   ],
-  "views": 4,
+  "views": 1,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -1091,7 +1430,7 @@
    "soldier",
    "bard"
   ],
-  "views": 34,
+  "views": 33,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -1199,7 +1538,7 @@
    "royalguard",
    "bastion"
   ],
-  "views": 21,
+  "views": 19,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -1490,7 +1829,7 @@
    "boarrider",
    "mirrorknight"
   ],
-  "views": 24,
+  "views": 21,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -2775,7 +3114,7 @@
    "pikeman",
    "zerog"
   ],
-  "views": 11,
+  "views": 12,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -3274,7 +3613,7 @@
    "wisp",
    "troll"
   ],
-  "views": 47,
+  "views": 48,
   "likes": 0,
   "comments": 0,
   "secs": 73,
