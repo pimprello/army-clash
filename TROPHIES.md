@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 653 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 654 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -78,9 +78,9 @@ Records from 653 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
 - SIEGE GOLEM SLAYER: 28
-- CYCLOPS SLAYER: 31
 - ACID LEVIATHAN SLAYER: 31
 - HYDRA SLAYER: 32
+- CYCLOPS SLAYER: 32
 - STORM COLOSSUS SLAYER: 33
 - IRONHORN SLAYER: 36
 - ELEPHANT SLAYER: 38
@@ -160,18 +160,18 @@ Records from 653 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 | Tribe | Battles | Wins | Losses | Kills | Streak | Best streak |
 |---|---|---|---|---|---|---|
-| Mossback Tribe | 34 | 22 | 12 | 1254 | 2 won | 7 |
+| Mossback Tribe | 35 | 23 | 12 | 1255 | 3 won | 7 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
 | Thornheart Circle | 22 | 17 | 5 | 1035 | 2 won | 6 |
 | Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
 | Hollowbark Kin | 36 | 16 | 20 | 1256 | 1 won | 3 |
 | Brightwater Tribe | 28 | 16 | 12 | 888 | 3 won | 6 |
-| Starweave Circle | 34 | 14 | 20 | 1215 | 2 lost | 5 |
+| Silverbough Circle | 39 | 14 | 25 | 1694 | 1 won | 3 |
+| Starweave Circle | 35 | 14 | 21 | 1220 | 3 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
 | Glimmerdeep Kin | 26 | 14 | 12 | 830 | 1 won | 6 |
 | Oakshield Clan | 23 | 14 | 9 | 811 | 1 lost | 6 |
 | Highmoor Clan | 23 | 14 | 9 | 728 | 1 lost | 7 |
-| Silverbough Circle | 38 | 13 | 25 | 1679 | 5 lost | 3 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Raven Hill Clan | 22 | 13 | 9 | 794 | 1 lost | 5 |
 | Duskwing Tribe | 32 | 12 | 19 | 1233 | 2 won | 2 |
@@ -184,16 +184,17 @@ Records from 653 battles with trophies (videos from 1 November 2026 on). Rebuilt
 ### Great rivalries
 
 - **Frostmere Clan vs Greyfang Clan**: met 7 times, last won by Greyfang Clan
+- **Silverbough Circle vs Starweave Circle**: met 6 times, last won by Silverbough Circle
 - **Greyfang Clan vs Order of the Silver Stag**: met 5 times, last won by Greyfang Clan
 - **Glimmerdeep Kin vs Mossback Tribe**: met 5 times, last won by Mossback Tribe
+- **Mossback Tribe vs Starweave Circle**: met 5 times, last won by Mossback Tribe
 - **Ashmantle Kin vs Hollowbark Kin**: met 5 times, last won by Hollowbark Kin
 - **Duskwing Tribe vs Hollowbark Kin**: met 5 times, last won by Duskwing Tribe
-- **Silverbough Circle vs Starweave Circle**: met 5 times, last won by Starweave Circle
 - **Frostmere Clan vs Wildbrook Clan**: met 5 times, last won by Wildbrook Clan
-- **Duskwing Tribe vs Frostwhisper Tribe**: met 4 times
 
 ### Latest from the battlefield
 
+- 2026-12-16 13:30: The Silverbough Circle Take the Battlefield (revenge! · 14th win · 15 kills)
 - 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
 - 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)
 - 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)
@@ -203,4 +204,3 @@ Records from 653 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-13 21:29: The Still Water School Take the Mirror Gate (2nd win · 42 kills)
 - 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)
 - 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
-- 2026-12-12 21:36: The Frostmere Clan Take the Battlefield (revenge denied · 14th win · 13 kills)
