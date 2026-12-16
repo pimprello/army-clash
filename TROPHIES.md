@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 654 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 655 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -86,7 +86,7 @@ Records from 654 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
 - SPIDER QUEEN SLAYER: 43
-- MAMMOTH SLAYER: 49
+- MAMMOTH SLAYER: 50
 - GIANT SLAYER: 53
 - TITAN SLAYER: 53
 
@@ -98,7 +98,7 @@ Records from 654 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - venom: 97
 - swift: 104
 - spikes: 122
-- regen: 127
+- regen: 128
 
 ## Big moments
 
@@ -145,7 +145,7 @@ Records from 654 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - extinct: BLUE: 5
 - portal: cyclops: 9
 - fusion: 12
-- portal: golem: 12
+- portal: golem: 13
 - portal: wolfrider: 14
 - sudden: boss: 18
 - portal: demon: 21
@@ -194,6 +194,7 @@ Records from 654 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-16 17:42: The Ashmantle Kin Take the Crystal Grove (9th win · 37 kills)
 - 2026-12-16 13:30: The Silverbough Circle Take the Battlefield (revenge! · 14th win · 15 kills)
 - 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
 - 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)
@@ -203,4 +204,3 @@ Records from 654 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-14 13:28: The Greyfang Clan Take the Sky-temple Relic (revenge denied · 11th win · 16 kills)
 - 2026-12-13 21:29: The Still Water School Take the Mirror Gate (2nd win · 42 kills)
 - 2026-12-13 17:36: The Black Candle Take the Godboard (revenge denied · 3 wins in a row · 14 kills)
-- 2026-12-13 13:39: The Thornheart Circle Take the Open Plains (17th win · 7 kills)
