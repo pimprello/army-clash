@@ -96,6 +96,9 @@ const VID = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8
 // in the middle, a phase timeline, each army's card, the strength graph, the event log, chapter cards and the result
 const LG1 = (JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8')).long || {}).one || {}, LA1 = LG1.army || {};
 const LONG1 = process.env.LONG === '1' && process.env.LONG_ONE === '1';
+// (2026-12-17, Rellz: "it shouldn't be a compilation ... 1 very long landscape video with a storyline and cinematic throughout")
+// the long as one film (cinema.js, rules.long.one.style 'cinema'; 'broadcast' = the old broadcast layout)
+const CINE1 = LONG1 && (process.env.LONG_STYLE || LG1.style || 'cinema') === 'cinema';
 const LFIGHT = Number(process.env.LONG_SECS || LA1.seconds || 360);
 const OUTRO = process.env.SECS ? 0 : LONG1 ? (LG1.outroSeconds || 9) : VID.outroSeconds || 0;
 const SECS = process.env.SECS ? Number(process.env.SECS) : OUTRO ? (LONG1 ? LFIGHT : (VID.fightSeconds || 60)) + OUTRO : 60;
@@ -529,8 +532,19 @@ async function main() {
     bcPhases.forEach((ph, i) => { ph.t1 = i < bcPhases.length - 1 ? bcPhases[i + 1].t0 : BC_T; });
     bcWaves = bcPhases.filter(ph => /^REINFORCEMENTS/.test(ph.sub || '')).length;
     const dy = (rules.ui && rules.ui.layout >= 2) ? -90 : 0;
-    BC = require('./broadcast.js').create({ game: 'army-clash', src: { W, H, RS }, arena: [AR.x + 2, AR.y + dy + 2, AR.w - 4, AR.h - 4], phases: bcPhases, T: BC_T,
-      sides: [0, 1].map(i => ({ name: LARMY(i) || LNAME(i), short: LNAME(i), col: RVB.TEAMS[i].c })) });
+    const bcSides = [0, 1].map(i => ({ name: LARMY(i) || LNAME(i), short: LNAME(i), col: RVB.TEAMS[i].c }));
+    if (CINE1) {
+      // (cinema.js) the film's camera is the only camera: the vertical frame is drawn wide (the director keeps its own camera, put
+      // back after each frame, and its slow motion), and the film's camera follows the fiercest fighting: the director's hotspot,
+      // worked out afresh so the director itself is untouched
+      let fcAt = -1, fcV = null;
+      const focus = () => { if (game.phase !== 'fight' || !director) return fcV; if (fcAt === game.t) return fcV; fcAt = game.t; try { const p = RVB.Director.prototype.hotspot0.call(director); fcV = { x: p.x, y: p.y + dy }; } catch (e) { fcV = null; } return fcV; };
+      const A1 = (s => s || 'THE ARMY')(LARMY(0) || LNAME(0)), B1 = (s => s || 'THE ARMY')(LARMY(1) || LNAME(1));
+      BC = require('./cinema.js').create({ game: 'army-clash', src: { W, H, RS }, arena: [AR.x + 2, AR.y + dy + 2, AR.w - 4, AR.h - 4], phases: bcPhases, T: BC_T, sides: bcSides, focus,
+        noClip: () => !!game.wNow || !!game._camOut,
+        title: { kicker: `A WAR IN ${require('./cinema.js').chapters(bcPhases.length)}`, big: `${A1} VS ${B1}`, sub: `${START0[0]} AGAINST ${START0[1]} · ${bcWaves} WAVES OF REINFORCEMENTS TO COME` },
+        story: { open: [`AT DAWN, ${A1} AND ${B1} MEET ON THE FIELD`, `${bcWaves} WAVES OF REINFORCEMENTS WILL COME. THE LAST ARMY STANDING WINS`], dusk: 'THE SUN IS SETTING ON THE BATTLEFIELD', night: 'NIGHT FALLS. THE WAR IS NOT OVER YET' } });
+    } else BC = require('./broadcast.js').create({ game: 'army-clash', src: { W, H, RS }, arena: [AR.x + 2, AR.y + dy + 2, AR.w - 4, AR.h - 4], phases: bcPhases, T: BC_T, sides: bcSides });
     // the battle's own news for the event log (its banners and the ticker; the same news twice is logged once)
     const ob = game.banner, os = game.say;
     game.banner = function (text, ...a) { if (text && this.phase === 'fight') bcEvQ.push({ text: String(text), col: a[0] }); return ob.call(this, text, ...a); };
@@ -579,7 +593,8 @@ async function main() {
         const w = g.winner, ok = w === 0 || w === 1;
         st.result = { at: bcResultAt, kicker: `AFTER ${mm(BC_T)} OF WAR`, text: ok ? `${LNAME(w)} WINS!` : 'IT\'S A DRAW!', sub: ok ? `THE ${LARMY(w).replace(/^THE /, '')} OUTLAST THE ${LARMY(1 - w).replace(/^THE /, '')}` : 'NEITHER ARMY HAS ANYONE LEFT', col: ok ? RVB.TEAMS[w].c : GOLDC,
           // (2026-12-07, UPGRADES A106) the totals as FINAL STATS tiles under the card
-          stats: [['TROOPS FELL', fallen[0] + fallen[1]], ['PHASES', bcPhases.length], ...(ok ? [[`${LNAME(w)} LEFT`, left[w]]] : []), ['BEST MULTI-KILL', g.mkBest >= 2 ? `x${g.mkBest}` : 'NONE']] };
+          stats: [['TROOPS FELL', fallen[0] + fallen[1]], ['PHASES', bcPhases.length], ...(ok ? [[`${LNAME(w)} LEFT`, left[w]]] : []), ['BEST MULTI-KILL', g.mkBest >= 2 ? `x${g.mkBest}` : 'NONE']],
+          cast: [0, 1].map(i => [LARMY(i) || LNAME(i), `${START0[i]} TROOPS + ${Math.max(0, (g.start[i] || 0) + (g.gained ? g.gained[i] || 0 : 0) - START0[i])} REINFORCEMENTS`]) };
       }
       return st;
     };
@@ -833,7 +848,10 @@ async function main() {
     const z0 = game.cam && game.cam.z, punch = muOn && MU.pulse !== false && game.cam && game.phase === 'fight' && game.fightT > FIGHT_S - 6 ? Music.pulse(mp, i / FPS + OFF) : 0;
     if (punch) game.cam.z = z0 * (1 + punch);
     game.eggT = i / FPS + OFF;
+    const camKeep = game.cam;
+    if (CINE1 && BC && BC.begin) { BC.begin(ctx, i / FPS + OFF); game.cam = { x: AR.x + AR.w / 2, y: AR.y + AR.h / 2, z: 1 }; }
     game.draw(ctx);
+    game.cam = camKeep;
     // defensive reset: clear any leaked canvas state from draw() so overlays are never invisible
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     if (punch) game.cam.z = z0;
@@ -908,7 +926,7 @@ async function main() {
       const clash = (a, b) => ft + 3.2 > a && ft - 2.4 < b, busy = bcPhases.some(ph => clash(ph.t0 - 0.2, ph.t0 + 3.4)) || clash(BC_T * 0.5, BC_T * 0.5 + 6.5) || clash(BC_T * 0.8, BC_T * 0.8 + 5.5) || clash(6, 12.5);
       if (ft > BC_T * 0.25 && ft < BC_T * 0.75 && !busy) { const k = bcKill.reduce((a, q) => a + q[1], 0); if (k > bcKill.best) { bcKill.best = k; bcPeakVt = i / FPS + OFF; } }
       // (the long's thumbnail: an even, busy moment early on, so the picture never hints at who wins)
-      if (ft > Math.max(14, BC_T * 0.12) && ft < BC_T * 0.45 && i % 15 === 0 && !bcPhases.some(ph => ft > ph.t0 - 0.5 && ft < ph.t0 + 3.6)) { const s0 = game.strength(0), s1 = game.strength(1), sc = (1 - Math.min(1, Math.abs(s0 / Math.max(1e-6, s0 + s1) - 0.5) * 3)) * (game.alive[0] + game.alive[1]); if (sc > bcKill.thumb) { bcKill.thumb = sc; bcThumbVt = i / FPS + OFF; } }
+      if (ft > Math.max(14, BC_T * 0.12) && ft < BC_T * 0.45 && i % 15 === 0 && !bcPhases.some(ph => ft > ph.t0 - 0.5 && ft < ph.t0 + 3.6)) { const s0 = game.strength(0), s1 = game.strength(1), sc = (1 - Math.min(1, Math.abs(s0 / Math.max(1e-6, s0 + s1) - 0.5) * 3)) * (game.alive[0] + game.alive[1]); if (sc > bcKill.thumb) { bcKill.thumb = sc; bcThumbVt = i / FPS + OFF; if (BC && BC.wantClean) BC.wantClean(); } }
     }
     const frame = OUTF('live', i / FPS + OFF).toBuffer('raw');
     if (!enc.p.stdin.write(frame)) await once(enc.p.stdin, 'drain');
@@ -1185,6 +1203,8 @@ async function main() {
   { const more = [LONG1 ? '' : eggLine, FUN && FUN.on && FUN.guest ? FUN.guestLine() : ''].filter(Boolean).join('\n'); if (more) meta.description = (meta.description.includes(SEO.CTA) ? meta.description.replace(SEO.CTA, `${more}\n\n${SEO.CTA}`) : `${meta.description}\n\n${more}`).slice(0, 4900); }
   if (FUN && FUN.on) meta.fun = FUN.meta();
   if (EGG) { meta.eggs = EGG.meta(); if (eggLine) meta.eggLine = eggLine; }
+  // (cinema.js) the long's thumbnail picture: a clean frame of the film at the moment picked above (long.js thumbOne)
+  if (LONG1 && BC && BC.clean && BC.clean()) { try { fs.writeFileSync(path.join(OUT, 'long-thumb.png'), BC.clean().toBuffer('image/png')); } catch (e) { /* the frame from the video instead */ } }
   fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify(meta, null, 2));
   // the thumbnail: out/thumb.jpg (upload.js sets it on the video when YouTube allows it)
   if (TH.on && thumbLists) {
