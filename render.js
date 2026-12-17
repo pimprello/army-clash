@@ -31,6 +31,7 @@ const NOTCH = !!(require('./rules.json').ui || {}).notch;
 const chronicle = require('./chronicle.js');
 const Music = require('./music.js');
 const Commentary = require('./commentary.js');
+const Narrate = require('./narrate.js');
 const Titans = require('./titans.js');
 const Fun = require('./fun.js');   // (2026-11-28) the fun layer: captions, reaction faces, prompts (looks and sound only)
 const Ambience = require('./ambience.js');   // (2026-12-02) the quiet sound of the place under the music: sea, wind, forest, fire...
@@ -517,7 +518,8 @@ async function main() {
   const ctx = canvas.getContext('2d');
   // ----- (long-form, LONG_ONE=1) the broadcast (broadcast.js): one phase per wave of reinforcements (the headless run gave the
   // battle's length), and every frame the live state is read from the game (looks only: nothing here changes the battle) -----
-  let BC = null, bcState = null, BC_T = LFIGHT, bcResultAt = null, bcPeakVt = null, bcWaves = 0;
+  let BC = null, bcState = null, BC_T = LFIGHT, bcResultAt = null, bcPeakVt = null, bcWaves = 0, NRV = null;
+  const TSQ = 1.25;   // (the film: the titans' lines are captions in speech marks, so they get the sped-up voice too)
   const bcPhases = [], bcChapters = [], bcStings = [], bcEvQ = [], bcSeenT = {}, bcSnap = [];
   const START0 = [0, 1].map(i => (game.alive[i] || 0) + (game.reserve[i] || 0)), STR0 = [0, 1].map(i => Math.max(1, game.strength(i)));
   const LNAME = i => (pair[i] === 'NEWZEALAND' ? 'NEW ZEALAND' : pair[i]), LARMY = i => String(RVB.docLabel(game.doc[i]) || '').toUpperCase();
@@ -540,8 +542,10 @@ async function main() {
       let fcAt = -1, fcV = null;
       const focus = () => { if (game.phase !== 'fight' || !director) return fcV; if (fcAt === game.t) return fcV; fcAt = game.t; try { const p = RVB.Director.prototype.hotspot0.call(director); fcV = { x: p.x, y: p.y + dy }; } catch (e) { fcV = null; } return fcV; };
       const A1 = (s => s || 'THE ARMY')(LARMY(0) || LNAME(0)), B1 = (s => s || 'THE ARMY')(LARMY(1) || LNAME(1));
+      // (narrate.js, 2026-12-17 evening) the captions spoken: sfx/speak.py makes each caption's own words as it comes up
+      NRV = (LG1.voice || {}).on === false ? null : await Narrate.start({ game: 'army', out: OUT });
       BC = require('./cinema.js').create({ game: 'army-clash', src: { W, H, RS }, arena: [AR.x + 2, AR.y + dy + 2, AR.w - 4, AR.h - 4], phases: bcPhases, T: BC_T, sides: bcSides, focus,
-        noClip: () => !!game.wNow || !!game._camOut,
+        noClip: () => !!game.wNow || !!game._camOut, voice: NRV ? q => NRV.say(q) : null,
         title: { kicker: `A WAR IN ${require('./cinema.js').chapters(bcPhases.length)}`, big: `${A1} VS ${B1}`, sub: `${START0[0]} AGAINST ${START0[1]} · ${bcWaves} WAVES OF REINFORCEMENTS TO COME` },
         story: { open: [`AT DAWN, ${A1} AND ${B1} MEET ON THE FIELD`, `${bcWaves} WAVES OF REINFORCEMENTS WILL COME. THE LAST ARMY STANDING WINS`], dusk: 'THE SUN IS SETTING ON THE BATTLEFIELD', night: 'NIGHT FALLS. THE WAR IS NOT OVER YET' } });
     } else BC = require('./broadcast.js').create({ game: 'army-clash', src: { W, H, RS }, arena: [AR.x + 2, AR.y + dy + 2, AR.w - 4, AR.h - 4], phases: bcPhases, T: BC_T, sides: bcSides });
@@ -807,7 +811,9 @@ async function main() {
     const T = game.fightT, q = finale ? finale.t - (CLRq.lead ?? 0.5) : null, cap = m => LONG1 ? 99 : tCap[m];
     const sayIt = (u, m, who = u.type) => {
       if (tSaid[m] >= cap(m)) return false;
+      if (CINE1 && BC && BC.quiet && !BC.quiet()) return false;   // (the film: one voice at a time, a titan waits for a gap in the captions)
       const r = TT.say(u, who, m, T, (u.uid || 0) * 7 + (bseed % 97), LONG1 ? null : q); if (!r) return false;
+      if (CINE1 && BC && BC.heard) BC.heard(who, r.plain || r.text, r.len / TSQ, (i + 1) / FPS + OFF);
       tSaid[m]++; console.log(`Titan: ${who} ${m} at ${T.toFixed(1)} s: ${r.text}`); talkList.push({ t: (i + 1) / FPS + OFF, file: r.file, len: r.len, pan: (u.x - (AR.x + AR.w / 2)) / 700 });
       return true;
     };
@@ -982,8 +988,11 @@ async function main() {
   const GEN = PK && PK.general && PK.general.on ? PK.general : null, vBus = GEN ? { L: new Float32Array(synth.L.length), R: new Float32Array(synth.R.length) } : null, vDips = GEN ? [] : null;
   if (FUN) for (const [st0, nm, gn] of bcStings) FUN.sting(st0, nm, gn);   // (the long battle's chapter and result stings)
   if (PK && (PK.commentator !== false || PK.crowd !== false)) {
-    const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: OFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5),
-      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: LONG1 ? (LG1.calls ?? 7) : PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: PK.hookAt ?? null, stings: (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN ? FUN.guest : null, gap: PK.callGap ?? 6, talk: talkList, talkGain: TVR.gain ?? 1,
+    // (the film, 2026-12-17 evening: its narrator speaks every caption, so the old commentator's lines stay out; the titans' lines
+    // are mixed with the captions (narrate.js) and the stings and quacks that would land on a spoken line are dropped)
+    const stingList = (FUN ? FUN.stings() : []).concat(EGG ? EGG.stings() : []), filmLines = CINE1 && BC && BC.spoken ? BC.spoken().concat(talkList.map(x => ({ t: x.t, len: x.len / TSQ, file: x.file }))) : null;
+    const said = Commentary.mix(synth.L, synth.R, { sr: SR, cues: CINE1 ? [] : PK.commentator !== false ? pkCalls : [], crowd: pkCrowd, seed, startAt: OFF + 1, endAt: Math.min(DUR, (pkEndAt ?? DUR) + 2.5),
+      bed: PK.crowd !== false ? (PK.crowdBed ?? 0.075) : 0, voice: GEN ? (GEN.voice ?? 0.7) : PK.voice ?? 0.62, max: LONG1 ? (LG1.calls ?? 7) : PK.maxCalls ?? 8, min: PK.minPrio ?? 0, hook: CINE1 ? null : PK.hookAt ?? null, stings: filmLines ? Narrate.clear(stingList, filmLines) : stingList, avoid: FUN && FUN.duck.rainbow ? ['hook-duck'] : [], guest: FUN && !CINE1 ? FUN.guest : null, gap: PK.callGap ?? 6, talk: CINE1 ? [] : talkList, talkGain: TVR.gain ?? 1,
       ...(GEN ? { lines: 'general', bus: vBus, fade: GEN.fade || [0.04, 0.25], wet: GEN.wet ?? 0.22, soft: !!GEN.soft, beat: mp && GEN.onBeat !== false ? mp.beat : 0, dips: vDips } : {}) });
     if (FUN && FUN.guest && !said.some(x => / guest$/.test(x))) FUN.dropGuest();   // (2026-11-29: no line, no claim of a guest)
     console.log(`Commentator: ${said.length ? said.join(', ') : 'quiet'}; crowd ${PK.crowd !== false ? `on, ${pkCrowd.length} swells` : 'off'}`);
@@ -1012,6 +1021,12 @@ async function main() {
     if (sp) { Ambience.heartbeat(mixed, SR, sp.from, sp.to, TN.db ?? -24); console.log(`Heartbeat: ${sp.from.toFixed(1)}-${sp.to.toFixed(1)} s`); }
   } catch (e) { console.log('Heartbeat skipped:', e.message); } } }
   { const AMB = rules.ambience || {}; if (AMB.on !== false) { try { const wet = game.pkWx === 'rain' || game.weather === 'rain', b = Ambience.bed({ map: AMB.map || game.opts.map, seconds: frames / SR, sr: SR, seed: seed, level: AMB.level ?? -35, rain: wet, storm: wet || game.weather === 'bloodmoon' || game.weather === 'eclipse', night: game.mod === 'night' || !!game.pkDusk, nightFrom: game.mod === 'night' ? 0 : frames / SR * 0.62, ...(BC_MOMENTS.length ? { extras: ['crowd', 'murmur'], crowd: BC_MOMENTS.map(x => Math.max(0, x - 0.2)) } : {}) }); Ambience.addTo(mixed, b); console.log(`Ambience: ${b.kind}${b.extras && b.extras.length ? ' + ' + b.extras.join(', ') : ''}`); } catch (e) { console.log('Ambience skipped:', e.message); } } }
+  // (narrate.js) the film's spoken captions, last: everything under each line dips, then the line; the sound captions' sounds
+  if (CINE1 && BC && BC.spoken) { try {
+    const film = BC.spoken().concat(talkList.map(x => ({ t: x.t, file: path.join(__dirname, 'sfx', x.file), len: x.len / TSQ, role: 'char', pan: x.pan, speed: TSQ, gain: (TVR.gain ?? 1) * 0.62 })));
+    const said = Narrate.mix(mixed, SR, film, { seed, duck: (LG1.voice || {}).duck ?? -8 }); console.log(`Spoken captions: ${said.length} (${said.slice(0, 14).join(', ')}${said.length > 14 ? ' ...' : ''})`);
+  } catch (e) { console.log('Spoken captions skipped:', e.message); } }
+  if (NRV) NRV.stop();
   writeWav(wav, mixed.L, mixed.R, frames);
 
   const final = path.join(OUT, 'army-clash.mp4');

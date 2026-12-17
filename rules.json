@@ -2491,7 +2491,7 @@
     "hour": 14,
     "battles": 7,
     "format": "one",
-    "one": { "style": "cinema", "scale": 2, "outroSeconds": 9, "calls": 7, "army": { "seconds": 360, "budget": 3.2, "paceGain": 3, "paceSlowest": 0.05, "endAt": 0.88, "longEnough": 0.78, "maxSize": 4, "searches": 7, "screen": 4, "lastsFor": 0.72, "waveAt": [0.12, 0.26, 0.4, 0.54, 0.68], "waveShare": [0.2, 0.16, 0.16, 0.16, 0.16, 0.16] } }
+    "one": { "style": "cinema", "scale": 2, "voice": { "on": true, "duck": -8 }, "outroSeconds": 9, "calls": 7, "army": { "seconds": 360, "budget": 3.2, "paceGain": 3, "paceSlowest": 0.05, "endAt": 0.88, "longEnough": 0.78, "maxSize": 4, "searches": 7, "screen": 4, "lastsFor": 0.72, "waveAt": [0.12, 0.26, 0.4, 0.54, 0.68], "waveShare": [0.2, 0.16, 0.16, 0.16, 0.16, 0.16] } }
   },
   "fun": {"on": true, "maxCaps": 4, "capGap": 7},
   "life": {"on": true, "density": 1},
