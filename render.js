@@ -519,7 +519,7 @@ async function main() {
   // ----- (long-form, LONG_ONE=1) the broadcast (broadcast.js): one phase per wave of reinforcements (the headless run gave the
   // battle's length), and every frame the live state is read from the game (looks only: nothing here changes the battle) -----
   let BC = null, bcState = null, BC_T = LFIGHT, bcResultAt = null, bcPeakVt = null, bcWaves = 0, NRV = null;
-  const TSQ = 1.25;   // (the film: the titans' lines are captions in speech marks, so they get the sped-up voice too)
+  const TSQ = 1.6;   // (the film: the titans' lines are captions in speech marks, so they get the sped-up voice too)
   const bcPhases = [], bcChapters = [], bcStings = [], bcEvQ = [], bcSeenT = {}, bcSnap = [];
   const START0 = [0, 1].map(i => (game.alive[i] || 0) + (game.reserve[i] || 0)), STR0 = [0, 1].map(i => Math.max(1, game.strength(i)));
   const LNAME = i => (pair[i] === 'NEWZEALAND' ? 'NEW ZEALAND' : pair[i]), LARMY = i => String(RVB.docLabel(game.doc[i]) || '').toUpperCase();
