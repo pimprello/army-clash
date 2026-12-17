@@ -474,3 +474,8 @@ The light over the battlefield (`atmos.js`, the same file in all three games; Re
 ## build (2026-12-12)
 
 - `on`, `first` (6 s), `every` (11 s per army), `max` (2 standing per army), `build` (1.6 s of scaffolding). Each army raises a STONE TOWER near itself (its own dice, `seed ^ 0x70E3B1`); towers shoot until knocked down and don't count towards winning.
+
+## `intro.style`, `post.shade` (2026-12-17)
+
+- **`intro.style`**: which intro opens every Short (`intros.js`, the same file in all three games): `banners` (Army Clash: war banners and crossed swords), `tarot` (Tower Clash: tarot cards and a crystal ball), `map` (Territory Clash: a war map and wax seals), or `lightning` (the old electric face-off in `faceoff.js`). `INTRO_STYLE=<name>` overrides it for a test.
+- **`post.shade`** `{ on, relief, ao, motion }` (defaults `true`, 0.5, 0.45, 0.5): the shader pass at the start of `post.js`: relief lighting from the sun on the upper left, ambient occlusion, and motion blur (0 = none, 1 = the last frame weighs as much as this one). `SHADE=0` turns it off for a test.

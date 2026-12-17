@@ -2302,7 +2302,8 @@
   },
   "intro": {
     "on": true,
-    "seconds": 3
+    "seconds": 3,
+    "style": "banners"
   },
   "charge": {
     "on": true,

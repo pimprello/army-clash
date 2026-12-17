@@ -714,8 +714,9 @@ async function main() {
       } : null;
       return { col: RVB.TEAMS[sd.team], name: sd.label, sub: sd.name, count: sd.count ? `×${sd.count}` : '', portrait: live };
     }) : null;
-    const fo = FO ? { W, H, RS, seed, dur: IN_S, title: NOTCH ? null : 'ARMY CLASH', tag: tag0, question: 'WHO WINS?', sides: foSides, bg: bg1, battle0 } : null;
-    if (FO) FO.faceoffSounds(synth, IN_S, CO_S);
+    const IN_STYLE = (process.env.INTRO_STYLE || (rules.intro || {}).style || 'lightning');
+    const fo = FO ? { W, H, RS, seed, dur: IN_S, title: NOTCH ? null : 'ARMY CLASH', tag: tag0, question: 'WHO WINS?', sides: foSides, bg: bg1, battle0, style: IN_STYLE } : null;
+    if (FO) FO.faceoffSounds(synth, IN_S, CO_S, IN_STYLE, foSides.length);
     else { synth.play({ type: 'boom', gain: 0.8 }, CO_S + 0.02); synth.play({ type: 'whoosh' }, CO_S + Math.max(0, IN_S - 0.35)); }
     for (let k = 0; k < INTRO_F; k++) {
       if (FO) {
@@ -737,7 +738,7 @@ async function main() {
       nFrames++;
     }
     if (mtr) mtr.frame(CO_S + IN_S, game);
-    console.log(`Intro: ${IN_S.toFixed(2)} s electric face-off`);
+    console.log(`Intro: ${IN_S.toFixed(2)} s ${fo && fo.style !== 'lightning' ? fo.style : 'electric face-off'}`);
   }
   // ----- the charge (rules.charge): both armies hold their lines (breathing, under film bars, READY…) while the camera eases in,
   // then CHARGE! slams in with the commander's war cry, his army shouting it back and a roar; the troops hop on the spot, and the
