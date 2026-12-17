@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-17 13:46 | The GIANT Never Saw It Coming 💀 | Blue wins | https://youtube.com/shorts/_1SMCFfcEys |
 | 2026-12-16 21:41 | MIRROR MATCH: Skeletons vs SKELETONS 🪞 | Purple wins | https://youtube.com/shorts/l4w9obxNtmk |
 | 2026-12-16 17:42 | Robots vs Zombies: Who Survives The Apocalypse? 🤖🧟 | Blue wins | https://youtube.com/shorts/L34Bg9GWMQM |
 | 2026-12-16 13:30 | Blink Blades vs Wizards: A BLOOD MOON Rose 🩸 | Yellow wins | https://youtube.com/shorts/O8hOd9SI_dA |
