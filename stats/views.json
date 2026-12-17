@@ -1,5 +1,377 @@
 [
  {
+  "id": "_1SMCFfcEys",
+  "date": "2026-12-17 13:46",
+  "title": "The GIANT Never Saw It Coming 💀",
+  "seed": 2243491985,
+  "slot": 1181,
+  "era": "wild",
+  "map": "canyon",
+  "teams": [
+   "BLUE",
+   "GREEN",
+   "RED"
+  ],
+  "armies": [
+   "CYBER DOCTORS",
+   "TOXIC PHALANX",
+   "SOLAR SIRENS"
+  ],
+  "formations": [
+   "block",
+   "echelon"
+  ],
+  "troops": [],
+  "hook": "The GIANT Never Saw It Coming 💀",
+  "winner": "BLUE WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "CYBER DOCTORS",
+    "mix": {
+     "werewolf": 0.59,
+     "plaguedoctor": 0.41
+    },
+    "heavy": [],
+    "base": "plaguedoctor"
+   },
+   {
+    "name": "TOXIC PHALANX",
+    "mix": {
+     "soulsmith": 0.6,
+     "phalanx": 0.4
+    },
+    "heavy": [],
+    "base": "phalanx"
+   },
+   {
+    "name": "SOLAR SIRENS",
+    "mix": {
+     "hollow": 0.61,
+     "siren": 0.39
+    },
+    "heavy": [],
+    "base": "hollow"
+   }
+  ],
+  "cinematic": true,
+  "three": true,
+  "titleKind": "claim",
+  "trophy": {
+   "mvp": {
+    "unit": "ANCIENT TITAN",
+    "kills": 17
+   },
+   "fight": 53.6,
+   "wipeout": true,
+   "left": 4,
+   "titles": [
+    "MAGMA COLOSSUS SLAYER"
+   ],
+   "moments": []
+  },
+  "combat": true,
+  "balance": [
+   0.853,
+   1.122,
+   1.025
+  ],
+  "tribes": [
+   {
+    "name": "NIGHTJAR COMPANY",
+    "team": 0,
+    "kills": 25,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "SILVERBOUGH CIRCLE",
+    "team": 1,
+    "kills": 21,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "TIDEBREAKER CREW",
+    "team": 2,
+    "kills": 5,
+    "wt": 1,
+    "at": 2
+   }
+  ],
+  "winTeam": 0,
+  "story": "stake",
+  "chron": [
+   "THE NIGHTJAR COMPANY TAKE THE CANYON PASS",
+   "13TH WIN · 25 KILLS"
+  ],
+  "economy": {
+   "forges": 12,
+   "trades": 0,
+   "merchant": "STORM CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "titan",
+   "werewolf",
+   "juggernaut",
+   "plaguedoctor",
+   "magmacolossus",
+   "phalanx",
+   "soulsmith",
+   "giant",
+   "troll",
+   "hollow",
+   "siren"
+  ],
+  "views": 0,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-17T13:47:48Z"
+ },
+ {
+  "id": "l4w9obxNtmk",
+  "date": "2026-12-16 21:41",
+  "title": "MIRROR MATCH: Skeletons vs SKELETONS 🪞",
+  "seed": 3385018528,
+  "slot": 1180,
+  "era": "fantasy",
+  "map": "grave",
+  "teams": [
+   "WHITE",
+   "PURPLE"
+  ],
+  "armies": [
+   "HORDE",
+   "HORDE"
+  ],
+  "formations": [
+   "flanks",
+   "wedge"
+  ],
+  "troops": [],
+  "hook": "MIRROR MATCH: Skeletons vs SKELETONS 🪞",
+  "winner": "PURPLE WINS",
+  "cinematic": true,
+  "titleKind": "versus",
+  "trophy": {
+   "mvp": {
+    "unit": "GLACIER BEHEMOTH",
+    "kills": 21
+   },
+   "fight": 52.8,
+   "wipeout": true,
+   "left": 2,
+   "titles": [
+    "CYCLOPS SLAYER"
+   ],
+   "moments": [
+    "portal:cyclops"
+   ]
+  },
+  "mode": "mirror",
+  "skins": [
+   "ROYAL",
+   "LAVA"
+  ],
+  "combat": true,
+  "balKey": "HORDE|HORDE|mirror",
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "STORMHORN TRIBE",
+    "team": 0,
+    "kills": 20,
+    "wt": 2,
+    "at": 2
+   },
+   {
+    "name": "GLOOMCAP CIRCLE",
+    "team": 0,
+    "kills": 4,
+    "wt": 2,
+    "at": 1
+   },
+   {
+    "name": "HOLLOWBARK KIN",
+    "team": 1,
+    "kills": 4,
+    "wt": 1,
+    "at": 1
+   },
+   {
+    "name": "GLIMMERDEEP KIN",
+    "team": 1,
+    "kills": 30,
+    "wt": 3,
+    "at": 3
+   }
+  ],
+  "winTeam": 1,
+  "story": "revenge",
+  "chron": [
+   "THE GLIMMERDEEP KIN TAKE THE TITAN'S BONES",
+   "REVENGE! · 15TH WIN · 30 KILLS"
+  ],
+  "economy": {
+   "forges": 15,
+   "trades": 3
+  },
+  "seconds": 72.43,
+  "units": [
+   "glaciergiant",
+   "orc",
+   "minotaur",
+   "skeleton",
+   "hydra",
+   "ogre",
+   "warmaster",
+   "gunslinger",
+   "pirate",
+   "alchemist"
+  ],
+  "views": 7,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-16T21:42:53Z"
+ },
+ {
+  "id": "L34Bg9GWMQM",
+  "date": "2026-12-16 17:42",
+  "title": "Robots vs Zombies: Who Survives The Apocalypse? 🤖🧟",
+  "seed": 3409614825,
+  "slot": 1179,
+  "era": "wild",
+  "map": "enchanted",
+  "teams": [
+   "BLUE",
+   "RED"
+  ],
+  "armies": [
+   "ROBOT ARMY",
+   "ZOMBIE HORDE"
+  ],
+  "formations": [
+   "crescent",
+   "crescent"
+  ],
+  "troops": [],
+  "hook": "Robots vs Zombies: Who Survives The Apocalypse? 🤖🧟",
+  "winner": "BLUE WINS",
+  "wild": true,
+  "sides": [
+   {
+    "name": "ROBOT ARMY",
+    "mix": {
+     "robot": 0.7,
+     "drone": 0.3
+    },
+    "heavy": [],
+    "base": "robot"
+   },
+   {
+    "name": "ZOMBIE HORDE",
+    "mix": {
+     "zombie": 0.8,
+     "skeleton": 0.2
+    },
+    "heavy": [],
+    "base": "zombie"
+   }
+  ],
+  "cinematic": true,
+  "titleKind": "special",
+  "trophy": {
+   "mvp": {
+    "unit": "ROBOT",
+    "kills": 8
+   },
+   "fight": 46.4,
+   "wipeout": true,
+   "left": 15,
+   "titles": [
+    "MAMMOTH SLAYER"
+   ],
+   "mutations": [
+    "regen"
+   ],
+   "moments": [
+    "portal:golem"
+   ]
+  },
+  "skins": [
+   "FROST",
+   "TOXIC"
+  ],
+  "combat": true,
+  "balance": 1,
+  "tribes": [
+   {
+    "name": "BONE GARDEN COVEN",
+    "team": 0,
+    "kills": 22,
+    "wt": 3,
+    "at": 1
+   },
+   {
+    "name": "ASHMANTLE KIN",
+    "team": 0,
+    "kills": 37,
+    "wt": 4,
+    "at": 4
+   },
+   {
+    "name": "COPPERHEAD BATTALION",
+    "team": 1,
+    "kills": 5,
+    "wt": 0,
+    "at": 2
+   },
+   {
+    "name": "CREW OF THE IRON ANCHOR",
+    "team": 1,
+    "kills": 3,
+    "wt": 2,
+    "at": 0
+   }
+  ],
+  "winTeam": 0,
+  "story": "stake",
+  "chron": [
+   "THE ASHMANTLE KIN TAKE THE CRYSTAL GROVE",
+   "9TH WIN · 37 KILLS"
+  ],
+  "economy": {
+   "forges": 10,
+   "trades": 1,
+   "merchant": "STORM CORE"
+  },
+  "seconds": 72.43,
+  "units": [
+   "elephant",
+   "stormcolossus",
+   "robot",
+   "treant",
+   "mammoth",
+   "golem",
+   "demon",
+   "zombie",
+   "skeleton",
+   "musketeer",
+   "wisp",
+   "hellhound",
+   "shieldbearer",
+   "bomber"
+  ],
+  "views": 7,
+  "likes": 0,
+  "comments": 0,
+  "secs": 73,
+  "published": "2026-12-16T17:43:48Z"
+ },
+ {
   "id": "O8hOd9SI_dA",
   "date": "2026-12-16 13:30",
   "title": "Blink Blades vs Wizards: A BLOOD MOON Rose 🩸",
@@ -98,7 +470,7 @@
    "lich",
    "musketeer"
   ],
-  "views": 0,
+  "views": 1,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -216,8 +588,8 @@
    "jester",
    "necromancer"
   ],
-  "views": 2,
-  "likes": 0,
+  "views": 4,
+  "likes": 1,
   "comments": 0,
   "secs": 73,
   "published": "2026-12-15T21:33:31Z"
@@ -332,7 +704,7 @@
    "ninja",
    "bannerman"
   ],
-  "views": 2,
+  "views": 3,
   "likes": 0,
   "comments": 0,
   "secs": 45,
@@ -454,7 +826,7 @@
    "titan",
    "druid"
   ],
-  "views": 2,
+  "views": 4,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -555,7 +927,7 @@
    "dwarf",
    "paladin"
   ],
-  "views": 4,
+  "views": 5,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -817,7 +1189,7 @@
    "wolfrider",
    "hookman"
   ],
-  "views": 12,
+  "views": 13,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -3114,7 +3486,7 @@
    "pikeman",
    "zerog"
   ],
-  "views": 12,
+  "views": 13,
   "likes": 0,
   "comments": 0,
   "secs": 73,
@@ -4006,7 +4378,7 @@
    "zerog",
    "imp"
   ],
-  "views": 74,
+  "views": 77,
   "likes": 0,
   "comments": 0,
   "secs": 73,
