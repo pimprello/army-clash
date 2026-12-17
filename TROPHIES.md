@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 657 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 658 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -86,7 +86,7 @@ Records from 657 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
 - SPIDER QUEEN SLAYER: 43
-- MAMMOTH SLAYER: 50
+- MAMMOTH SLAYER: 52
 - GIANT SLAYER: 53
 - TITAN SLAYER: 53
 
@@ -151,7 +151,7 @@ Records from 657 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - portal: demon: 21
 - portal: troll: 21
 - sudden: ring: 21
-- sudden: meteors: 27
+- sudden: meteors: 28
 - sudden: lava: 29
 
 ## The tribes' chronicle
@@ -163,7 +163,7 @@ Records from 657 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Mossback Tribe | 35 | 23 | 12 | 1255 | 3 won | 7 |
 | Hollowbark Kin | 37 | 17 | 20 | 1260 | 2 won | 3 |
 | Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
-| Thornheart Circle | 22 | 17 | 5 | 1035 | 2 won | 6 |
+| Thornheart Circle | 23 | 17 | 6 | 1041 | 1 lost | 6 |
 | Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
 | Brightwater Tribe | 28 | 16 | 12 | 888 | 3 won | 6 |
 | Glimmerdeep Kin | 27 | 15 | 12 | 860 | 2 won | 6 |
@@ -194,6 +194,7 @@ Records from 657 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-17 17:30: The Still Water School Take the Battlefield (3 wins in a row · 18 kills)
 - 2026-12-17 13:46: The Nightjar Company Take the Canyon Pass (13th win · 25 kills)
 - 2026-12-16 21:41: The Glimmerdeep Kin Take the Titan's Bones (revenge! · 15th win · 30 kills)
 - 2026-12-16 17:42: The Ashmantle Kin Take the Crystal Grove (9th win · 37 kills)
@@ -203,4 +204,3 @@ Records from 657 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)
 - 2026-12-14 21:39: The Brightwater Tribe Take the City (streak ended · 3 wins in a row · 20 kills)
 - 2026-12-14 17:35: The Nova Legion Take the Canyon Pass (6th win · 20 kills)
-- 2026-12-14 13:28: The Greyfang Clan Take the Sky-temple Relic (revenge denied · 11th win · 16 kills)
