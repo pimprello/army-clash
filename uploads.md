@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-17 21:47 | The Grass Caught FIRE 🔥 | Netherlands wins | https://youtube.com/shorts/wBLlhHNNEew |
 | 2026-12-17 17:30 | Sirens Sang To A Pirate Crew... 🧜😂 | Orange wins | https://youtube.com/shorts/hQr6SJfMn6c |
 | 2026-12-17 13:46 | The GIANT Never Saw It Coming 💀 | Blue wins | https://youtube.com/shorts/_1SMCFfcEys |
 | 2026-12-16 21:41 | MIRROR MATCH: Skeletons vs SKELETONS 🪞 | Purple wins | https://youtube.com/shorts/l4w9obxNtmk |

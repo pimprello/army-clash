@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 658 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 659 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -77,7 +77,7 @@ Records from 658 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - MAGMA COLOSSUS SLAYER: 20
 - COLOSSUS SLAYER: 24
 - DRAGON SLAYER: 26
-- SIEGE GOLEM SLAYER: 28
+- SIEGE GOLEM SLAYER: 29
 - ACID LEVIATHAN SLAYER: 31
 - HYDRA SLAYER: 32
 - CYCLOPS SLAYER: 33
@@ -152,7 +152,7 @@ Records from 658 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - portal: troll: 21
 - sudden: ring: 21
 - sudden: meteors: 28
-- sudden: lava: 29
+- sudden: lava: 30
 
 ## The tribes' chronicle
 
@@ -166,8 +166,8 @@ Records from 658 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Thornheart Circle | 23 | 17 | 6 | 1041 | 1 lost | 6 |
 | Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
 | Brightwater Tribe | 28 | 16 | 12 | 888 | 3 won | 6 |
+| Silverbough Circle | 41 | 15 | 26 | 1719 | 1 won | 3 |
 | Glimmerdeep Kin | 27 | 15 | 12 | 860 | 2 won | 6 |
-| Silverbough Circle | 40 | 14 | 26 | 1715 | 1 lost | 3 |
 | Starweave Circle | 35 | 14 | 21 | 1220 | 3 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
 | Oakshield Clan | 23 | 14 | 9 | 811 | 1 lost | 6 |
@@ -194,6 +194,7 @@ Records from 658 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-17 21:47: The Silverbough Circle Take the Trench Line (15th win · 4 kills)
 - 2026-12-17 17:30: The Still Water School Take the Battlefield (3 wins in a row · 18 kills)
 - 2026-12-17 13:46: The Nightjar Company Take the Canyon Pass (13th win · 25 kills)
 - 2026-12-16 21:41: The Glimmerdeep Kin Take the Titan's Bones (revenge! · 15th win · 30 kills)
@@ -203,4 +204,3 @@ Records from 658 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)
 - 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)
 - 2026-12-14 21:39: The Brightwater Tribe Take the City (streak ended · 3 wins in a row · 20 kills)
-- 2026-12-14 17:35: The Nova Legion Take the Canyon Pass (6th win · 20 kills)
