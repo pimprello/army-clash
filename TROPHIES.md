@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 660 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 661 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -95,7 +95,7 @@ Records from 660 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - vampiric: 11
 - wings: 47
 - spellward: 52
-- venom: 97
+- venom: 98
 - swift: 104
 - spikes: 122
 - regen: 128
@@ -194,6 +194,7 @@ Records from 660 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-18 17:34: The Solar Wing Take the Open Plains (6th win · 15 kills)
 - 2026-12-18 13:30: The Ash Wolf Clan Take the Haunted Crypt (revenge! · 9th win · 18 kills)
 - 2026-12-17 21:47: The Silverbough Circle Take the Trench Line (15th win · 4 kills)
 - 2026-12-17 17:30: The Still Water School Take the Battlefield (3 wins in a row · 18 kills)
@@ -203,4 +204,3 @@ Records from 660 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-16 13:30: The Silverbough Circle Take the Battlefield (revenge! · 14th win · 15 kills)
 - 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
 - 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)
-- 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)

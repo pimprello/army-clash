@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-18 17:34 | Pick ONE: Vampires, Troopers, Knights 👇 | Green wins | https://youtube.com/shorts/-CgHnYNY1cY |
 | 2026-12-18 13:30 | They Fought Under a SHIELD DOME 🛡️ | Gold wins | https://youtube.com/shorts/fX6QG3v8U7s |
 | 2026-12-17 21:47 | The Grass Caught FIRE 🔥 | Netherlands wins | https://youtube.com/shorts/wBLlhHNNEew |
 | 2026-12-17 17:30 | Sirens Sang To A Pirate Crew... 🧜😂 | Orange wins | https://youtube.com/shorts/hQr6SJfMn6c |
