@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 661 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 662 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -168,15 +168,15 @@ Records from 661 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Brightwater Tribe | 28 | 16 | 12 | 888 | 3 won | 6 |
 | Silverbough Circle | 41 | 15 | 26 | 1719 | 1 won | 3 |
 | Glimmerdeep Kin | 27 | 15 | 12 | 860 | 2 won | 6 |
+| Oakshield Clan | 24 | 15 | 9 | 816 | 1 won | 6 |
 | Starweave Circle | 35 | 14 | 21 | 1220 | 3 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
-| Oakshield Clan | 23 | 14 | 9 | 811 | 1 lost | 6 |
 | Highmoor Clan | 23 | 14 | 9 | 728 | 1 lost | 7 |
+| Order of the Silver Stag | 29 | 13 | 16 | 1172 | 2 won | 3 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
 | Raven Hill Clan | 22 | 13 | 9 | 794 | 1 lost | 5 |
 | Nightjar Company | 18 | 13 | 5 | 623 | 1 won | 6 |
 | Duskwing Tribe | 32 | 12 | 19 | 1233 | 2 won | 2 |
-| Order of the Silver Stag | 28 | 12 | 16 | 1163 | 1 won | 3 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
 | Stormhorn Tribe | 21 | 12 | 9 | 857 | 1 lost | 4 |
 | Thornwood Company | 22 | 12 | 10 | 600 | 4 lost | 9 |
@@ -194,6 +194,7 @@ Records from 661 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-18 21:42: The Order of the Silver Stag Take the Reactor (revenge denied · 13th win · 9 kills)
 - 2026-12-18 17:34: The Solar Wing Take the Open Plains (6th win · 15 kills)
 - 2026-12-18 13:30: The Ash Wolf Clan Take the Haunted Crypt (revenge! · 9th win · 18 kills)
 - 2026-12-17 21:47: The Silverbough Circle Take the Trench Line (15th win · 4 kills)
@@ -203,4 +204,3 @@ Records from 661 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-16 17:42: The Ashmantle Kin Take the Crystal Grove (9th win · 37 kills)
 - 2026-12-16 13:30: The Silverbough Circle Take the Battlefield (revenge! · 14th win · 15 kills)
 - 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
-- 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)

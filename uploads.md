@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-18 21:42 | Who Would Win? Warmasters vs Samurai 🚩 | Red wins | https://youtube.com/shorts/HEThuN2zOcQ |
 | 2026-12-18 17:34 | Pick ONE: Vampires, Troopers, Knights 👇 | Green wins | https://youtube.com/shorts/-CgHnYNY1cY |
 | 2026-12-18 13:30 | They Fought Under a SHIELD DOME 🛡️ | Gold wins | https://youtube.com/shorts/fX6QG3v8U7s |
 | 2026-12-17 21:47 | The Grass Caught FIRE 🔥 | Netherlands wins | https://youtube.com/shorts/wBLlhHNNEew |
