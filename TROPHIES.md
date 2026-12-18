@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 659 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 660 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -162,7 +162,7 @@ Records from 659 battles with trophies (videos from 1 November 2026 on). Rebuilt
 |---|---|---|---|---|---|---|
 | Mossback Tribe | 35 | 23 | 12 | 1255 | 3 won | 7 |
 | Hollowbark Kin | 37 | 17 | 20 | 1260 | 2 won | 3 |
-| Red Hawk Company | 29 | 17 | 12 | 1133 | 1 lost | 5 |
+| Red Hawk Company | 30 | 17 | 13 | 1134 | 2 lost | 5 |
 | Thornheart Circle | 23 | 17 | 6 | 1041 | 1 lost | 6 |
 | Frostwhisper Tribe | 34 | 16 | 18 | 1429 | 1 lost | 4 |
 | Brightwater Tribe | 28 | 16 | 12 | 888 | 3 won | 6 |
@@ -179,21 +179,22 @@ Records from 659 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Order of the Silver Stag | 28 | 12 | 16 | 1163 | 1 won | 3 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
 | Stormhorn Tribe | 21 | 12 | 9 | 857 | 1 lost | 4 |
-| Thornwood Company | 21 | 12 | 9 | 592 | 3 lost | 9 |
+| Thornwood Company | 22 | 12 | 10 | 600 | 4 lost | 9 |
 
 ### Great rivalries
 
 - **Frostmere Clan vs Greyfang Clan**: met 7 times, last won by Greyfang Clan
 - **Silverbough Circle vs Starweave Circle**: met 6 times, last won by Silverbough Circle
 - **Greyfang Clan vs Order of the Silver Stag**: met 5 times, last won by Greyfang Clan
+- **Black Bear Clan vs Thornwood Company**: met 5 times, last won by Black Bear Clan
 - **Glimmerdeep Kin vs Mossback Tribe**: met 5 times, last won by Mossback Tribe
 - **Mossback Tribe vs Starweave Circle**: met 5 times, last won by Mossback Tribe
 - **Ashmantle Kin vs Hollowbark Kin**: met 5 times, last won by Hollowbark Kin
 - **Duskwing Tribe vs Hollowbark Kin**: met 5 times, last won by Duskwing Tribe
-- **Frostmere Clan vs Wildbrook Clan**: met 5 times, last won by Wildbrook Clan
 
 ### Latest from the battlefield
 
+- 2026-12-18 13:30: The Ash Wolf Clan Take the Haunted Crypt (revenge! · 9th win · 18 kills)
 - 2026-12-17 21:47: The Silverbough Circle Take the Trench Line (15th win · 4 kills)
 - 2026-12-17 17:30: The Still Water School Take the Battlefield (3 wins in a row · 18 kills)
 - 2026-12-17 13:46: The Nightjar Company Take the Canyon Pass (13th win · 25 kills)
@@ -203,4 +204,3 @@ Records from 659 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
 - 2026-12-15 17:27: The Still Water School Take the Mountain Pass (3rd win · 7 kills)
 - 2026-12-15 13:31: The Mossback Tribe Take the Titan's Bones (revenge denied · 22nd win · 33 kills)
-- 2026-12-14 21:39: The Brightwater Tribe Take the City (streak ended · 3 wins in a row · 20 kills)
