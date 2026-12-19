@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 662 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -82,7 +82,7 @@ Records from 662 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - HYDRA SLAYER: 32
 - CYCLOPS SLAYER: 33
 - STORM COLOSSUS SLAYER: 33
-- IRONHORN SLAYER: 36
+- IRONHORN SLAYER: 37
 - ELEPHANT SLAYER: 38
 - GOLEM SLAYER: 42
 - SPIDER QUEEN SLAYER: 43
@@ -146,7 +146,7 @@ Records from 662 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - portal: cyclops: 10
 - fusion: 12
 - portal: golem: 13
-- portal: wolfrider: 14
+- portal: wolfrider: 15
 - sudden: boss: 18
 - portal: demon: 21
 - portal: troll: 21
@@ -194,6 +194,7 @@ Records from 662 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-19 13:44: The Stone River School Take the Battlefield (revenge denied · 3 wins in a row · 13 kills)
 - 2026-12-18 21:42: The Order of the Silver Stag Take the Reactor (revenge denied · 13th win · 9 kills)
 - 2026-12-18 17:34: The Solar Wing Take the Open Plains (6th win · 15 kills)
 - 2026-12-18 13:30: The Ash Wolf Clan Take the Haunted Crypt (revenge! · 9th win · 18 kills)
@@ -203,4 +204,3 @@ Records from 662 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-16 21:41: The Glimmerdeep Kin Take the Titan's Bones (revenge! · 15th win · 30 kills)
 - 2026-12-16 17:42: The Ashmantle Kin Take the Crystal Grove (9th win · 37 kills)
 - 2026-12-16 13:30: The Silverbough Circle Take the Battlefield (revenge! · 14th win · 15 kills)
-- 2026-12-15 21:32: The Stone River School Take the Open Plains (6th win · 44 kills)
