@@ -1,6 +1,6 @@
 # Trophy room
 
-Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
+Records from 664 battles with trophies (videos from 1 November 2026 on). Rebuilt after every upload.
 
 ## Most kills by one troop
 
@@ -83,7 +83,7 @@ Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - CYCLOPS SLAYER: 33
 - STORM COLOSSUS SLAYER: 33
 - IRONHORN SLAYER: 37
-- ELEPHANT SLAYER: 38
+- ELEPHANT SLAYER: 40
 - GOLEM SLAYER: 42
 - SPIDER QUEEN SLAYER: 43
 - MAMMOTH SLAYER: 52
@@ -96,7 +96,7 @@ Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - wings: 47
 - spellward: 52
 - venom: 98
-- swift: 104
+- swift: 105
 - spikes: 122
 - regen: 128
 
@@ -130,11 +130,11 @@ Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - extinct: SWEDEN: 2
 - copied: trooper: 2
 - possess: stormemperor: 2
-- extinct: WHITE: 2
 - possess: giant: 2
 - possess: spiderqueen: 2
 - extinct: RED: 3
 - possess: phoenix: 3
+- extinct: WHITE: 3
 - extinct: PURPLE: 3
 - portal: hydra: 4
 - extinct: ORANGE: 4
@@ -171,10 +171,10 @@ Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt
 | Oakshield Clan | 24 | 15 | 9 | 816 | 1 won | 6 |
 | Starweave Circle | 35 | 14 | 21 | 1220 | 3 lost | 5 |
 | Frostmere Clan | 33 | 14 | 19 | 1009 | 2 won | 3 |
+| Raven Hill Clan | 23 | 14 | 9 | 813 | 1 won | 5 |
 | Highmoor Clan | 23 | 14 | 9 | 728 | 1 lost | 7 |
 | Order of the Silver Stag | 29 | 13 | 16 | 1172 | 2 won | 3 |
 | Wildbrook Clan | 31 | 13 | 18 | 1031 | 2 won | 2 |
-| Raven Hill Clan | 22 | 13 | 9 | 794 | 1 lost | 5 |
 | Nightjar Company | 18 | 13 | 5 | 623 | 1 won | 6 |
 | Duskwing Tribe | 32 | 12 | 19 | 1233 | 2 won | 2 |
 | Copper Crown Company | 23 | 12 | 11 | 938 | 3 lost | 4 |
@@ -194,6 +194,7 @@ Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt
 
 ### Latest from the battlefield
 
+- 2026-12-19 17:40: The Raven Hill Clan Take the Bombed City (revenge denied · 14th win · 19 kills)
 - 2026-12-19 13:44: The Stone River School Take the Battlefield (revenge denied · 3 wins in a row · 13 kills)
 - 2026-12-18 21:42: The Order of the Silver Stag Take the Reactor (revenge denied · 13th win · 9 kills)
 - 2026-12-18 17:34: The Solar Wing Take the Open Plains (6th win · 15 kills)
@@ -203,4 +204,3 @@ Records from 663 battles with trophies (videos from 1 November 2026 on). Rebuilt
 - 2026-12-17 13:46: The Nightjar Company Take the Canyon Pass (13th win · 25 kills)
 - 2026-12-16 21:41: The Glimmerdeep Kin Take the Titan's Bones (revenge! · 15th win · 30 kills)
 - 2026-12-16 17:42: The Ashmantle Kin Take the Crystal Grove (9th win · 37 kills)
-- 2026-12-16 13:30: The Silverbough Circle Take the Battlefield (revenge! · 14th win · 15 kills)

@@ -2,6 +2,7 @@
 
 | Date (UTC) | Title | Result | Link |
 | --- | --- | --- | --- |
+| 2026-12-19 17:40 | Zombies vs Pirates: Who Survives? 🏴‍☠️ | White wins | https://youtube.com/shorts/XLA3cSylO5g |
 | 2026-12-19 13:44 | Steel Shields vs Wild Shamans... Nobody Saw This Coming 😳 | Magenta wins | https://youtube.com/shorts/R80J_YbCv9k |
 | 2026-12-18 21:42 | Who Would Win? Warmasters vs Samurai 🚩 | Red wins | https://youtube.com/shorts/HEThuN2zOcQ |
 | 2026-12-18 17:34 | Pick ONE: Vampires, Troopers, Knights 👇 | Green wins | https://youtube.com/shorts/-CgHnYNY1cY |
